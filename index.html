@@ -143,7 +143,87 @@ footer{padding:40px 0 24px}
 .memorial .text-link{margin-top:5px}
 @media(max-width:600px){.memorial{padding:34px 0}.memorial-inner{padding:26px 18px}}
 
+
+/* Restyling editoriale 2026 */
+:root{--forest:#263a30;--forest-2:#344b3c;--sage:#718574;--cream:#f6f3eb;--paper:#fffefa;--gold:#b59a68;--muted:#70766f}
+body{background:var(--cream);color:#29362e}
+header{background:rgba(248,246,239,.94);border-bottom-color:#ded9cc}
+.brand{font-size:20px;letter-spacing:-.02em}
+nav{font-size:10px;letter-spacing:.11em}
+.hero{min-height:510px;display:flex;align-items:center;padding:80px 0;background-image:linear-gradient(90deg,rgba(24,42,32,.88) 0%,rgba(28,48,37,.72) 43%,rgba(28,48,37,.13) 100%),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=90');background-position:center 48%;color:#fff}
+.hero .eyebrow{color:#e2d3b1}
+.hero h1{max-width:760px;font-size:clamp(48px,7vw,86px);line-height:1.04;color:#fff}
+.hero h1 em{color:#d9c79e}
+.hero .lead{color:#f2f0e9;font-size:17px;max-width:590px}
+.hero-note{color:#eee8d8}
+.hero .btn{background:#e8ddc4;color:#263a30;border-color:#e8ddc4;font-weight:700}
+.hero .btn:hover{background:#fff}
+.hero .btn.outline{color:#fff;background:rgba(255,255,255,.08);border-color:#e9e2d2}
+.memorial{background:#e9e9df}
+.memorial-inner{max-width:850px}
+.memorial h2{font-size:clamp(28px,4vw,40px)}
+.project{background:#fffefa}
+.project-grid{gap:58px}
+.botanical{min-height:390px;border-radius:2px}
+.categories{background:#ecebe2}
+.category-grid{gap:12px;background:transparent;border:0}
+.category{min-height:168px;border:1px solid #dedccd;border-radius:2px;padding:24px;background:rgba(255,254,250,.82)}
+.category:hover{box-shadow:0 12px 30px rgba(39,53,43,.08);transform:translateY(-3px)}
+.category .num{font-size:16px}
+.category h3{font-size:22px}
+.article{border-top:2px solid #d6d1c3}
+.note{background:var(--forest)}
+footer{background:#1f3027}
+.magazine{background:#fffefa;padding:74px 0}
+.magazine-top{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:end;margin-bottom:30px}
+.magazine-search{display:flex;gap:8px;align-items:center;background:#f5f2e9;border:1px solid #ddd7c8;padding:8px 12px}
+.magazine-search input{width:100%;border:0;outline:0;background:transparent;color:#29362e;font:14px var(--sans);padding:8px}
+.magazine-search button{border:0;background:var(--forest);color:#fff;padding:11px 15px;cursor:pointer;font:10px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.magazine-featured{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin:26px 0 34px}
+.mag-feature{position:relative;min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;background:#43584a}
+.mag-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,39,30,.05),rgba(25,39,30,.82))}
+.mag-feature>*{position:relative}
+.mag-feature:first-child{min-height:380px;background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85');background-size:cover;background-position:center}
+.mag-feature:nth-child(2){background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85');background-size:cover;background-position:center}
+.mag-feature .tag{color:#ead9b5}
+.mag-feature h3{font-size:clamp(24px,3vw,34px);max-width:650px;margin:10px 0}
+.mag-feature p{font-size:13px;color:#f1eee5;max-width:620px;margin:0 0 12px}
+.mag-feature button{align-self:flex-start;border:0;border-bottom:1px solid #e6d6b3;background:none;color:white;padding:0 0 5px;cursor:pointer;font:10px var(--sans);letter-spacing:.13em;text-transform:uppercase}
+.magazine-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mag-result{padding:21px;border:1px solid #e1dccf;background:#fffefa;min-height:185px;display:flex;flex-direction:column}
+.mag-result h3{font-size:21px;margin:10px 0}
+.mag-result p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.mag-result button{align-self:flex-start;margin-top:auto;border:0;border-bottom:1px solid var(--gold);background:none;color:var(--forest-2);padding:0 0 5px;cursor:pointer;font:10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.magazine-count{font-size:12px;color:var(--muted);margin:10px 0 16px}
+.magazine-empty{padding:25px;background:#f5f2e9;color:#626b62}
+.culture-band{background:#e9e8df;padding:58px 0}
+.culture-band-inner{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+.culture-image{min-height:300px;background:linear-gradient(180deg,rgba(20,35,27,.05),rgba(20,35,27,.12)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85') center/cover}
+.culture-band h2{max-width:600px}
+.culture-band p{max-width:620px;color:#5d665d}
+@media(max-width:800px){.hero{min-height:440px;padding:65px 0;background-position:58% center}.magazine-top,.magazine-featured,.culture-band-inner{grid-template-columns:1fr}.mag-feature:first-child{min-height:300px}.magazine-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hero{min-height:430px;padding:54px 0;background-image:linear-gradient(90deg,rgba(24,42,32,.88),rgba(28,48,37,.48)),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80')}.hero h1{font-size:44px}.magazine{padding:50px 0}.magazine-results{grid-template-columns:1fr}.mag-feature{min-height:270px;padding:22px}.category-grid{gap:8px}.category{padding:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style>
+
+<meta name="author" content="Il Giardino di Animamente">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Il Giardino di Animamente">
+<meta property="og:title" content="Il Giardino di Animamente — Un giardino di idee, conoscenza e umanità">
+<meta property="og:description" content="Una rivista culturale indipendente: educazione, conoscenza, società, spiritualità, natura, cultura e musica.">
+<meta property="og:url" content="https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Il Giardino di Animamente">
+<meta name="twitter:description" content="Un giardino di idee, conoscenza e umanità.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Il Giardino di Animamente","url":"https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/","inLanguage":"it-IT","description":"Rivista culturale indipendente dedicata a educazione, conoscenza, società, spiritualità, natura, cultura e musica.","publisher":{"@type":"Organization","name":"Il Giardino di Animamente","email":"animamenteorg@gmail.com"}}
+</script>
+
 </head>
 <body>
 <header><div class="wrap nav">
@@ -154,11 +234,11 @@ footer{padding:40px 0 24px}
 </nav></div></header>
 <main id="home">
 <section class="hero" id="inizio"><div class="wrap">
-<div class="eyebrow">Un luogo di conoscenza e ricerca interiore</div>
-<h1>Il Giardino di <em>Animamente</em></h1>
-<p class="lead">Dove conoscenza, cultura e ricerca interiore si incontrano.</p>
+<div class="eyebrow">Rivista culturale indipendente · Italia e mondo</div>
+<h1>Un giardino di idee, <em>conoscenza</em> e umanità.</h1>
+<p class="lead">Cultura, educazione, scienza, spiritualità e storie per leggere il mondo con curiosità e pensiero libero.</p>
 <div class="actions"><a class="btn" href="#percorsi">Esplora il giardino</a><a class="btn outline" href="#progetto">Scopri il progetto</a></div>
-<div class="hero-note">Idee, storie e domande per guardare il mondo da nuove prospettive.</div>
+<div class="hero-note">Dodici percorsi. Molte prospettive. Una curiosità che non smette di fiorire.</div>
 </div></section>
 <section class="memorial" aria-labelledby="memorial-title">
  <div class="wrap"><div class="memorial-inner">
@@ -167,6 +247,24 @@ footer{padding:40px 0 24px}
   <p>Il Giardino è dedicato a mio zio Victor e a tutte le giovani vite che non hanno avuto voce. Un pensiero semplice, perché le loro storie meritano ascolto e memoria.</p>
   <a class="text-link" href="#" onclick="showPanel('dedica');return false">Leggi la dedica</a>
  </div></div>
+</section>
+
+<section class="magazine" id="magazine" aria-labelledby="magazine-title">
+ <div class="wrap">
+  <div class="magazine-top">
+   <div><div class="eyebrow">Il magazine</div><h2 id="magazine-title">Storie da leggere, idee da portare con sé.</h2><p class="intro">Dalla biblioteca del Giardino: approfondimenti per curiosi, lettori e menti in movimento.</p></div>
+   <div class="magazine-search" role="search"><input id="magazine-search" type="search" placeholder="Cerca un tema o un articolo…" aria-label="Cerca negli articoli"><button type="button" id="magazine-search-clear">Azzera</button></div>
+  </div>
+  <div id="magazine-featured" class="magazine-featured" aria-label="Articoli in evidenza"></div>
+  <div class="magazine-count" id="magazine-count" aria-live="polite"></div>
+  <div id="magazine-results" class="magazine-results"></div>
+ </div>
+</section>
+<section class="culture-band" aria-label="Culture in dialogo">
+ <div class="wrap culture-band-inner">
+  <div class="culture-image" role="img" aria-label="Paesaggio naturale evocativo"></div>
+  <div><div class="eyebrow">Culture in dialogo</div><h2>Radici diverse, un mondo da conoscere.</h2><p>Italia, Brasile, Russia e tante altre geografie culturali: non cartoline né stereotipi, ma storie, lingue, cucina, arte, memoria e persone. Il Giardino invita a incontrare le differenze con curiosità e rispetto.</p><a class="text-link" href="#" onclick="showCategory('Cultura e conoscenza');return false">Esplora cultura e conoscenza</a></div>
+ </div>
 </section>
 <section class="project" id="progetto"><div class="wrap project-grid">
 <div><div class="eyebrow">La nostra visione</div><h2>Uno spazio per coltivare il pensiero.</h2>
@@ -272,8 +370,31 @@ footer{padding:40px 0 24px}
 <script src="articoli.js"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
+function escapeMagazineText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function magazineExcerpt(html){const d=document.createElement('div');d.innerHTML=html;return (d.textContent||'').replace(/\s+/g,' ').trim().slice(0,150);}
+function renderMagazine(query=''){
+ const all=window.ANIMA_ARTICLES||[];
+ const q=query.trim().toLocaleLowerCase('it');
+ const matched=all.map((a,index)=>({...a,index})).filter(a=>!q||[a.title,a.category,a.tag,magazineExcerpt(a.body)].join(' ').toLocaleLowerCase('it').includes(q));
+ const featured=document.getElementById('magazine-featured');
+ const results=document.getElementById('magazine-results');
+ const count=document.getElementById('magazine-count');
+ if(!featured||!results||!count)return;
+ if(!q){
+  const picks=all.slice(-2).reverse().map((a,i)=>({...a,index:all.length-1-i}));
+  featured.innerHTML=picks.map((a,i)=>'<article class="mag-feature"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('');
+ }else featured.innerHTML='';
+ count.textContent=matched.length+' articoli trovati · '+all.length+' nell’archivio';
+ const visible=matched.slice(0,9);
+ results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Mostrati i primi 9 risultati. Affina la ricerca per trovare un articolo specifico.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato risultati. Prova con un’altra parola.</div>':'');
+}
+
+renderMagazine();
+document.getElementById('magazine-search')?.addEventListener('input',e=>renderMagazine(e.target.value));
+document.getElementById('magazine-search-clear')?.addEventListener('click',()=>{const el=document.getElementById('magazine-search');el.value='';renderMagazine();el.focus();});
 function toggleMenu(){const n=document.getElementById('menu');n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',n.classList.contains('open'))}
-function showHome(){document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('menu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+function showHome(){document.title='Il Giardino di Animamente — Rivista culturale indipendente';document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('menu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 function showPanel(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 const categoryCopy={
 'Pedagogia ed educazione':'Uno spazio dedicato ai processi educativi, alla relazione tra adulti e bambini, all’autonomia, all’inclusione e alla dignità di chi apprende. La pedagogia ci invita a domandarci non soltanto che cosa insegnare, ma quale idea di persona e di comunità guida le nostre scelte.',
@@ -289,6 +410,7 @@ const categoryCopy={
 'Il pane e l’anima':'Un percorso sul nutrimento in tutte le sue forme: alimentazione, ingredienti, ricette e proprietà nutrizionali raccontate con attenzione alle fonti; cucina e memoria; fame, spreco e giustizia alimentare; etica, spiritualità e condivisione. Il pane diventa simbolo di una solidarietà che deve tradursi in gesti concreti.'
 };
 function showCategory(name){
+ document.title=name+' — Il Giardino di Animamente';
  const items=(window.ANIMA_ARTICLES||[]).map((a,i)=>({...a,index:i})).filter(a=>a.category===name);
  showPanel('detail');
  const intro=categoryCopy[name]||'Una rubrica speciale del Giardino dedicata alla lettura critica e sensibile dei linguaggi musicali.';
@@ -297,6 +419,7 @@ function showCategory(name){
 }
 function showLibraryArticle(index){
  const a=(window.ANIMA_ARTICLES||[])[index]; if(!a)return;
+ document.title=a.title+' — Il Giardino di Animamente';
  showPanel('detail');
  document.getElementById('detail-content').innerHTML='<a class="back" href="#" onclick="showCategory(\''+a.category.replace(/'/g,"\\'")+'\');return false">← Torna alla rubrica</a><div class="eyebrow">'+a.tag+'</div><h2>'+a.title+'</h2><div class="prose">'+a.body+'</div>';
 }
