@@ -27,6 +27,77 @@ footer{padding:50px 0 28px;background:#26352c;color:#f7f4ec}.footer-grid{display
 
 .music-feature{background:#e9e8dd}.music-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}.music-image{min-height:360px;background:linear-gradient(#26372d22,#26372d22),url("https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=85") center/cover}.music-feature .editorial-card{align-self:stretch}.gnoseology-feature{background:#fffdf8}.gnoseology-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.gnoseology-image{min-height:410px;background:linear-gradient(#26372d18,#26372d18),url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=85") center/cover}.food-feature{background:#f8f5ed}.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:30px 0}.food-card{background:var(--paper);border:1px solid var(--sand)}.food-card img{display:block;width:100%;height:220px;object-fit:cover}.food-card div{padding:18px}.food-card h3{font-size:23px;margin:4px 0 8px}.food-card p{font-size:13px;color:var(--muted);margin:0}.food-note{max-width:800px;font:italic 24px/1.5 var(--serif);color:var(--sage);padding:20px 0;border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
 @media(max-width:800px){.gnoseology-grid{grid-template-columns:1fr}.gnoseology-image{min-height:270px}.music-grid{grid-template-columns:1fr}.music-image{min-height:260px}.food-grid{grid-template-columns:1fr}.food-card img{height:240px}}
+
+/* Revisione homepage: gerarchia più chiara e spazi più leggeri */
+body{font-size:15px;line-height:1.68}
+.wrap{width:min(1080px,calc(100% - 48px))}
+header{background:#f5f2e9f5}
+.nav{min-height:66px}
+.brand{font-size:19px}
+nav{gap:18px;font-size:9px}
+.hero{padding:62px 0 56px;background-position:center 48%}
+.hero h1{font-size:clamp(43px,6vw,68px);max-width:660px;margin:12px 0}
+.hero .lead{font-size:15px;max-width:510px;line-height:1.7}
+.hero .actions{margin-top:22px}
+.hero-note{margin-top:24px;font-size:15px}
+.btn{padding:11px 18px}
+section{padding:58px 0}
+.section-head{margin-bottom:26px;gap:22px}
+h2{font-size:clamp(30px,3.5vw,41px)}
+.intro{font-size:13px;line-height:1.65}
+.project-grid{gap:46px}
+.botanical{min-height:340px}
+.values{gap:18px;margin-top:28px}
+.value h3{font-size:20px}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category{min-height:145px;padding:20px 21px}
+.category h3{font-size:20px;margin:9px 0 5px}
+.category p{font-size:11px;line-height:1.55}
+.article-grid{gap:18px}
+.article{padding:15px 3px 8px}
+.article h3{font-size:21px;margin:10px 0}
+.article p{font-size:12px;line-height:1.65}
+.note{padding:52px 0}
+.editorial-card{padding:23px}
+.music-image{min-height:300px}
+.gnoseology-image{min-height:340px}
+.food-grid{gap:16px}
+.food-card img{height:185px}
+.food-card div{padding:15px}
+.food-card h3{font-size:20px}
+.food-card p{font-size:12px;line-height:1.6}
+footer{padding:40px 0 24px}
+@media(max-width:800px){
+ .nav{min-height:62px}
+ nav{top:62px}
+ .hero{padding:52px 0 45px}
+ .hero h1{font-size:clamp(42px,9vw,58px)}
+ section{padding:48px 0}
+ .project-grid{gap:24px}
+ .botanical{min-height:260px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .category{min-height:132px;padding:17px}
+ .category h3{font-size:18px}
+ .article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+ .food-card img{height:210px}
+}
+@media(max-width:460px){
+ .wrap{width:calc(100% - 34px)}
+ .hero{padding:44px 0 38px}
+ .hero h1{font-size:43px;line-height:1.08}
+ .hero .lead{font-size:14px}
+ .hero-note{font-size:14px;margin-top:19px}
+ section{padding:42px 0}
+ .section-head{margin-bottom:20px}
+ .category-grid,.article-grid{grid-template-columns:1fr}
+ .category{min-height:0;padding:16px 18px}
+ .article-grid{gap:12px}
+ .article{padding:14px 0}
+ .food-card img{height:220px}
+ .actions{gap:8px}
+ .btn{padding:10px 14px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -54,7 +125,7 @@ footer{padding:50px 0 28px;background:#26352c;color:#f7f4ec}.footer-grid{display
 <div class="wrap values"><div class="value"><h3>Conoscenza</h3><p>Studiare, approfondire e distinguere ciò che sappiamo da ciò che ancora cerchiamo.</p></div><div class="value"><h3>Dignità</h3><p>Riconoscere il valore di ogni persona, delle sue esperienze e della sua libertà.</p></div><div class="value"><h3>Ricerca</h3><p>Accogliere le domande senza rinunciare al discernimento e al pensiero critico.</p></div></div>
 </section>
 <section class="categories" id="percorsi"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Esplora per temi</div><h2>I percorsi del giardino</h2></div><p class="intro">Dieci sentieri per osservare l’essere umano, la società e il mondo da prospettive diverse e complementari, con una rubrica speciale dedicata alla musica. Seleziona un percorso per scoprirne il campo di ricerca.</p></div>
+<div class="section-head"><div><div class="eyebrow">Esplora per temi</div><h2>I percorsi del giardino</h2></div><p class="intro">Dieci percorsi per esplorare conoscenza, società, interiorità e vita quotidiana.</p></div>
 <div class="category-grid">
 <a class="category" href="#" onclick="showCategory('Pedagogia ed educazione');return false"><span class="num">01</span><h3>Pedagogia ed educazione</h3><p>Imparare, crescere, accompagnare.</p></a>
 <a class="category" href="#" onclick="showCategory('Gnoseologia e ricerca della verità');return false"><span class="num">02</span><h3>Gnoseologia e ricerca della verità</h3><p>Conoscere, interrogarsi, distinguere sapere e credenza.</p></a>
@@ -79,7 +150,7 @@ footer{padding:50px 0 28px;background:#26352c;color:#f7f4ec}.footer-grid{display
 </div></section>
 <section class="music-feature" id="musica"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Rubrica speciale · Ascolto e interpretazione</div><h2>Musica, parole e significati</h2></div><p class="intro">Le canzoni come racconti del loro tempo e dell’esperienza umana: ascoltiamo, leggiamo, contestualizziamo e interpretiamo, senza fermarci alla superficie.</p></div><div class="music-grid"><div class="music-image" role="img" aria-label="Disco in vinile, cuffie e spartito"></div><div class="editorial-card"><span class="tag">Ascoltare con l’anima, comprendere con la mente</span><h3>Dentro una canzone</h3><p>Analizzeremo il significato dei testi, le metafore, i simboli, le emozioni, il contesto storico e culturale, i messaggi sociali e le eventuali contraddizioni tra parole e realtà.</p><ul><li>Che cosa racconta davvero il testo?</li><li>Quali immagini e metafore utilizza?</li><li>In quale periodo e contesto è nata?</li><li>Quali interpretazioni sono possibili e quali sono sostenute da fonti?</li></ul><p>Ogni analisi distinguerà il testo dell’autore, il contesto documentato e la nostra interpretazione. Useremo solo brevi citazioni dei testi protetti da copyright.</p></div></div><div class="food-note">“Una canzone può diventare uno specchio: non ci mostra soltanto chi canta, ma anche il mondo in cui quella voce prende forma.”</div></div></section>
 <section class="articles" id="articoli"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">La biblioteca</div><h2>Spunti per nuove riflessioni</h2></div><p class="intro">I primi approfondimenti editoriali del Giardino. Ogni testo è pensato per aprire un percorso di lettura, non per offrire risposte semplicistiche.</p></div>
+<div class="section-head"><div><div class="eyebrow">La biblioteca</div><h2>Spunti per nuove riflessioni</h2></div><p class="intro">Idee e approfondimenti per iniziare a esplorare il Giardino.</p></div>
 <div class="article-grid">
 <article class="article"><span class="tag">Pedagogia · Educazione</span><h3>Educare: accompagnare senza sostituirsi</h3><p>Il valore dell’ascolto, dell’autonomia e della dignità di chi cresce. Educare significa creare condizioni perché l’altro possa diventare protagonista del proprio cammino.</p><a class="text-link" href="#" onclick="showArticle('educare');return false">Leggi l’approfondimento</a></article>
 <article class="article"><span class="tag">Cultura · Pensiero critico</span><h3>Conoscere è anche imparare a dubitare</h3><p>Il dubbio non è rinuncia alla verità: è un esercizio di responsabilità che ci aiuta a verificare, comprendere e scegliere.</p><a class="text-link" href="#" onclick="showArticle('dubbio');return false">Leggi l’approfondimento</a></article>
