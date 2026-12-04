@@ -205,6 +205,27 @@ footer{background:#1f3027}
 @media(max-width:520px){.hero{min-height:430px;padding:54px 0;background-image:linear-gradient(90deg,rgba(24,42,32,.88),rgba(28,48,37,.48)),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80')}.hero h1{font-size:44px}.magazine{padding:50px 0}.magazine-results{grid-template-columns:1fr}.mag-feature{min-height:270px;padding:22px}.category-grid{gap:8px}.category{padding:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* Copertine visive dei dodici percorsi */
+.category{position:relative;isolation:isolate;overflow:hidden}
+.category:before{content:"";position:absolute;z-index:-1;inset:0;background-size:cover;background-position:center;opacity:.14;transition:opacity .25s,transform .35s}
+.category:hover:before{opacity:.23;transform:scale(1.035)}
+.category:nth-child(1):before{background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(2):before{background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(3):before{background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(4):before{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(5):before{background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(6):before{background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(7):before{background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(8):before{background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(9):before{background-image:url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(10):before{background-image:url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(11):before{background-image:url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=75')}
+.category:nth-child(12):before{background-image:url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=75')}
+.category .num,.category h3,.category p{position:relative}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#20352a;padding:10px 14px}
+.skip-link:focus{top:12px}
+
 </style>
 
 <meta name="author" content="Il Giardino di Animamente">
@@ -226,10 +247,11 @@ footer{background:#1f3027}
 
 </head>
 <body>
+<a class="skip-link" href="#home">Vai al contenuto</a>
 <header><div class="wrap nav">
 <a class="brand" href="#inizio" onclick="showHome()">Il Giardino di Animamente<small>Rivista culturale indipendente</small></a>
-<button class="menu" aria-label="Apri il menu" aria-expanded="false" onclick="toggleMenu()">☰</button>
-<nav id="menu">
+<button class="menu" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">☰</button>
+<nav id="menu" aria-label="Navigazione principale">
 <a href="#progetto" onclick="showHome()">Il progetto</a><a href="#percorsi" onclick="showHome()">Percorsi</a><a href="#articoli" onclick="showHome()">Biblioteca</a><a href="#incontri" onclick="showHome()">Incontri</a><a href="#" onclick="showPanel('manifesto');return false">Manifesto</a><a href="#" onclick="showPanel('dedica');return false">La dedica</a><a href="#" onclick="showPanel('approccio');return false">Il nostro approccio</a><a href="#" onclick="showPanel('contatti');return false">Contatti</a>
 </nav></div></header>
 <main id="home">
