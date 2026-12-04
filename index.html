@@ -226,6 +226,23 @@ footer{background:#1f3027}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:#20352a;padding:10px 14px}
 .skip-link:focus{top:12px}
 
+
+.article-page{max-width:980px;margin:0 auto}
+.article-cover{height:clamp(220px,38vw,430px);background-size:cover;background-position:center;border-radius:2px;margin:0 0 34px}
+.article-heading{max-width:790px;margin:0 auto 28px}
+.article-heading h2{font-size:clamp(36px,5vw,58px);line-height:1.12;margin:13px 0}
+.article-deck{font:italic 19px/1.65 var(--serif);color:#687468;max-width:700px}
+.article-toc{max-width:780px;margin:28px auto 36px;padding:20px 24px;background:#f0efe7;border-left:2px solid var(--gold)}
+.article-toc strong{font:19px var(--serif);color:var(--forest)}
+.article-toc ol{margin:12px 0 0;padding-left:22px;columns:2;column-gap:35px}
+.article-toc li{padding:4px 0;font-size:13px;color:#586459;break-inside:avoid}
+.article-toc a:hover{color:var(--gold);text-decoration:underline}
+.article-prose{max-width:780px;margin:0 auto}
+.article-related{margin:58px 0 0;padding-top:30px;border-top:1px solid var(--sand)}
+.article-related>h3{font-size:30px;margin:8px 0 22px}
+.article-related .magazine-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){.article-cover{height:230px}.article-toc ol{columns:1}.article-heading h2{font-size:36px}.article-related .magazine-results{grid-template-columns:1fr}}
+
 </style>
 
 <meta name="author" content="Il Giardino di Animamente">
@@ -243,6 +260,11 @@ footer{background:#1f3027}
 <meta name="twitter:description" content="Un giardino di idee, conoscenza e umanità.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Il Giardino di Animamente","url":"https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/","inLanguage":"it-IT","description":"Rivista culturale indipendente dedicata a educazione, conoscenza, società, spiritualità, natura, cultura e musica.","publisher":{"@type":"Organization","name":"Il Giardino di Animamente","email":"animamenteorg@gmail.com"}}
+
+function restoreMagazineRoute(){const match=location.hash.match(/^#lettura\/(.+)$/);if(!match)return;const slug=decodeURIComponent(match[1]);const list=window.ANIMA_ARTICLES||[];const index=list.findIndex(a=>magazineSlug(a.title)===slug);if(index>=0)showLibraryArticle(index);}
+window.addEventListener('hashchange',restoreMagazineRoute);
+restoreMagazineRoute();
+
 </script>
 
 </head>
@@ -439,11 +461,35 @@ function showCategory(name){
  const cards=items.map(a=>'<article class="library-item"><span class="tag">'+a.tag+'</span><h3>'+a.title+'</h3><button class="text-link" type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('');
  document.getElementById('detail-content').innerHTML='<div class="eyebrow">Percorso editoriale</div><h2>'+name+'</h2><p>'+intro+'</p><div class="library-list">'+(cards||'<p>Gli articoli di questa rubrica sono in preparazione.</p>')+'</div><p class="note-small">I contenuti distinguono fatti documentati, interpretazioni, tradizioni e testimonianze. Le fonti sono indicate alla fine di ciascun articolo.</p>';
 }
+function magazineSlug(title){return String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+const articleCovers={
+'Pedagogia ed educazione':'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=85',
+'Gnoseologia e ricerca della verità':'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=85',
+'Società e dignità':'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85',
+'Chakra':'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85',
+'Reiki':'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1400&q=85',
+'Spiritualità e fede':'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85',
+'Natura e alimentazione':'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=85',
+'Cultura e conoscenza':'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85',
+'Crescita personale':'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1400&q=85',
+'Il pane e l\'anima':'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=85',
+'Musica, parole e significati':'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85',
+'Il linguaggio dell’invisibile':'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85'
+};
 function showLibraryArticle(index){
- const a=(window.ANIMA_ARTICLES||[])[index]; if(!a)return;
+ const all=window.ANIMA_ARTICLES||[];
+ const a=all[index]; if(!a)return;
  document.title=a.title+' — Il Giardino di Animamente';
+ history.replaceState(null,'','#lettura/'+magazineSlug(a.title));
+ const parsed=document.createElement('div');parsed.innerHTML=a.body;
+ const headings=[...parsed.querySelectorAll('h3')];
+ headings.forEach((h,i)=>h.id='lettura-sezione-'+i);
+ const toc=headings.length?'<nav class="article-toc" aria-label="Indice dell’articolo"><strong>In questo articolo</strong><ol>'+headings.map((h,i)=>'<li><a href="#lettura-sezione-'+i+'">'+escapeMagazineText(h.textContent)+'</a></li>').join('')+'</ol></nav>':'';
+ const related=all.map((item,i)=>({...item,index:i})).filter(item=>item.category===a.category&&item.index!==index).slice(0,3);
+ const relatedHTML=related.length?'<section class="article-related"><div class="eyebrow">Continua a esplorare</div><h3>Altre letture da questo percorso</h3><div class="magazine-results">'+related.map(item=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(item.category)+'</span><h3>'+escapeMagazineText(item.title)+'</h3><button type="button" onclick="showLibraryArticle('+item.index+')">Leggi l’articolo →</button></article>').join('')+'</div></section>':'';
+ const cover=articleCovers[a.category]||articleCovers['Cultura e conoscenza'];
  showPanel('detail');
- document.getElementById('detail-content').innerHTML='<a class="back" href="#" onclick="showCategory(\''+a.category.replace(/'/g,"\\'")+'\');return false">← Torna alla rubrica</a><div class="eyebrow">'+a.tag+'</div><h2>'+a.title+'</h2><div class="prose">'+a.body+'</div>';
+ document.getElementById('detail-content').innerHTML='<div class="article-page"><a class="back" href="#" onclick="showCategory(\''+a.category.replace(/'/g,"\\'")+'\');return false">← Torna a '+escapeMagazineText(a.category)+'</a><div class="article-cover" style="background-image:linear-gradient(180deg,rgba(24,40,30,.05),rgba(24,40,30,.48)),url(\''+cover+'\')"></div><div class="article-heading"><span class="tag">'+escapeMagazineText(a.category)+' · '+escapeMagazineText(a.tag)+'</span><h2>'+escapeMagazineText(a.title)+'</h2><p class="article-deck">'+escapeMagazineText(magazineExcerpt(a.body))+'</p></div>'+toc+'<div class="prose article-prose">'+parsed.innerHTML+'</div>'+relatedHTML+'</div>';
 }
 const articles={
 educare:{tag:'Pedagogia · Educazione',title:'Educare: accompagnare senza sostituirsi',body:`<p>Educare non significa modellare una persona secondo un progetto prestabilito. Significa creare condizioni perché possa sviluppare capacità, autonomia, responsabilità e fiducia nelle proprie possibilità.</p><h3>La relazione viene prima della prestazione</h3><p>Ogni percorso educativo nasce da una relazione. Ascoltare non vuol dire rinunciare a orientare: vuol dire riconoscere l’altro come persona, con tempi, bisogni e risorse propri. Un adulto autorevole offre confini comprensibili, presenza e coerenza, senza occupare tutto lo spazio dell’esperienza altrui.</p><h3>Accompagnare l’autonomia</h3><p>Aiutare non equivale a fare al posto dell’altro. Un sostegno educativo efficace prova a calibrare l’aiuto: abbastanza vicino da non lasciare soli, abbastanza discreto da permettere tentativi, errori e conquiste. L’errore può diventare occasione di comprensione quando non viene trasformato in umiliazione.</p><h3>La dignità di chi cresce</h3><p>Bambini e ragazzi non sono contenitori da riempire né progetti da esibire. Sono soggetti di diritti, portatori di voce e partecipanti alla propria crescita. Educare richiede quindi attenzione al contesto, alle differenze e alle opportunità reali.</p><blockquote>Accompagnare è offrire una presenza che sostiene, senza sottrarre all’altro la possibilità di camminare.</blockquote><p class="note-small">Spunto di approfondimento: Convenzione ONU sui diritti dell’infanzia e dell’adolescenza (1989), in particolare i principi di non discriminazione, superiore interesse, sviluppo e ascolto del minore. Questo testo è una riflessione introduttiva, non un trattato pedagogico.</p>`},
