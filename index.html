@@ -533,6 +533,10 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a class="category" href="#" onclick="startTest('percorso');return false"><h3>🌿 Quale percorso è il tuo?</h3></a>
 <a class="category" href="#" onclick="startTest('anima');return false"><h3>✨ Che anima sei?</h3></a>
 <a class="category" href="#" onclick="startTest('giornata');return false"><h3>☀️ Di cosa hai bisogno oggi?</h3></a>
+<a class="category" href="#" onclick="startTest('fiore');return false"><h3>🌸 Che fiore sei?</h3></a>
+<a class="category" href="#" onclick="startTest('canzone');return false"><h3>🎵 Che canzone sei?</h3></a>
+<a class="category" href="#" onclick="startTest('stagione');return false"><h3>🍂 Che stagione sei?</h3></a>
+<a class="category" href="#" onclick="startTest('cuore');return false"><h3>💚 Cosa dice il tuo cuore?</h3></a>
 </div>
 <div class="editorial-card"><div id="quiz-box"><p style="text-align:center">Tocca un test qui sopra per iniziare. 💚</p></div></div>
 </div></section>
@@ -936,6 +940,23 @@ const TESTS={
   {q:'Cosa ti manca oggi?',a:[['Pace','Spiritualità e fede'],['Energia','Natura e alimentazione'],['Idee nuove','Cultura e conoscenza'],['Una mano amica','Società e dignità']]},
   {q:'Stasera vorresti…',a:[['Rilassarmi','Reiki'],['Imparare qualcosa','Pedagogia ed educazione'],['Sognare un po\u2019','Il linguaggio dell\u2019invisibile'],['Sentirmi in equilibrio','Chakra']]}]}
 };
+
+TESTS.fiore={title:'Il fiore che ti somiglia ti porta a leggere',q:[
+ {q:'Come cresci?',a:[['Con calma, al sole','Natura e alimentazione'],['Anche tra le pietre','Crescita personale'],['Vicino a chi amo','Il pane e l\u2019anima'],['Verso il cielo','Spiritualità e fede']]},
+ {q:'Il tuo profumo è…',a:[['Dolce e delicato','Reiki'],['Forte e vivo','Musica, parole e significati'],['Antico, di ricordi','Cultura e conoscenza'],['Misterioso','Il linguaggio dell\u2019invisibile']]},
+ {q:'Quando fiorisci?',a:[['Quando imparo','Pedagogia ed educazione'],['Quando capisco','Gnoseologia e ricerca della verità'],['Quando dono','Società e dignità'],['Quando mi sento in equilibrio','Chakra']]}]};
+TESTS.canzone={title:'La canzone che sei ti porta a leggere',q:[
+ {q:'Il tuo ritmo è…',a:[['Lento e dolce','Reiki'],['Allegro e pieno di vita','Musica, parole e significati'],['Profondo e pensieroso','Gnoseologia e ricerca della verità'],['Caldo come casa','Il pane e l\u2019anima']]},
+ {q:'Le tue parole parlano di…',a:[['Amore e fede','Spiritualità e fede'],['Crescita e coraggio','Crescita personale'],['Storie e ricordi','Cultura e conoscenza'],['Natura e libertà','Natura e alimentazione']]},
+ {q:'Chi ti ascolta si sente…',a:[['Capito','Società e dignità'],['Ispirato a imparare','Pedagogia ed educazione'],['In pace','Chakra'],['Avvolto dal mistero','Il linguaggio dell\u2019invisibile']]}]};
+TESTS.stagione={title:'La stagione che sei ti porta a leggere',q:[
+ {q:'La tua luce è…',a:[['Nuova, di primavera','Pedagogia ed educazione'],['Forte, d\u2019estate','Natura e alimentazione'],['Calda, d\u2019autunno','Il pane e l\u2019anima'],['Silenziosa, d\u2019inverno','Spiritualità e fede']]},
+ {q:'Cosa fai con il tempo?',a:[['Lo uso per capire','Gnoseologia e ricerca della verità'],['Lo dono agli altri','Società e dignità'],['Lo riempio di musica','Musica, parole e significati'],['Lo uso per crescere','Crescita personale']]},
+ {q:'Il tuo cielo preferito?',a:[['Stellato e misterioso','Il linguaggio dell\u2019invisibile'],['Chiaro e sereno','Reiki'],['Pieno di colori','Chakra'],['Come in un libro antico','Cultura e conoscenza']]}]};
+TESTS.cuore={title:'Il tuo cuore ti porta a leggere',q:[
+ {q:'Cosa ti pesa sul cuore?',a:[['La stanchezza','Crescita personale'],['Un dubbio','Gnoseologia e ricerca della verità'],['La nostalgia di casa','Il pane e l\u2019anima'],['La voglia di pace','Spiritualità e fede']]},
+ {q:'Cosa ti scalda il cuore?',a:[['Aiutare qualcuno','Società e dignità'],['Imparare qualcosa di nuovo','Pedagogia ed educazione'],['Una canzone amata','Musica, parole e significati'],['La natura','Natura e alimentazione']]},
+ {q:'Cosa desidera il tuo cuore?',a:[['Equilibrio','Chakra'],['Riposo vero','Reiki'],['Bellezza e cultura','Cultura e conoscenza'],['Un segno dal cielo','Il linguaggio dell\u2019invisibile']]}]};
 let currentQuiz=QUIZ;let quizTitle='L\u2019articolo che ti rappresenta è:';
 function startTest(key){if(key==='articolo'){currentQuiz=QUIZ;quizTitle='L\u2019articolo che ti rappresenta è:';}else{currentQuiz=TESTS[key].q;quizTitle=TESTS[key].title+':';}restartQuiz();document.getElementById('quiz-box').scrollIntoView({behavior:'smooth',block:'center'});}
 const quizScores={};
