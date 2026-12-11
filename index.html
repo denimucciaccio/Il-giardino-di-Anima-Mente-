@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f2e9">
-<meta name="description" content="Il Giardino di Animamente è una rivista culturale indipendente dedicata a educazione, gnoseologia, cultura, spiritualità, musica, natura, alimentazione e bene comune.">
-<title>Il Giardino di Animamente — Rivista culturale indipendente</title>
+<meta name="description" content="Il Giardino di Animamente: una rivista libera, con parole semplici. Educazione, cultura, spiritualità, musica, natura e cibo. Articoli da leggere con calma.">
+<title>Il Giardino di Animamente — Idee e storie con parole semplici</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -269,206 +269,462 @@ footer .footer-links a{padding:10px 0}
  .magazine-search button{width:100%}
 }
 /* Lettura facile */ body{font-size:17px;line-height:1.65} .category p{font-size:15px;line-height:1.55} .intro,.hero p{font-size:18px;line-height:1.65}
+
+/* Accessibilità, tocchi grandi e sezione Oroscopo */
+:focus-visible{outline:3px solid #b59a68;outline-offset:3px;border-radius:2px}
+.eyebrow,.tag{color:#4c6653}
+.note .eyebrow,.mag-feature .tag,.invisible-card-content .tag{color:#ead9b5}
+.num{color:#7a6234}
+.muted,.intro{color:#55614f}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:10px 6px;font-size:12px}
+.text-link{display:inline-flex;align-items:center;min-height:48px}
+nav a{display:inline-flex;align-items:center;min-height:48px}
+footer .footer-links a{display:inline-flex;align-items:center;min-height:48px;padding:10px 4px}
+.mag-result button,.mag-feature button,.library-item .text-link{min-height:48px;padding-top:10px}
+.article-toc a{display:inline-block;padding:8px 2px}
+.prose a{text-decoration:underline;text-underline-offset:3px}
+body{overflow-wrap:break-word}
+.oroscopo-home{background:#e9e8df}
+.oroscopo-card{background:var(--paper);border:1px solid var(--sand);padding:28px;max-width:760px}
+.oroscopo-card p{font-size:17px;color:#4d584c}
+.oroscopo-disclaimer{background:#f3ecd9;border:2px solid var(--gold);padding:18px 20px;margin:22px 0;max-width:820px;font-size:16px;line-height:1.6}
+.sign-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0;max-width:900px}
+.sign-btn{min-height:104px;padding:14px 8px;background:var(--paper);border:1px solid var(--sand);border-radius:4px;cursor:pointer;color:var(--ink);text-align:center}
+.sign-btn:hover{border-color:var(--gold)}
+.sign-btn[aria-pressed="true"]{background:#e5e9df;border:2px solid var(--sage-dark)}
+.sign-btn .sym{display:block;font-size:34px;line-height:1.2}
+.sign-btn .nm{display:block;font:600 17px var(--sans);margin:4px 0 2px}
+.sign-btn .dt{display:block;font-size:13px;color:#55614f}
+.sign-detail{background:var(--paper);border:1px solid var(--sand);padding:26px;max-width:820px;margin:10px 0 30px}
+.sign-detail h3{font-size:30px;margin:6px 0 12px}
+.sign-detail p{font-size:17px;color:#424f42}
+.sign-daily{background:#eef0e6;border-left:4px solid var(--gold);padding:16px 18px;margin-top:18px}
+.birth-box{background:var(--paper);border:1px solid var(--sand);padding:22px;max-width:820px;margin:22px 0}
+.birth-box label{display:block;font-weight:600;margin-bottom:10px}
+.birth-row{display:flex;gap:10px;flex-wrap:wrap}
+.birth-row input{flex:1 1 200px;min-height:52px;font-size:17px;padding:10px 12px;border:1px solid #b9bfae;border-radius:3px;background:#fff;color:var(--ink)}
+.birth-row button{min-height:52px;padding:12px 22px;background:var(--sage-dark);color:#fff;border:0;border-radius:3px;font-size:15px;cursor:pointer}
+.birth-note{font-size:14px;color:#55614f;margin:12px 0 0}
+.article-endnav{display:flex;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--sand)}
+.article-endnav button{min-height:52px;padding:12px 20px;background:var(--sage-dark);color:#fff;border:0;border-radius:3px;font-size:15px;cursor:pointer}
+.reading-time{font-size:13px;color:#55614f}
+@media(max-width:640px){.sign-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sign-btn{min-height:96px}.oroscopo-card,.sign-detail,.birth-box{padding:20px}}
+
+/* ===== Testo grande e leggibile (richiesta di Denise) =====
+   Scala: --text-scale cambia la dimensione radice; tutte le misure qui
+   sotto sono in rem, quindi A- / A+ ingrandiscono tutto il testo. */
+:root{--text-scale:1}
+html{font-size:calc(19px * var(--text-scale));scroll-padding-top:104px}
+body{font-size:1rem;line-height:1.7;overflow-wrap:break-word}
+p,li{overflow-wrap:break-word}
+img,video,iframe,table{max-width:100%}
+:where(.category-grid,.magazine-results,.sign-grid,.library-list,.values,.food-grid,.article-grid,.editorial-grid,.project-grid,.magazine-top,.magazine-featured,.culture-band-inner,.invisible-grid,.music-grid,.gnoseology-grid,.footer-grid)>*{min-width:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Header: marchio, menu e pulsanti A- / A+ sempre raggiungibili */
+.nav{gap:16px;padding:8px 0}
+.brand{font-size:1.16rem;line-height:1.2;min-width:0;overflow-wrap:break-word}
+.brand small{font-size:.74rem;letter-spacing:.12em;line-height:1.45}
+nav{font-size:.84rem;letter-spacing:.05em;gap:14px}
+nav a{min-height:48px;padding:12px 6px}
+.menu{font-size:1.58rem;min-width:52px;min-height:52px;padding:6px;flex:0 0 auto;cursor:pointer}
+.text-size-controls{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.text-size-controls button{min-width:48px;min-height:48px;padding:8px 10px;border:2px solid var(--sage-dark);background:#fffdf8;color:var(--sage-dark);border-radius:8px;font-size:19px;font-weight:700;line-height:1;cursor:pointer}
+.text-size-controls button:last-of-type{font-size:22px}
+.text-size-controls button:hover{background:var(--sage-pale)}
+.text-size-controls button:disabled{opacity:.4;cursor:default;background:#fffdf8}
+
+/* Etichette e note: mai sotto i 14px (a scala 100%) */
+.eyebrow,.tag{font-size:.79rem;letter-spacing:.12em;line-height:1.5}
+.pill{font-size:.79rem;letter-spacing:.08em;padding:8px 12px;line-height:1.5}
+.note-small,.prose .note-small{font-size:.84rem;line-height:1.65}
+.reading-time{font-size:.84rem;line-height:1.55}
+.magazine-count{font-size:.89rem;line-height:1.6}
+.article-byline{font-size:.89rem;line-height:1.6;color:#55614f}
+.birth-note{font-size:.89rem;line-height:1.6}
+.sign-btn .dt{font-size:.84rem;line-height:1.5}
+.memorial-mark{font-size:.89rem}
+.manifesto-subtitle{font-size:.84rem;letter-spacing:.08em;line-height:1.6}
+.manifesto-closing span{font-size:.79rem;letter-spacing:.14em}
+.footer-small{font-size:.89rem;line-height:1.65;max-width:460px}
+.footer-links{font-size:.89rem}
+.copyright{font-size:.79rem;line-height:1.6}
+.skip-link{font-size:1rem;padding:14px 18px}
+
+/* Titoli proporzionati */
+h2{font-size:clamp(2rem,8vw,2.63rem);line-height:1.18;overflow-wrap:break-word}
+h3{font-size:1.37rem;line-height:1.3;overflow-wrap:break-word}
+.hero h1{font-size:clamp(2.37rem,12vw,4.5rem);line-height:1.08;overflow-wrap:break-word}
+.memorial h2{font-size:clamp(1.95rem,7.5vw,2.42rem)}
+.manifesto-hero h2{font-size:clamp(2.05rem,8vw,3.16rem);line-height:1.18}
+.article-heading h2{font-size:clamp(2.05rem,9vw,3.16rem);line-height:1.15}
+.mag-feature h3{font-size:clamp(1.58rem,6vw,2rem)}
+.article-related>h3{font-size:1.74rem}
+.footer-brand{font-size:1.74rem;line-height:1.25}
+
+/* Corpo del testo e introduzioni */
+.hero .lead,.lead{font-size:1.08rem;line-height:1.65}
+.hero-note{font-size:1.05rem;line-height:1.6}
+.intro{font-size:1.03rem;line-height:1.65}
+.note p{font-size:1.05rem;line-height:1.7}
+.quote{font-size:1.42rem;line-height:1.5}
+.memorial p{font-size:1.05rem;line-height:1.7}
+.contact-box p{font-size:1.03rem;line-height:1.7}
+.editorial ul{font-size:1.03rem;line-height:1.65}
+.editorial li{padding:7px 0}
+.editorial-card h3{font-size:1.42rem}
+.editorial-card p{font-size:1.03rem;line-height:1.7}
+.value h3{font-size:1.32rem}
+.value p{font-size:1rem;line-height:1.65}
+.invisible-card-content h3{font-size:1.74rem}
+.invisible-card-content p{font-size:1.03rem;line-height:1.7}
+.invisible-note{font-size:1.03rem;line-height:1.7}
+.food-card h3{font-size:1.37rem}
+.food-card p{font-size:1rem;line-height:1.65}
+.food-note{font-size:1.37rem;line-height:1.55}
+.magazine-empty{font-size:1.03rem;line-height:1.65}
+.culture-band p{font-size:1.03rem;line-height:1.7}
+
+/* Schede dei dodici percorsi e schede articoli */
+.category{padding:22px;min-height:168px}
+.category .num{font-size:.95rem}
+.category h3{font-size:1.42rem;line-height:1.3;margin:10px 0 8px}
+.category p{font-size:1.03rem;line-height:1.6}
+.article h3{font-size:1.37rem}
+.article p{font-size:1rem;line-height:1.65}
+.mag-result{padding:22px}
+.mag-result h3{font-size:1.37rem;line-height:1.3}
+.mag-result p{font-size:1rem;line-height:1.65}
+.mag-feature p{font-size:1.03rem;line-height:1.65}
+.library-item h3{font-size:1.42rem;line-height:1.3}
+.library-item p{font-size:1.03rem;line-height:1.65}
+
+/* Articoli e pagine di testo: 20px, interlinea 1.7 */
+.prose p,.prose li{font-size:1.05rem;line-height:1.7}
+.article-prose p,.article-prose li{font-size:1.05rem;line-height:1.7}
+.prose h3{font-size:1.58rem;line-height:1.3}
+.prose blockquote{font-size:1.32rem;line-height:1.55}
+.article-deck{font-size:1.16rem;line-height:1.65}
+.article-toc strong{font-size:1.16rem}
+.article-toc li{font-size:.95rem;line-height:1.6;padding:2px 0}
+.article-toc a{display:inline-flex;align-items:center;min-height:48px;padding:10px 4px}
+.article-sources p,.article-sources li{font-size:1.05rem;line-height:1.7}
+.article-sources h3{font-size:1.58rem}
+.article-sources a{display:inline-flex;align-items:center;min-height:48px;padding:10px 2px;overflow-wrap:anywhere}
+.manifesto-lead{font-size:1.32rem!important;line-height:1.65}
+.manifesto-closing h3{font-size:1.53rem;line-height:1.45}
+.manifesto-final{font-size:1.84rem!important;line-height:1.4}
+
+/* Oroscopo */
+.oroscopo-card p{font-size:1.08rem;line-height:1.7}
+.oroscopo-disclaimer{font-size:1.03rem;line-height:1.65}
+.sign-btn .sym{font-size:2rem}
+.sign-btn{padding:14px 4px}
+.sign-btn .nm{font-size:1.02rem;line-height:1.35}
+.sign-detail h3{font-size:1.74rem}
+.sign-detail p{font-size:1.08rem;line-height:1.7}
+.birth-box label{font-size:1.05rem;line-height:1.6}
+.birth-row input{font-size:1.05rem;min-height:56px;min-width:0}
+.birth-row button{font-size:1rem;min-height:56px;padding:14px 22px}
+
+/* Pulsanti e collegamenti: testo grande, area toccabile almeno 48px */
+.btn{font-size:.89rem;letter-spacing:.04em;line-height:1.4;min-height:56px;padding:14px 20px;text-align:center}
+.text-link,.back,.library-item .text-link{font-size:.89rem;letter-spacing:.03em;line-height:1.45;min-height:48px;padding-top:12px;padding-bottom:10px}
+.mag-result button,.mag-feature button{font-size:.89rem;letter-spacing:.03em;line-height:1.45;min-height:48px;padding-top:12px;padding-bottom:10px}
+.magazine-search input{font-size:1.05rem;min-height:56px;min-width:0}
+.magazine-search button{font-size:.89rem;letter-spacing:.04em;min-height:52px;padding:13px 18px}
+.article-endnav button{font-size:1rem;min-height:56px;padding:14px 20px}
+footer .footer-links a{min-height:48px;padding:12px 4px}
+.footer-small a{display:inline-flex;align-items:center;min-height:48px;padding:10px 2px;overflow-wrap:anywhere}
+.prose a{overflow-wrap:anywhere}
+
+@media(max-width:800px){
+ html{scroll-padding-top:150px}
+ .nav{gap:10px;flex-wrap:nowrap}
+ .brand{order:1;flex:1 1 auto}
+ .text-size-controls{order:2}
+ .menu{order:3}
+ nav{top:100%;font-size:1rem;letter-spacing:.03em;padding:12px 20px 18px}
+ nav a{width:100%;min-height:52px;padding:14px 4px}
+ .category{min-height:0}
+ .hero .actions .btn{flex:1 1 100%}
+}
+@media(max-width:460px){
+ .wrap{width:calc(100% - 32px)}
+ .brand{font-size:1.05rem}
+ .category-grid,.article-grid,.magazine-results{grid-template-columns:minmax(0,1fr)}
+ .category{padding:20px}
+ .manifesto-hero{padding:34px 18px}
+ .editorial-card,.oroscopo-card,.sign-detail,.birth-box,.contact-box,.detail-card{padding:20px}
+ .birth-row button{flex:1 1 100%}
+ .article-endnav button{flex:1 1 100%}
+}
 </style>
 
 <meta name="author" content="Il Giardino di Animamente">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Il Giardino di Animamente">
-<meta property="og:title" content="Il Giardino di Animamente — Un giardino di idee, conoscenza e umanità">
-<meta property="og:description" content="Una rivista culturale indipendente: educazione, conoscenza, società, spiritualità, natura, cultura e musica.">
+<meta property="og:title" content="Il Giardino di Animamente — Idee e storie con parole semplici">
+<meta property="og:description" content="Una rivista libera, con parole semplici: educazione, cultura, spiritualità, natura e musica.">
 <meta property="og:url" content="https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Il Giardino di Animamente">
-<meta name="twitter:description" content="Un giardino di idee, conoscenza e umanità.">
+<meta name="twitter:description" content="Idee e storie con parole semplici, da leggere con calma.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85">
+<meta property="og:image:alt" content="Un bosco verde pieno di luce, immagine del Giardino di Animamente">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Il Giardino di Animamente","url":"https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/","inLanguage":"it-IT","description":"Rivista culturale indipendente dedicata a educazione, conoscenza, società, spiritualità, natura, cultura e musica.","publisher":{"@type":"Organization","name":"Il Giardino di Animamente","email":"animamenteorg@gmail.com"}}
-
-function restoreMagazineRoute(){const match=location.hash.match(/^#lettura\/(.+)$/);if(!match)return;const slug=decodeURIComponent(match[1]);const list=window.ANIMA_ARTICLES||[];const index=list.findIndex(a=>magazineSlug(a.title)===slug);if(index>=0)showLibraryArticle(index);}
-window.addEventListener('hashchange',restoreMagazineRoute);
-restoreMagazineRoute();
+{"@context":"https://schema.org","@type":"WebSite","name":"Il Giardino di Animamente","url":"https://denimucciaccio.github.io/Il-giardino-di-Anima-Mente-/","inLanguage":"it-IT","description":"Una rivista libera, con parole semplici: educazione, cultura, spiritualità, natura e musica.","publisher":{"@type":"Organization","name":"Il Giardino di Animamente","email":"animamenteorg@gmail.com"}}
 
 </script>
 
+<script>
+/* Ripristina la dimensione del testo scelta con A- / A+ */
+try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if([0.875,1,1.125,1.25].indexOf(giardinoScala)>=0){document.documentElement.style.setProperty('--text-scale',giardinoScala);}}catch(e){}
+</script>
 </head>
 <body>
-<a class="skip-link" href="#home">Vai al contenuto</a>
+<a class="skip-link" href="#home">Vai subito al testo della pagina</a>
 <header><div class="wrap nav">
-<a class="brand" href="#inizio" onclick="goToSection('inizio');return false">Il Giardino di Animamente<small>Rivista culturale indipendente</small></a>
+<a class="brand" href="#inizio" onclick="goToSection('inizio');return false">Il Giardino di Animamente<small>Una rivista libera, con parole semplici</small></a>
+<nav id="menu" aria-label="Menu principale">
+<a href="#inizio" onclick="goToSection('inizio');return false">Inizio</a><a href="#percorsi" onclick="goToSection('percorsi');return false">Percorsi</a><a href="#articoli" onclick="goToSection('articoli');return false">Biblioteca</a><a href="#incontri" onclick="goToSection('incontri');return false">Incontro</a><a href="#progetto" onclick="goToSection('progetto');return false">Il progetto</a><a href="#oroscopo" onclick="showPanel('oroscopo');return false">Oroscopo ✨</a>
+</nav><div class="text-size-controls" role="group" aria-label="Grandezza del testo">
+<button type="button" id="text-size-down" onclick="changeTextSize(-1)" aria-label="Testo più piccolo" title="Testo più piccolo">A&minus;</button>
+<button type="button" id="text-size-up" onclick="changeTextSize(1)" aria-label="Testo più grande" title="Testo più grande">A+</button>
+<span class="sr-only" id="text-size-status" aria-live="polite"></span>
+</div>
 <button class="menu" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">☰</button>
-<nav id="menu" aria-label="Navigazione principale">
-<a href="#inizio" onclick="goToSection('inizio');return false">Inizio</a><a href="#percorsi" onclick="goToSection('percorsi');return false">Percorsi</a><a href="#articoli" onclick="goToSection('articoli');return false">Biblioteca</a><a href="#incontri" onclick="goToSection('incontri');return false">Incontro</a><a href="#progetto" onclick="goToSection('progetto');return false">Il progetto</a>
-</nav></div></header>
+</div></header>
 <main id="home">
 <section class="hero" id="inizio"><div class="wrap">
-<div class="eyebrow">Rivista culturale indipendente · Italia e mondo</div>
+<div class="eyebrow">Una rivista libera · Dall’Italia, per tutti</div>
 <h1>Il Giardino di <em>Animamente</em></h1>
-<p class="lead">Benvenuta, benvenuto nel Giardino. Qui parliamo di educazione, cultura, spiritualità e vita di ogni giorno, con parole semplici e storie vere. Prendi un articolo, leggi con calma e lascia che una domanda ti accompagni.</p>
-<div class="actions"><a class="btn" href="#percorsi" onclick="goToSection('percorsi');return false">Esplora i percorsi</a><a class="btn outline" href="#articoli" onclick="goToSection('articoli');return false">Articoli da leggere</a></div>
-<div class="hero-note">Dodici strade da esplorare. Una curiosità che continua a fiorire. 🌿</div>
+<p class="lead">Benvenuta, benvenuto nel Giardino. Qui parliamo di educazione, cultura, spiritualità e vita di ogni giorno. Usiamo parole semplici. Scegli un articolo, leggilo con calma e porta con te una domanda.</p>
+<div class="actions"><a class="btn" href="#percorsi" onclick="goToSection('percorsi');return false">Vedi i dodici percorsi</a><a class="btn outline" href="#articoli" onclick="goToSection('articoli');return false">Leggi gli articoli</a></div>
+<div class="hero-note">Dodici percorsi da scoprire, un articolo alla volta. 🌿</div>
 </div></section>
 <section class="memorial" aria-labelledby="memorial-title">
  <div class="wrap"><div class="memorial-inner">
-  <div class="memorial-mark">Una dedica che custodiamo</div>
+  <div class="memorial-mark">Una dedica per ricordare</div>
   <h2 id="memorial-title">A Victor. E a tutte le giovani vite che non hanno avuto voce.</h2>
-  <p>In memoria di mio zio Victor e di tutte le giovani vite che non hanno avuto voce. Perché ogni storia merita ascolto e dignità.</p>
+  <p>In memoria di mio zio Victor e di tutte le giovani vite che non hanno avuto voce. Ogni storia merita di essere ascoltata. Ogni persona merita rispetto.</p>
   <a class="text-link" href="#" onclick="showPanel('dedica');return false">Leggi la dedica</a>
  </div></div>
 </section>
 <section class="categories" id="percorsi"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Scegli da dove iniziare</div><h2>I dodici percorsi del Giardino</h2></div><p class="intro">Tocca la scheda che ti incuriosisce di più: dentro trovi gli articoli da leggere.</p></div>
+<div class="section-head"><div><div class="eyebrow">Scegli da dove iniziare</div><h2>I dodici percorsi del Giardino</h2></div><p class="intro">Tocca una scheda. Dentro trovi gli articoli di quel percorso.</p></div>
 <div class="category-grid">
-<a class="category" href="#" onclick="showCategory('Pedagogia ed educazione');return false"><span class="num">01</span><h3>Pedagogia ed educazione</h3><p>Imparare, crescere, accompagnare.</p></a>
-<a class="category" href="#" onclick="showCategory('Gnoseologia e ricerca della verità');return false"><span class="num">02</span><h3>Gnoseologia e ricerca della verità</h3><p>Come capiamo le cose? E come distinguiamo i fatti dalle opinioni?</p></a>
-<a class="category" href="#" onclick="showCategory('Società e dignità');return false"><span class="num">03</span><h3>Società e dignità</h3><p>Diritti, rispetto e cura degli altri.</p></a>
-<a class="category" href="#" onclick="showCategory('Chakra');return false"><span class="num">04</span><h3>Chakra</h3><p>Storia e simboli di una tradizione antica.</p></a>
-<a class="category" href="#" onclick="showCategory('Reiki');return false"><span class="num">05</span><h3>Reiki</h3><p>La sua storia, la pratica e le testimonianze.</p></a>
-<a class="category" href="#" onclick="showCategory('Spiritualità e fede');return false"><span class="num">06</span><h3>Spiritualità e fede</h3><p>Fede, preghiera e ricerca di senso.</p></a>
+<a class="category" href="#" onclick="showCategory('Pedagogia ed educazione');return false"><span class="num">01</span><h3>Pedagogia ed educazione</h3><p>Come impariamo e cresciamo. E come gli adulti possono aiutare bambini e ragazzi.</p></a>
+<a class="category" href="#" onclick="showCategory('Gnoseologia e ricerca della verità');return false"><span class="num">02</span><h3>Gnoseologia e ricerca della verità</h3><p>«Gnoseologia» vuol dire: come conosciamo le cose? Come capiamo se una cosa è vera o è solo un’opinione?</p></a>
+<a class="category" href="#" onclick="showCategory('Società e dignità');return false"><span class="num">03</span><h3>Società e dignità</h3><p>I diritti di tutti, il rispetto e l’aiuto per chi è in difficoltà.</p></a>
+<a class="category" href="#" onclick="showCategory('Chakra');return false"><span class="num">04</span><h3>Chakra</h3><p>I chakra sono «centri di energia» del corpo, secondo antiche tradizioni dell’Asia. Qui trovi la loro storia e i loro simboli, raccontati con onestà.</p></a>
+<a class="category" href="#" onclick="showCategory('Reiki');return false"><span class="num">05</span><h3>Reiki</h3><p>Il Reiki è una pratica nata in Giappone per rilassarsi. Qui trovi la sua storia e i racconti di chi lo prova.</p></a>
+<a class="category" href="#" onclick="showCategory('Spiritualità e fede');return false"><span class="num">06</span><h3>Spiritualità e fede</h3><p>Fede, preghiera e domande sul senso della vita.</p></a>
 
-<a class="category" href="#" onclick="showCategory('Natura e alimentazione');return false"><span class="num">07</span><h3>Natura e alimentazione</h3><p>Ambiente, cibo e benessere di ogni giorno.</p></a>
-<a class="category" href="#" onclick="showCategory('Cultura e conoscenza');return false"><span class="num">08</span><h3>Cultura e conoscenza</h3><p>Libri, storia, arte e grandi idee.</p></a>
-<a class="category" href="#" onclick="showCategory('Crescita personale');return false"><span class="num">09</span><h3>Crescita personale</h3><p>Crescere, cambiare, conoscersi meglio.</p></a>
-<a class="category" href="#" onclick="showCategory('Il pane e l\'anima');return false"><span class="num">10</span><h3>Il pane e l’anima</h3><p>Cibo, ricette, memoria e condivisione.</p></a>
-<a class="category" href="#" onclick="showCategory('Musica, parole e significati');return false"><span class="num">11</span><h3>Musica, parole e significati</h3><p>Le canzoni e le storie che raccontano.</p></a>
-<a class="category" href="#" onclick="showCategory('Il linguaggio dell’invisibile');return false"><span class="num">12</span><h3>Il linguaggio dell’invisibile</h3><p>Angeli, sogni, numeri e tradizioni spirituali.</p></a></div></div></section>
+<a class="category" href="#" onclick="showCategory('Natura e alimentazione');return false"><span class="num">07</span><h3>Natura e alimentazione</h3><p>Natura, cibo e stare bene ogni giorno.</p></a>
+<a class="category" href="#" onclick="showCategory('Cultura e conoscenza');return false"><span class="num">08</span><h3>Cultura e conoscenza</h3><p>Libri, storia, arte e idee importanti.</p></a>
+<a class="category" href="#" onclick="showCategory('Crescita personale');return false"><span class="num">09</span><h3>Crescita personale</h3><p>Capirsi meglio, cambiare abitudini e crescere un passo alla volta.</p></a>
+<a class="category" href="#" onclick="showCategory('Il pane e l\'anima');return false"><span class="num">10</span><h3>Il pane e l’anima</h3><p>Cibo, ricette, ricordi e stare insieme a tavola.</p></a>
+<a class="category" href="#" onclick="showCategory('Musica, parole e significati');return false"><span class="num">11</span><h3>Musica, parole e significati</h3><p>Le canzoni: le parole, le storie e cosa vogliono dirci.</p></a>
+<a class="category" href="#" onclick="showCategory('Il linguaggio dell’invisibile');return false"><span class="num">12</span><h3>Il linguaggio dell’invisibile</h3><p>Angeli, sogni, numeri che tornano e tradizioni spirituali.</p></a></div></div></section>
 <section class="magazine" id="articoli" aria-labelledby="magazine-title">
  <div class="wrap">
   <div class="magazine-top">
-   <div><div class="eyebrow">La biblioteca del Giardino</div><h2 id="magazine-title">Articoli da leggere</h2><p class="intro">Cerca una parola che ti interessa, oppure inizia dagli articoli più nuovi. In fondo a ogni articolo trovi le fonti.</p></div>
-   <div class="magazine-search" role="search"><input id="magazine-search" type="search" placeholder="Cerca un tema o un articolo…" aria-label="Cerca negli articoli"><button type="button" id="magazine-search-clear">Azzera</button></div>
+   <div><div class="eyebrow">La nostra biblioteca</div><h2 id="magazine-title">Articoli da leggere</h2><p class="intro">Scrivi una parola per cercare un articolo. Oppure parti da quelli più nuovi. Alla fine di ogni articolo trovi le fonti: da dove abbiamo preso le informazioni.</p></div>
+   <div class="magazine-search" role="search"><input id="magazine-search" type="search" placeholder="Scrivi una parola da cercare…" aria-label="Cerca un articolo"><button type="button" id="magazine-search-clear">Cancella la ricerca</button></div>
   </div>
-  <div id="magazine-featured" class="magazine-featured" aria-label="Articoli più recenti"></div>
+  <div id="magazine-featured" class="magazine-featured" aria-label="Articoli più nuovi"></div>
   <div class="magazine-count" id="magazine-count" aria-live="polite"></div>
   <div id="magazine-results" class="magazine-results"></div>
  </div>
 </section>
 <section class="categories" id="taccuino"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Il taccuino</div><h2>Una domanda per te</h2></div><p class="intro">Piccole domande da portare con te durante la giornata.</p></div>
+<div class="section-head"><div><div class="eyebrow">Il taccuino: pensieri per te</div><h2>Una domanda per te</h2></div><p class="intro">Domande semplici da portare con te oggi.</p></div>
 <div class="values">
-<div class="value"><h3>La domanda del mese</h3><p>C’è una cosa che dai per scontata? Da dove viene questa idea: l’hai verificata tu, te l’hanno insegnata, o la senti vera dentro di te?</p></div>
+<div class="value"><h3>La domanda del mese</h3><p>C’è una cosa che credi vera senza pensarci? Da dove viene questa idea? L’hai controllata tu? Te l’hanno insegnata? O la senti vera dentro di te?</p></div>
 <div class="value"><h3>Una pausa di ascolto</h3><p>Fermati un minuto. Come ti senti oggi? Di cosa hai bisogno davvero?</p></div>
-<div class="value"><h3>Una lettura consapevole</h3><p>Quando leggi una notizia, guarda sempre chi l’ha scritta e quando.</p></div>
+<div class="value"><h3>Leggere con attenzione</h3><p>Quando leggi una notizia, chiediti: chi l’ha scritta? Quando? Da dove vengono le informazioni?</p></div>
 </div>
-<div class="editorial-card" style="margin-top:30px"><h3>Tre parole da tenere a mente</h3><p><strong>Consapevolezza:</strong> accorgersi di quello che succede dentro e fuori di noi. <strong>Discernimento:</strong> pensare bene prima di credere a qualcosa. <strong>Responsabilità:</strong> sapere che le nostre parole e scelte hanno effetti sugli altri.</p></div>
+<div class="editorial-card" style="margin-top:30px"><h3>Tre parole da tenere a mente</h3><p><strong>Consapevolezza:</strong> accorgersi di quello che succede dentro e fuori di noi. <strong>Discernimento:</strong> fermarsi a pensare: «È vero? Come lo so?». <strong>Responsabilità:</strong> ricordare che le nostre parole e le nostre azioni fanno effetto sugli altri.</p></div>
+</div></section>
+<section class="oroscopo-home" id="oroscopo-home"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">Una novità del Giardino</div><h2>L’Oroscopo del Giardino ✨</h2></div><p class="intro">Dodici segni. Per ognuno, un piccolo ritratto da leggere con calma.</p></div>
+<div class="oroscopo-card"><p>Scopri com’è il tuo segno, le sue qualità e una domanda per te. C’è anche uno <strong>spunto del giorno</strong> per ogni segno. Ricorda: l’oroscopo è una tradizione antica. Non è scienza e non può dire il tuo futuro. È solo un modo per pensare a te.</p>
+<a class="btn" href="#oroscopo" onclick="showPanel('oroscopo');return false">Scopri il tuo segno ✨</a></div>
 </div></section>
 <section class="project" id="incontri"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Parliamone insieme</div><h2>Incontro di ascolto e riflessione</h2></div><p class="intro">Un momento tranquillo per fermarti, raccontare e guardare le cose da un altro punto di vista. Senza giudizio, con rispetto.</p></div>
+<div class="section-head"><div><div class="eyebrow">Parliamone insieme</div><h2>Incontro di ascolto e riflessione</h2></div><p class="intro">Un momento tranquillo per fermarti e raccontare. Guardiamo le cose insieme, da un altro punto di vista. Senza giudicare, con rispetto.</p></div>
 <div class="editorial-card" style="max-width:760px">
-<span class="pill">Incontro individuale · 45–50 minuti</span>
-<h3 style="font-size:38px;color:var(--sage);margin:12px 0">25 €</h3>
-<p>Parliamone insieme e ascolto non clinico, dedicato alla riflessione personale e alla condivisione di idee e letture. L’incontro non comprende diagnosi, valutazioni psicologiche, trattamenti, psicoterapia né consulenza pedagogica professionale.</p>
-<p style="font-size:12px;color:var(--muted)">Il servizio non sostituisce il parere o l’intervento di professionisti qualificati e non è indicato per situazioni di emergenza o per bisogni di cura. Prima di attivare prenotazioni e pagamenti, saranno definiti i dettagli organizzativi e gli adempimenti fiscali e normativi applicabili.</p>
-<a class="text-link" href="#" onclick="showPanel('contatti');return false">Richiedi informazioni</a>
+<span class="pill">Una persona alla volta · 45–50 minuti</span>
+<h3 style="font-size:calc(40px * var(--text-scale,1));color:var(--sage);margin:12px 0">25 €</h3>
+<p>È una chiacchierata tranquilla: parliamo di te, delle tue idee e delle tue letture. Non è una visita medica o psicologica. Non faccio diagnosi (cioè non dico che problema hai), non faccio terapie, non è psicoterapia (la cura con uno psicologo) e non è un lavoro professionale da pedagogista (chi aiuta a educare).</p>
+<p style="font-size:calc(16px * var(--text-scale,1));line-height:1.65;color:var(--muted)">Se stai male, hai bisogno di cure o hai un’emergenza, rivolgiti a un medico o a un professionista vero: questo incontro non li sostituisce. <strong>Per ora non puoi prenotare né pagare qui sul sito.</strong> Prima dobbiamo sistemare le cose pratiche, le tasse e le leggi da rispettare.</p>
+<a class="text-link" href="#" onclick="showPanel('contatti');return false">Chiedi informazioni</a>
 </div></div></section>
 <section class="project" id="progetto"><div class="wrap project-grid">
 <div><div class="eyebrow">Perché esiste il Giardino</div><h2>Un posto dove le idee crescono.</h2>
-<p class="intro">Qui la curiosità incontra il cuore: leggiamo, ci facciamo domande e cerchiamo di capire il mondo e noi stessi.</p>
+<p class="intro">Qui leggiamo, ci facciamo domande e proviamo a capire il mondo e noi stessi. Con la testa e con il cuore.</p>
 <p class="quote">Tutto comincia da una domanda.</p>
-<a class="text-link" href="#" onclick="showPanel('progetto-completo');return false">Leggi il progetto</a></div>
-<div class="botanical" role="img" aria-label="Fiori e botanica in un giardino luminoso"></div>
+<a class="text-link" href="#" onclick="showPanel('progetto-completo');return false">Leggi il progetto</a> &nbsp; <a class="text-link" href="#" onclick="showPanel('manifesto');return false">Leggi il manifesto</a></div>
+<div class="botanical" role="img" aria-label="Fiori colorati in un giardino pieno di luce"></div>
 </div>
-<div class="wrap values"><div class="value"><h3>Conoscenza</h3><p>Capire il mondo, una storia alla volta.</p></div><div class="value"><h3>Dignità</h3><p>Ogni persona ha lo stesso valore.</p></div><div class="value"><h3>Ricerca</h3><p>Domandare, confrontare, non credere a tutto subito.</p></div></div>
+<div class="wrap values"><div class="value"><h3>Conoscenza</h3><p>Capire il mondo, una storia alla volta.</p></div><div class="value"><h3>Dignità</h3><p>Dignità vuol dire: ogni persona vale uguale. Nessuno vale meno.</p></div><div class="value"><h3>Ricerca</h3><p>Fare domande, confrontare le idee, non credere subito a tutto.</p></div></div>
 </section>
-<section class="note"><div class="wrap"><div class="eyebrow">Il nostro impegno</div><h2>Curiosità, rispetto e verità: la nostra bussola.</h2><p>Parliamo di scienza, cultura e spiritualità dicendo sempre da dove vengono le informazioni.</p></div></section>
-<section class="editorial"><div class="wrap editorial-grid"><div><div class="eyebrow">Una rivista consapevole</div><h2>La qualità prima della quantità.</h2><p class="intro">Articoli lunghi e curati, scritti con parole semplici e fonti chiare.</p></div><div class="editorial-card"><h3>Come leggiamo il mondo</h3><ul><li>Distinguiamo la scienza dalle opinioni.</li><li>Raccontiamo le tradizioni spirituali senza spacciarle per medicina.</li><li>Nessuna persona è solo un’etichetta.</li><li>Le idee diverse sono benvenute, se c’è rispetto.</li></ul><a class="text-link" href="#" onclick="showPanel('approccio');return false">Leggi i principi editoriali</a></div></div></section>
+<section class="note"><div class="wrap"><div class="eyebrow">Il nostro impegno</div><h2>Curiosità, rispetto e verità ci guidano.</h2><p>Parliamo di scienza, cultura e spiritualità. E diciamo sempre da dove vengono le informazioni.</p></div></section>
+<section class="editorial"><div class="wrap editorial-grid"><div><div class="eyebrow">Come scriviamo</div><h2>Pochi articoli, ma curati bene.</h2><p class="intro">Parole semplici. E fonti chiare: diciamo sempre da dove prendiamo le informazioni.</p></div><div class="editorial-card"><h3>Le nostre regole semplici</h3><ul><li>Separiamo la scienza dalle opinioni.</li><li>Raccontiamo le tradizioni spirituali, ma non le facciamo passare per medicina.</li><li>Nessuna persona è solo un’etichetta.</li><li>Le idee diverse sono benvenute, se c’è rispetto.</li></ul><a class="text-link" href="#" onclick="showPanel('approccio');return false">Leggi tutte le nostre regole</a></div></div></section>
 </main>
 <section class="panel wrap" id="dedica">
-<a class="back" href="#" onclick="showHome();return false">← Torna alla homepage</a>
-<div class="manifesto-hero"><div class="eyebrow">La dedica del Giardino</div><h2>A Victor, mio zio. E a tutte le giovani vite che non hanno avuto voce.</h2><p class="manifesto-subtitle">La memoria come cura, la dignità come impegno.</p></div>
+<a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a>
+<div class="manifesto-hero"><div class="eyebrow">La dedica del Giardino</div><h2>A Victor, mio zio. E a tutte le giovani vite che non hanno avuto voce.</h2><p class="manifesto-subtitle">Ricordare è un modo per prendersi cura. Ogni persona conta.</p></div>
 <div class="prose manifesto-copy">
-<p class="manifesto-lead">A Victor, mio zio, e a tutte le giovani vite che non hanno avuto voce: un pensiero di affetto e rispetto. Che ogni persona possa essere ascoltata, riconosciuta nella propria dignità e libera di costruire il proprio futuro.</p>
+<p class="manifesto-lead">A Victor, mio zio, e a tutte le giovani vite che non hanno avuto voce: un pensiero pieno di affetto e rispetto. Che ogni persona possa essere ascoltata. Che ogni persona sia trattata con rispetto. E che ognuno sia libero di costruire il suo futuro.</p>
 </div></section>
 <section class="panel wrap" id="manifesto">
-<a class="back" href="#" onclick="showHome();return false">← Torna alla homepage</a>
-<div class="manifesto-hero"><div class="eyebrow">La nostra dichiarazione di intenti</div><h2>Non vogliamo essere definiti da ciò che combattiamo, ma da ciò che scegliamo di amare.</h2><p class="manifesto-subtitle">Il Giardino di Animamente · Un manifesto per una cultura della dignità, della conoscenza e della luce.</p></div>
+<a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a>
+<div class="manifesto-hero"><div class="eyebrow">Quello in cui crediamo</div><h2>Non vogliamo essere ricordati per le battaglie, ma per le cose che amiamo.</h2><p class="manifesto-subtitle">Il Giardino di Animamente · Per il rispetto di ogni persona, per la conoscenza e per la luce.</p></div>
 <div class="prose manifesto-copy">
-<p class="manifesto-lead">Le scelte che compiamo ogni giorno raccontano i valori che decidiamo di custodire. Non basta dichiarare amore per la dignità, la verità o la giustizia: occorre tradurli in attenzione, responsabilità e gesti concreti.</p>
-<p>Non vogliamo essere definiti soltanto da ciò che rifiutiamo, ma soprattutto da ciò che scegliamo di proteggere, conoscere e costruire insieme.</p>
-<h3>Dignità</h3><p>Il valore di una persona non dipende dal lavoro che svolge, dal reddito o dalla notorietà. Ci interessano i diritti, le disuguaglianze e le condizioni di chi spesso resta invisibile.</p>
-<h3>Conoscenza</h3><p>Approfondiamo idee e fatti, confrontiamo le fonti e distinguiamo ciò che sappiamo da ciò che interpretiamo.</p>
-<h3>Spiritualità</h3><p>Esploriamo tradizioni, simboli e domande interiori con apertura, rispetto e libertà di pensiero.</p>
-<h3>Benessere e vita quotidiana</h3><p>Parliamo di educazione, natura, alimentazione, cultura e relazioni: aspetti diversi che contribuiscono alla qualità della vita.</p>
-<h3>Il nostro impegno</h3><p>Raccontare con curiosità, chiarezza e responsabilità. E provare a costruire più conoscenza, giustizia e cura.</p>
-<div class="manifesto-closing"><h3>Più dignità, più verità, più giustizia, più conoscenza e più cura.</h3><p class="manifesto-final">Scegliamo di essere ciò che amiamo.</p><span>IL GIARDINO DI ANIMAMENTE</span></div>
+<p class="manifesto-lead">Le scelte di ogni giorno dicono chi siamo. Non basta dire «amo la verità» o «amo la giustizia». Bisogna farlo vedere: con attenzione, con responsabilità e con gesti veri.</p>
+<p>Non vogliamo essere ricordati solo per le cose che rifiutiamo. Vogliamo essere ricordati per le cose che proteggiamo, che impariamo e che costruiamo insieme.</p>
+<h3>Dignità: ogni persona conta</h3><p>Una persona non vale per il lavoro che fa, per i soldi che ha o per quanto è famosa. Ci interessano i diritti di tutti. E ci interessa chi spesso nessuno vede e nessuno ascolta.</p>
+<h3>Conoscenza: capire le cose</h3><p>Andiamo a fondo nelle idee e nei fatti. Confrontiamo le fonti, cioè da dove vengono le informazioni. E separiamo quello che sappiamo da quello che pensiamo.</p>
+<h3>Spiritualità: le domande del cuore</h3><p>Parliamo di tradizioni, simboli e domande interiori. Con la mente aperta, con rispetto e con libertà di pensiero.</p>
+<h3>Stare bene nella vita di ogni giorno</h3><p>Parliamo di educazione, natura, cibo, cultura e relazioni. Sono cose diverse, ma tutte aiutano a vivere meglio.</p>
+<h3>La nostra promessa</h3><p>Raccontare con curiosità, con parole chiare e con responsabilità. E provare a portare più conoscenza, più giustizia e più cura.</p>
+<div class="manifesto-closing"><h3>Più rispetto, più verità, più giustizia, più conoscenza e più cura.</h3><p class="manifesto-final">Scegliamo di essere come le cose che amiamo.</p><span>IL GIARDINO DI ANIMAMENTE</span></div>
 
 </div></section>
-<section class="panel wrap" id="detail"><a class="back" href="#" onclick="showHome();return false">← Torna alla homepage</a><div id="detail-content" class="prose"></div></section>
-<section class="panel wrap" id="progetto-completo"><a class="back" href="#" onclick="showHome();return false">← Torna alla homepage</a><div class="prose"><div class="eyebrow">Il progetto</div><h2>Il Giardino di Animamente</h2><p class="quote">Dove il pensiero mette radici e l’anima fiorisce.</p><p>Il Giardino di Animamente è un progetto culturale e divulgativo nato con l’idea di creare uno spazio in cui conoscenza, spiritualità, educazione e crescita personale possano incontrarsi. Non vuole essere soltanto un blog personale, ma un luogo di riflessione, approfondimento e condivisione.</p><h3>Anima e mente in dialogo</h3><p>“Anima” richiama interiorità, sensibilità, emozioni e ricerca di significato. “Mente” richiama conoscenza, pensiero critico, cultura e consapevolezza. Non sono dimensioni in conflitto: possono dialogare e arricchirsi reciprocamente.</p><h3>Il giardino come metafora</h3><p>Ogni esperienza può essere un seme; la conoscenza mette radici; la consapevolezza può diventare un fiore. Come un giardino, anche la persona è viva, complessa e in continua trasformazione. Ha bisogno di tempo, cura, libertà e relazioni nutrienti.</p><h3>La nostra missione</h3><p>Promuovere una cultura dell’ascolto, della conoscenza e della dignità umana. Parlare di educazione senza dimenticare la società, di conoscenza della persona senza ridurre l’essere umano a un’etichetta, di spiritualità senza rinunciare al pensiero critico, di benessere senza promettere soluzioni miracolose.</p><p>Il Giardino vuole essere un luogo aperto alle domande, alle differenze e alla ricerca onesta. Non pretende di possedere tutte le risposte: sceglie di coltivare strumenti per comprendere meglio.</p></div></section>
-<section class="panel wrap" id="approccio"><a class="back" href="#" onclick="showHome();return false">← Torna alla homepage</a><div class="prose"><div class="eyebrow">Il nostro approccio</div><h2>Curiosità, rigore e rispetto.</h2><p>Il Giardino di Animamente è una rivista culturale indipendente. I contenuti hanno finalità divulgative e culturali: non sostituiscono il parere di professionisti qualificati. Il nostro criterio è semplice: raccontare ogni tema per ciò che sappiamo, dichiarando con chiarezza ciò che appartiene alla tradizione, alla fede, all'esperienza personale o alla ricerca scientifica.</p><h3>Scienza e divulgazione</h3><p>Quando trattiamo temi scientifici o di salute utilizziamo fonti identificabili, autorevoli e aggiornate. Distinguiamo risultati consolidati, ipotesi e limiti degli studi; non trasformiamo correlazioni in cause certe e non attribuiamo a una pratica un'efficacia terapeutica che le prove non dimostrano.</p><h3>Chakra: tradizione, non anatomia</h3><p>I chakra vengono raccontati come concetti e mappe simboliche di tradizioni filosofiche e spirituali dell'Asia meridionale, con sistemi differenti secondo testi, scuole e periodi storici. Non li presentiamo come organi, strutture anatomiche o centri energetici la cui esistenza sia stata dimostrata dalla scienza. Le associazioni contemporanee con emozioni, colori o parti del corpo sono descritte come interpretazioni, non come fatti medici.</p><h3>Reiki: storia, pratica e prove</h3><p>Possiamo approfondire le origini giapponesi, la storia, i principi dichiarati dalle diverse scuole e le testimonianze di chi lo pratica o lo riceve. Precisiamo però che non esistono prove scientifiche solide dell'esistenza del campo energetico postulato dal Reiki e che la ricerca disponibile non ne ha dimostrato chiaramente l'efficacia per specifiche condizioni di salute. Un'esperienza soggettiva di rilassamento o benessere non equivale alla dimostrazione di una cura. Il Reiki non viene presentato come alternativa a diagnosi, terapie o assistenza sanitaria.</p><h3>Spiritualità, angeli e segni</h3><p>Angeli, preghiere, numeri ricorrenti, sincronicità e segni vengono esplorati attraverso testi, storia delle religioni, tradizioni e testimonianze. Distinguiamo le convinzioni religiose e le interpretazioni spirituali dai fatti storicamente documentabili e dalle conoscenze verificabili. Rispettiamo il significato personale di un'esperienza senza affermare che dimostri l'intervento oggettivo di una forza soprannaturale.</p><h3>Alimentazione: benefici documentati</h3><p>Ogni affermazione sui benefici nutrizionali o sulla salute di un alimento o nutriente deve essere sostenuta da fonti pertinenti e riconoscibili, indicando quando possibile quantità, condizioni e limiti. Useremo come riferimenti istituzionali l'Organizzazione mondiale della sanità (OMS), l'Autorità europea per la sicurezza alimentare (EFSA) e il CREA, oltre alla letteratura scientifica di qualità. Non definiremo un alimento miracoloso, non confonderemo il contenuto di un nutriente con un beneficio clinico dimostrato e non proporremo diete o cure personalizzate.</p><h3>Fonti di riferimento</h3><ul><li><a href="https://www.nccih.nih.gov/health/reiki" target="_blank" rel="noopener noreferrer">NCCIH – Reiki: valutazione delle prove disponibili</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer">OMS – Healthy diet</a></li><li><a href="https://www.efsa.europa.eu/it/topics/topic/health-claims" target="_blank" rel="noopener noreferrer">EFSA – Indicazioni nutrizionali e sulla salute</a></li><li><a href="https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA%2BDEFINITIVO.pdf/28670db4-154c-0ecc-d187-1ee9db3b1c65?download=true" target="_blank" rel="noopener noreferrer">CREA – Linee guida per una sana alimentazione</a></li></ul><h3>Correzioni e trasparenza</h3><p>Le fonti devono essere consultabili nei singoli approfondimenti e le imprecisioni documentate devono poter essere corrette. Se le prove sono insufficienti, lo diciamo: non riempiamo i vuoti con certezze apparenti.</p></div></section>
-<section class='panel wrap' id='fonti'><a class='back' href='#' onclick='showHome();return false'>← Torna alla homepage</a><div class='prose'><div class='eyebrow'>Metodo e verifiche</div><h2>Fonti, trasparenza e correzioni.</h2><p>Ogni articolo deve distinguere fatti documentati, interpretazioni, ipotesi e testimonianze. Le fonti vanno collegate alle affermazioni che sostengono: una lista generica di siti non basta a dimostrare una singola affermazione.</p><h3>Come valutiamo le fonti</h3><ul><li>Salute e nutrizione: enti sanitari e regolatori, revisioni sistematiche, linee guida e studi pertinenti.</li><li>Pedagogia ed educazione: ricerca accademica, documenti istituzionali e riferimenti normativi, distinguendo dati empirici e orientamenti pedagogici.</li><li>Storia e religioni: fonti primarie quando accessibili e studi specialistici, nel loro contesto.</li><li>Società e attualità: dati originali, fonti statistiche, documenti pubblici e inchieste verificabili, indicando periodo e limiti.</li><li>Musica e cultura: opere originali, interviste, documenti e studi; le letture simboliche sono indicate come interpretazioni.</li></ul><h3>Fonti istituzionali di riferimento</h3><ul><li><a href='https://www.who.int/news-room/fact-sheets/detail/healthy-diet' target='_blank' rel='noopener noreferrer'>OMS – Alimentazione sana</a></li><li><a href='https://www.efsa.europa.eu/it/topics/topic/health-claims' target='_blank' rel='noopener noreferrer'>EFSA – Indicazioni nutrizionali e sulla salute</a></li><li><a href='https://www.crea.gov.it/web/alimenti-e-nutrizione' target='_blank' rel='noopener noreferrer'>CREA – Alimenti e nutrizione</a></li><li><a href='https://www.nccih.nih.gov/health/reiki' target='_blank' rel='noopener noreferrer'>NCCIH – Reiki e prove disponibili</a></li><li><a href='https://www.unicef.org/child-rights-convention' target='_blank' rel='noopener noreferrer'>UNICEF – Convenzione sui diritti dell’infanzia</a></li><li><a href='https://www.unesco.org/en/education' target='_blank' rel='noopener noreferrer'>UNESCO – Educazione</a></li></ul><h3>Autori e date</h3><p>Gli articoli sono attribuiti alla redazione quando non è indicato un autore individuale. La data di revisione viene mostrata soltanto quando la verifica del contenuto è stata effettivamente registrata: non inventiamo date retroattive. Gli articoli attuali sono in fase di catalogazione editoriale e revisione puntuale.</p><h3>Come chiedere una correzione</h3><p>Chi individua un errore può scrivere a <a href='mailto:animamenteorg@gmail.com'>animamenteorg@gmail.com</a>, indicando il titolo, il passaggio da verificare e, se possibile, una fonte attendibile. La redazione valuterà la segnalazione, correggerà gli errori documentati e aggiornerà la data di revisione quando l’intervento sarà completato. Le correzioni sostanziali saranno dichiarate nell’articolo.</p><p class='note-small'>La presenza di un ente in questa pagina non significa che abbia approvato il Giardino di Animamente. Le fonti specifiche devono essere indicate nei singoli articoli.</p></div></section>
-<section class="panel wrap" id="contatti"><a class="back" href="#" onclick="showHome();return false">← Torna alla homepage</a><div class="eyebrow">Parliamone</div><h2>Contatti e collaborazioni</h2><div class="contact-box"><p>Il Giardino è aperto a proposte editoriali, contributi, segnalazioni e collaborazioni rispettose della sua linea culturale.</p><p><strong>Email:</strong> <a href="mailto:animamenteorg@gmail.com">animamenteorg@gmail.com</a></p><p>Per proposte editoriali, collaborazioni, contributi e richieste di informazioni, puoi scriverci a questo indirizzo.</p></div></section>
-<section class="panel wrap" id="privacy"><a class="back" href="#" onclick="showHome();return false">← Torna alla homepage</a><div class="prose"><div class="eyebrow">Trasparenza e protezione dei dati</div><h2>Privacy</h2><p><strong>Stato dell’informativa: in completamento.</strong> Il progetto non attiva tramite questo sito registrazioni, newsletter, commenti, pagamenti, moduli di raccolta dati o strumenti propri di profilazione e analisi del traffico. Non inseriremo nuovi servizi che raccolgono dati personali finché questa informativa non sarà completata e verificata.</p><h3>Chi gestisce il sito</h3><p>Il progetto è pubblicato come sito statico tramite GitHub Pages nel repository pubblico <a href="https://github.com/denimucciaccio/Il-giardino-di-Anima-Mente-" target="_blank" rel="noopener noreferrer">Il Giardino di Animamente</a>. Il contatto editoriale pubblicato è <a href="mailto:animamenteorg@gmail.com">animamenteorg@gmail.com</a>. L’identità anagrafica e l’indirizzo del titolare del trattamento non sono ancora indicati in questa pagina: questo dato deve essere completato dal responsabile del progetto prima di presentare l’informativa come definitiva.</p><h3>Dati trattati durante la navigazione</h3><p>Per rendere disponibile una pagina web, il dispositivo comunica con il servizio di hosting. Come avviene normalmente per i servizi Internet, il fornitore tecnico può trattare dati di connessione e log (per esempio indirizzo IP, data e ora della richiesta, informazioni sul browser e sulla risorsa richiesta) per erogare, proteggere e mantenere il servizio. Il progetto non dispone attualmente di un sistema autonomo di analisi del traffico. Per dettagli su trattamenti, ruoli, conservazione e trasferimenti occorre fare riferimento anche all’informativa del fornitore di hosting.</p><h3>Risorse esterne</h3><p>Il codice del sito può richiamare immagini e caratteri tipografici da servizi esterni, tra cui Unsplash e Google Fonts. Quando il browser richiede tali risorse, il relativo fornitore può ricevere dati tecnici necessari alla connessione, incluso l’indirizzo IP. Le politiche dei fornitori sono consultabili qui: <a href="https://unsplash.com/privacy" target="_blank" rel="noopener noreferrer">Privacy di Unsplash</a> e <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy di Google</a>. La configurazione delle risorse esterne dovrà essere riesaminata prima di aggiungere ulteriori strumenti.</p><h3>Messaggi inviati volontariamente via email</h3><p>Se scrivi all’indirizzo pubblicato, il contenuto del messaggio e i dati di contatto che scegli di comunicare saranno trattati per leggere e gestire la richiesta, rispondere e, se necessario, conservare la corrispondenza per il tempo utile a gestirla e tutelare i diritti coinvolti. Il servizio di posta elettronica utilizzato dal progetto può trattare i dati secondo la propria informativa e le proprie condizioni. Evita di inviare informazioni sensibili non necessarie.</p><h3>Cookie e strumenti di tracciamento</h3><p>Il progetto non ha configurato intenzionalmente cookie di profilazione, pubblicità comportamentale o strumenti di analytics. Non possiamo però attestare da questa sola pagina l’assenza assoluta di cookie o log tecnici generati dall’hosting o dai servizi esterni: la configurazione effettiva va verificata con un controllo tecnico del sito pubblicato. Se in futuro saranno introdotti strumenti non tecnici che richiedono consenso, saranno predisposti informativa specifica e meccanismo di scelta prima della loro attivazione.</p><h3>Diritti e richieste</h3><p>Nei casi previsti dal Regolamento (UE) 2016/679 puoi chiedere informazioni sul trattamento e, ricorrendone i presupposti, esercitare i diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, nonché proporre reclamo al Garante per la protezione dei dati personali. Per le richieste puoi utilizzare <a href="mailto:animamenteorg@gmail.com">animamenteorg@gmail.com</a>. I recapiti del titolare e le modalità complete per l’esercizio dei diritti devono essere integrati quando sarà formalmente identificato il titolare.</p><h3>Modifiche e servizi futuri</h3><p>Questa informativa sarà aggiornata prima di attivare newsletter, account, pagamenti, moduli, statistiche, pubblicità o contenuti incorporati. In quella fase saranno definiti e pubblicati titolare, finalità, basi giuridiche, destinatari, eventuali trasferimenti, tempi di conservazione e modalità di consenso, se necessario. Ultimo aggiornamento: 4 dicembre 2026.</p><p class="note-small"><strong>Nota:</strong> questa è una descrizione trasparente dello stato attuale del progetto, non una certificazione di conformità né consulenza legale. Prima di considerarla definitiva occorre completare i dati identificativi del titolare, verificare hosting, posta elettronica, risorse esterne e comportamento effettivo di cookie e log.</p></div></section>
-<footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">Il Giardino di Animamente</div><p class="footer-small">Dove il pensiero mette radici e l’anima fiorisce.<br>Una rivista culturale indipendente dedicata alla conoscenza, alla dignità umana e alla ricerca interiore.</p></div><div><div class="footer-links"><a href="#" onclick="showPanel('progetto-completo');return false">Il progetto</a><a href="#" onclick="showPanel('approccio');return false">Principi editoriali</a><a href="#" onclick="showPanel('fonti');return false">Fonti e correzioni</a><a href="#" onclick="showPanel('contatti');return false">Contatti</a><a href="#" onclick="showPanel('privacy');return false">Privacy</a></div><p class="footer-small">Scrivici: <a href="mailto:animamenteorg@gmail.com" style="text-decoration:underline">animamenteorg@gmail.com</a></p><p class="footer-small">PEDAGOGIA · GNOSEOLOGIA · CULTURA · SPIRITUALITÀ<br>MUSICA · NATURA · ALIMENTAZIONE · BENE COMUNE</p></div></div><div class="copyright">© <span id="year"></span> IL GIARDINO DI ANIMAMENTE · PROGETTO EDITORIALE INDIPENDENTE</div></div></footer>
-<script src="articoli.js?v=146"></script>
+<section class="panel wrap" id="detail"><a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a><div id="detail-content" class="prose"></div></section>
+<section class="panel wrap" id="progetto-completo"><a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a><div class="prose"><div class="eyebrow">Il progetto</div><h2>Il Giardino di Animamente</h2><p class="quote">Dove le idee mettono radici e l’anima fiorisce.</p><p>Il Giardino di Animamente è una rivista libera, fatta con parole semplici. Qui si incontrano conoscenza, spiritualità, educazione e crescita personale. Non è solo un diario personale: è un posto per pensare, imparare e condividere.</p><h3>Anima e mente, insieme</h3><p>«Anima» vuol dire: quello che sentiamo dentro, le emozioni, la ricerca di un senso. «Mente» vuol dire: conoscenza, cultura e pensare con la propria testa. Anima e mente non sono nemiche: possono parlarsi e aiutarsi a vicenda.</p><h3>Perché un giardino?</h3><p>Ogni esperienza può essere un seme. La conoscenza mette radici. Capire se stessi può diventare un fiore. Come un giardino, anche una persona è viva e cambia di continuo. Ha bisogno di tempo, di cura, di libertà e di persone che le fanno bene.</p><h3>Il nostro scopo</h3><p>Vogliamo più ascolto, più conoscenza e più rispetto per ogni persona. Parliamo di educazione senza dimenticare la società in cui viviamo. Parliamo di spiritualità senza smettere di pensare con la nostra testa. Parliamo di stare bene, ma senza promettere miracoli.</p><p>Il Giardino è aperto alle domande e alle persone diverse da noi. Non abbiamo tutte le risposte, e non fingiamo di averle. Vogliamo dare strumenti semplici per capire meglio le cose.</p></div></section>
+<section class="panel wrap" id="approccio"><a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a><div class="prose"><div class="eyebrow">Le nostre regole</div><h2>Curiosità, attenzione e rispetto.</h2><p><strong>Qui trovi le regole</strong> con cui scriviamo. Per esempio: come separiamo la scienza dalle tradizioni e dalle opinioni. Per sapere come scegliamo le fonti (da dove prendiamo le informazioni) e come correggiamo gli errori, vedi la pagina <a href="#" onclick="showPanel('fonti');return false">Da dove vengono le informazioni</a>.</p><p>Il Giardino di Animamente è una rivista libera. Scriviamo per far conoscere le cose, con parole semplici. I nostri articoli non sostituiscono il parere di un medico o di un altro professionista vero. La nostra regola è semplice: diciamo sempre che cos’è una cosa. È scienza? È una tradizione? È fede? È un’esperienza personale? Lo scriviamo chiaro.</p><h3>Quando parliamo di scienza</h3><p>Quando parliamo di scienza o di salute, usiamo fonti serie e recenti, e diciamo quali sono. Separiamo tre cose: quello che è certo, quello che è solo un’idea da controllare e quello che gli studi non sanno ancora. Se due cose succedono insieme, non vuol dire che una causa l’altra. E non diciamo che una pratica guarisce, se le prove non lo mostrano.</p><h3>Chakra: una tradizione, non una parte del corpo</h3><p>I chakra sono idee e simboli di antiche tradizioni dell’Asia del Sud. Ogni tradizione li racconta in modo un po’ diverso. Non sono organi del corpo, come il cuore o i polmoni. La scienza non ha dimostrato che esistano «centri di energia» nel corpo. Oggi qualcuno li collega a emozioni, colori o parti del corpo: sono idee di oggi, non fatti medici.</p><h3>Reiki: storia, pratica e prove</h3><p>Raccontiamo da dove viene il Reiki (dal Giappone), la sua storia, le sue regole e i racconti di chi lo fa o lo riceve. Ma diciamo anche la verità: non ci sono prove scientifiche solide che esista il «campo di energia» di cui parla il Reiki. E gli studi non hanno dimostrato che guarisca malattie precise. Sentirsi rilassati dopo una seduta è una cosa bella, ma non è la prova di una cura. Il Reiki non sostituisce il medico, le terapie o l’ospedale.</p><h3>Angeli, preghiere e segni</h3><p>Parliamo di angeli, preghiere, numeri che tornano e coincidenze che sembrano segni. Lo facciamo con libri, storia delle religioni, tradizioni e racconti di persone. Separiamo sempre due cose: quello che una persona crede e quello che si può controllare davvero. Se un’esperienza è importante per te, la rispettiamo. Ma non diciamo che prova l’esistenza di forze soprannaturali, cioè oltre la natura.</p><h3>Cibo: solo cose provate</h3><p>Se diciamo che un cibo fa bene, dobbiamo avere una fonte seria che lo dice. Quando si può, scriviamo anche quanto, in che casi e con quali limiti. Usiamo fonti ufficiali: l’OMS (Organizzazione mondiale della sanità), l’EFSA (l’ente europeo per la sicurezza del cibo) e il CREA (un ente italiano di ricerca sul cibo), oltre a studi scientifici di qualità. Nessun cibo è miracoloso. Avere una vitamina dentro non vuol dire guarire da qualcosa. E non diamo diete o cure fatte su misura per una persona.</p><h3>Le fonti che usiamo di più</h3><ul><li><a href="https://www.nccih.nih.gov/health/reiki" target="_blank" rel="noopener noreferrer">NCCIH – Reiki: cosa dicono gli studi (in inglese)</a></li><li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener noreferrer">OMS – Mangiare sano (in inglese)</a></li><li><a href="https://www.efsa.europa.eu/it/topics/topic/health-claims" target="_blank" rel="noopener noreferrer">EFSA – Cosa si può dire sul cibo e sulla salute</a></li><li><a href="https://www.crea.gov.it/documents/59764/0/LINEE-GUIDA%2BDEFINITIVO.pdf/28670db4-154c-0ecc-d187-1ee9db3b1c65?download=true" target="_blank" rel="noopener noreferrer">CREA – Consigli per mangiare sano</a></li></ul><h3>Errori: li correggiamo</h3><p>In ogni articolo puoi vedere le fonti e controllarle. Se abbiamo sbagliato, correggiamo. Se le prove non bastano, lo diciamo chiaro: non fingiamo di essere sicuri quando non lo siamo.</p></div></section>
+<section class='panel wrap' id='fonti'><a class='back' href='#' onclick='showHome();return false'>← Torna alla pagina iniziale</a><div class='prose'><div class='eyebrow'>Come controlliamo le informazioni</div><h2>Da dove vengono le informazioni.</h2><p><strong>Qui trovi come lavoriamo</strong>: come scegliamo le fonti, come le scriviamo negli articoli e come puoi chiederci di correggere un errore. Per le regole generali della rivista, vedi <a href="#" onclick="showPanel('approccio');return false">Le nostre regole</a>.</p><p>In ogni articolo separiamo: i fatti provati, le idee, le ipotesi (cose ancora da controllare) e i racconti delle persone. Ogni fonte deve stare vicino alla frase che sostiene. Una lista di siti alla fine non basta per provare una frase precisa.</p><h3>Come scegliamo le fonti</h3><ul><li>Salute e cibo: enti ufficiali della salute, studi che mettono insieme molte ricerche, consigli ufficiali e studi sul tema.</li><li>Educazione: ricerche delle università, documenti ufficiali e leggi. Separiamo i dati veri dalle idee su come educare.</li><li>Storia e religioni: documenti originali, quando si possono leggere, e studi di esperti. Sempre guardando il tempo e il luogo di cui parlano.</li><li>Società e notizie di oggi: numeri ufficiali, documenti pubblici e inchieste che si possono controllare. Diciamo sempre di che periodo sono i dati e cosa non dicono.</li><li>Musica e cultura: le opere originali, le interviste, i documenti e gli studi. Se diamo un significato a una canzone, diciamo che è la nostra lettura, non un fatto.</li></ul><h3>Fonti ufficiali che usiamo</h3><ul><li><a href='https://www.who.int/news-room/fact-sheets/detail/healthy-diet' target='_blank' rel='noopener noreferrer'>OMS – Mangiare sano</a></li><li><a href='https://www.efsa.europa.eu/it/topics/topic/health-claims' target='_blank' rel='noopener noreferrer'>EFSA – Cosa si può dire sul cibo e sulla salute</a></li><li><a href='https://www.crea.gov.it/web/alimenti-e-nutrizione' target='_blank' rel='noopener noreferrer'>CREA – Cibo e alimentazione</a></li><li><a href='https://www.nccih.nih.gov/health/reiki' target='_blank' rel='noopener noreferrer'>NCCIH – Reiki: cosa dicono gli studi</a></li><li><a href='https://www.unicef.org/child-rights-convention' target='_blank' rel='noopener noreferrer'>UNICEF – I diritti dei bambini</a></li><li><a href='https://www.unesco.org/en/education' target='_blank' rel='noopener noreferrer'>UNESCO – Educazione e scuola</a></li></ul><h3>Chi scrive e le date</h3><p>Se in un articolo non c’è il nome di chi l’ha scritto, vuol dire che l’ha scritto la redazione, cioè le persone che fanno questa rivista. La data dell’ultimo controllo la scriviamo solo se il controllo è stato fatto davvero: non inventiamo date. In questo periodo stiamo mettendo in ordine gli articoli e li controlliamo uno a uno.</p><h3>Hai trovato un errore? Scrivici</h3><p>Se trovi un errore, scrivi a <a href='mailto:animamenteorg@gmail.com'>animamenteorg@gmail.com</a>. Scrivi il titolo dell’articolo, la frase da controllare e, se puoi, una fonte seria. Leggeremo il tuo messaggio. Se l’errore è vero, lo correggiamo e aggiorniamo la data dell’ultimo controllo. Se la correzione è importante, lo scriviamo nell’articolo.</p><p class='note-small'>Se un ente è scritto in questa pagina, non vuol dire che abbia approvato il Giardino di Animamente. Le fonti di ogni articolo stanno dentro l’articolo stesso.</p></div></section>
+<section class="panel wrap" id="contatti"><a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a><div class="eyebrow">Parliamone</div><h2>Scrivici</h2><div class="contact-box"><p>Vuoi proporre un articolo? Vuoi segnalarci qualcosa o lavorare con noi? Scrivici. Chiediamo solo una cosa: rispetto per le nostre regole e per le persone.</p><p><strong>Email:</strong> <a href="mailto:animamenteorg@gmail.com">animamenteorg@gmail.com</a></p><p>Usa questo indirizzo per proposte, collaborazioni e domande. Anche per chiedere informazioni sull’incontro di ascolto.</p></div></section>
+<section class="panel wrap" id="privacy"><a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a><div class="prose"><div class="eyebrow">I tuoi dati, detti con chiarezza</div><h2>Privacy: come trattiamo i tuoi dati</h2><p><strong>Questa pagina non è ancora completa.</strong> Su questo sito non ci sono registrazioni, newsletter, commenti, pagamenti o moduli da compilare. Non usiamo strumenti per seguire le persone (profilazione) né per contare le visite (statistiche). Non metteremo nuovi servizi che raccolgono dati personali finché questa pagina non sarà completa e controllata.</p><h3>Chi fa questo sito</h3><p>Questo è un sito semplice, pubblicato con GitHub Pages (il servizio che mette il sito online). Il codice è pubblico, qui: <a href="https://github.com/denimucciaccio/Il-giardino-di-Anima-Mente-" target="_blank" rel="noopener noreferrer">Il Giardino di Animamente</a>. Per scriverci: <a href="mailto:animamenteorg@gmail.com">animamenteorg@gmail.com</a>. In questa pagina mancano ancora il nome completo e l’indirizzo del titolare, cioè della persona responsabile dei dati. Chi fa il progetto deve aggiungerli prima di dire che questa pagina è definitiva.</p><h3>Cosa succede quando visiti il sito</h3><p>Per mostrarti una pagina, il tuo telefono o computer parla con il servizio che ospita il sito (hosting). Come succede su quasi tutti i siti, quel servizio può registrare dati tecnici: per esempio l’indirizzo IP (il numero che identifica la tua connessione), la data e l’ora, il tipo di browser e la pagina chiesta. Serve per far funzionare il sito, proteggerlo e mantenerlo. Noi non abbiamo un nostro sistema per contare le visite. Per sapere come quel servizio tratta e conserva i dati, bisogna leggere anche la sua pagina sulla privacy.</p><h3>Foto e caratteri che vengono da altri siti</h3><p>Alcune foto e i caratteri delle lettere vengono da servizi esterni: Unsplash e Google Fonts. Quando il tuo browser li carica, quei servizi possono ricevere dati tecnici della connessione, anche il tuo indirizzo IP. Puoi leggere le loro regole qui: <a href="https://unsplash.com/privacy" target="_blank" rel="noopener noreferrer">Privacy di Unsplash</a> e <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy di Google</a>. Prima di aggiungere altri strumenti, ricontrolleremo anche queste cose esterne.</p><h3>Se ci scrivi una email</h3><p>Se ci scrivi, usiamo il tuo messaggio e i dati che ci dai per leggere la richiesta e risponderti. Se serve, conserviamo le email per il tempo necessario a gestire la cosa e a proteggere i diritti di tutti. Anche il servizio di posta che usiamo tratta i dati con le sue regole. Un consiglio: non inviare informazioni delicate se non servono.</p><h3>Cookie: piccoli file che ricordano</h3><p>Noi non abbiamo messo cookie per seguire le persone, pubblicità su misura o strumenti di statistiche. I cookie sono piccoli file che un sito lascia sul telefono o sul computer. Però, da questa pagina, non possiamo garantire che non ci siano cookie tecnici o registrazioni tecniche del servizio che ospita il sito o dei servizi esterni. Va fatto un controllo tecnico sul sito vero. Se un domani metteremo strumenti che hanno bisogno del tuo permesso, prima ti daremo informazioni chiare e un modo per scegliere.</p><h3>I tuoi diritti</h3><p>La legge europea sulla privacy (Regolamento UE 2016/679) ti dà dei diritti. Nei casi previsti dalla legge puoi chiedere quali dati abbiamo su di te. Puoi vederli (accesso) e correggerli (rettifica). Puoi farli cancellare, limitarne l’uso o opporti all’uso. Puoi anche riceverli per portarli altrove (portabilità). Puoi anche fare reclamo al Garante per la protezione dei dati personali, l’ente che controlla queste cose in Italia. Per le richieste scrivi a <a href="mailto:animamenteorg@gmail.com">animamenteorg@gmail.com</a>. Quando il titolare sarà indicato con nome e indirizzo, aggiungeremo qui anche i suoi recapiti completi e come usare questi diritti passo passo.</p><h3>Se un domani aggiungiamo servizi</h3><p>Prima di attivare newsletter, account, pagamenti, moduli, statistiche, pubblicità o contenuti di altri siti, aggiorneremo questa pagina. Scriveremo: chi è il titolare, perché raccogliamo i dati, su quale base di legge, chi li riceve, se vanno in altri Paesi, per quanto tempo li teniamo e come chiedere il tuo permesso, se serve. Ultimo aggiornamento: 4 dicembre 2026.</p><p class="note-small"><strong>Nota onesta:</strong> questa pagina racconta come stanno le cose adesso. Non è un certificato che dice «siamo a posto con la legge» e non è un parere legale. Prima di considerarla definitiva bisogna: aggiungere nome e indirizzo del titolare e controllare servizio di hosting, posta elettronica, foto e caratteri esterni, cookie e registrazioni tecniche.</p></div></section>
+<section class="panel wrap" id="oroscopo" aria-labelledby="oroscopo-title">
+<a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a>
+<div class="eyebrow">Una tradizione antica, per pensare a te</div>
+<h2 id="oroscopo-title">L’Oroscopo del Giardino ✨</h2>
+<div class="oroscopo-disclaimer"><strong>Prima di iniziare, con onestà:</strong> l’oroscopo è una tradizione antica, fatta di simboli. Non è scienza. Non può dire il tuo futuro. Qui lo usiamo solo per conoscerti meglio e pensare: nessuna promessa su salute, amore o soldi. Le tue scelte restano tue. 🌿</div>
+<div class="birth-box">
+<label for="birth-date">Non sai il tuo segno? Metti la tua data di nascita:</label>
+<div class="birth-row"><input type="date" id="birth-date" aria-label="Data di nascita"><button type="button" onclick="findSignByBirth()">Trova il mio segno</button></div>
+<p class="birth-note">La data resta sul tuo telefono. Non la mandiamo a nessuno e non la salviamo.</p>
+<p id="birth-result" aria-live="polite"></p>
+</div>
+<p style="font-size:calc(20px * var(--text-scale,1))">Oppure tocca il tuo segno:</p>
+<div class="sign-grid" role="group" aria-label="I dodici segni dello zodiaco">
+<button type="button" class="sign-btn" id="sign-btn-ariete" aria-pressed="false" onclick="showSign('ariete')"><span class="sym" aria-hidden="true">♈</span><span class="nm">Ariete</span><span class="dt">21 mar – 19 apr</span></button>
+<button type="button" class="sign-btn" id="sign-btn-toro" aria-pressed="false" onclick="showSign('toro')"><span class="sym" aria-hidden="true">♉</span><span class="nm">Toro</span><span class="dt">20 apr – 20 mag</span></button>
+<button type="button" class="sign-btn" id="sign-btn-gemelli" aria-pressed="false" onclick="showSign('gemelli')"><span class="sym" aria-hidden="true">♊</span><span class="nm">Gemelli</span><span class="dt">21 mag – 20 giu</span></button>
+<button type="button" class="sign-btn" id="sign-btn-cancro" aria-pressed="false" onclick="showSign('cancro')"><span class="sym" aria-hidden="true">♋</span><span class="nm">Cancro</span><span class="dt">21 giu – 22 lug</span></button>
+<button type="button" class="sign-btn" id="sign-btn-leone" aria-pressed="false" onclick="showSign('leone')"><span class="sym" aria-hidden="true">♌</span><span class="nm">Leone</span><span class="dt">23 lug – 22 ago</span></button>
+<button type="button" class="sign-btn" id="sign-btn-vergine" aria-pressed="false" onclick="showSign('vergine')"><span class="sym" aria-hidden="true">♍</span><span class="nm">Vergine</span><span class="dt">23 ago – 22 set</span></button>
+<button type="button" class="sign-btn" id="sign-btn-bilancia" aria-pressed="false" onclick="showSign('bilancia')"><span class="sym" aria-hidden="true">♎</span><span class="nm">Bilancia</span><span class="dt">23 set – 22 ott</span></button>
+<button type="button" class="sign-btn" id="sign-btn-scorpione" aria-pressed="false" onclick="showSign('scorpione')"><span class="sym" aria-hidden="true">♏</span><span class="nm">Scorpione</span><span class="dt">23 ott – 21 nov</span></button>
+<button type="button" class="sign-btn" id="sign-btn-sagittario" aria-pressed="false" onclick="showSign('sagittario')"><span class="sym" aria-hidden="true">♐</span><span class="nm">Sagittario</span><span class="dt">22 nov – 21 dic</span></button>
+<button type="button" class="sign-btn" id="sign-btn-capricorno" aria-pressed="false" onclick="showSign('capricorno')"><span class="sym" aria-hidden="true">♑</span><span class="nm">Capricorno</span><span class="dt">22 dic – 19 gen</span></button>
+<button type="button" class="sign-btn" id="sign-btn-acquario" aria-pressed="false" onclick="showSign('acquario')"><span class="sym" aria-hidden="true">♒</span><span class="nm">Acquario</span><span class="dt">20 gen – 18 feb</span></button>
+<button type="button" class="sign-btn" id="sign-btn-pesci" aria-pressed="false" onclick="showSign('pesci')"><span class="sym" aria-hidden="true">♓</span><span class="nm">Pesci</span><span class="dt">19 feb – 20 mar</span></button>
+</div>
+<div class="sign-detail" id="sign-detail" aria-live="polite"><p>Tocca un segno qui sopra. Troverai com’è di solito, le sue qualità, una domanda per te e lo spunto del giorno. ✨</p></div>
+<a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a>
+</section>
+<footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">Il Giardino di Animamente</div><p class="footer-small">Dove le idee mettono radici e l’anima fiorisce.<br>Una rivista libera, con parole semplici: conoscenza, rispetto per ogni persona e domande del cuore.</p></div><div><div class="footer-links"><a href="#" onclick="showPanel('progetto-completo');return false">Il progetto</a><a href="#" onclick="showPanel('approccio');return false">Le nostre regole</a><a href="#" onclick="showPanel('fonti');return false">Da dove vengono le informazioni</a><a href="#" onclick="showPanel('contatti');return false">Contatti</a><a href="#" onclick="showPanel('manifesto');return false">Manifesto: quello in cui crediamo</a><a href="#oroscopo" onclick="showPanel('oroscopo');return false">Oroscopo</a><a href="#" onclick="showPanel('privacy');return false">Privacy</a></div><p class="footer-small">Scrivici: <a href="mailto:animamenteorg@gmail.com" style="text-decoration:underline">animamenteorg@gmail.com</a></p><p class="footer-small">EDUCAZIONE · COME CONOSCIAMO LE COSE · CULTURA · SPIRITUALITÀ<br>MUSICA · NATURA · CIBO · BENE DI TUTTI</p></div></div><div class="copyright">© <span id="year"></span> IL GIARDINO DI ANIMAMENTE · UNA RIVISTA LIBERA, FATTA CON CURA</div></div></footer>
+<script src="articoli.js?v=318"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
+/* Pulsanti A- / A+: quattro passi, scelta salvata sul telefono */
+const TEXT_SCALES=[0.875,1,1.125,1.25];
+let textScaleIndex=1;
+try{const savedScale=parseFloat(localStorage.getItem('giardino-text-scale'));const savedIndex=TEXT_SCALES.indexOf(savedScale);if(savedIndex>=0)textScaleIndex=savedIndex;}catch(e){}
+function applyTextScale(announce){
+ textScaleIndex=Math.max(0,Math.min(TEXT_SCALES.length-1,textScaleIndex));
+ const scale=TEXT_SCALES[textScaleIndex];
+ document.documentElement.style.setProperty('--text-scale',scale);
+ try{localStorage.setItem('giardino-text-scale',String(scale));}catch(e){}
+ const down=document.getElementById('text-size-down');
+ const up=document.getElementById('text-size-up');
+ if(down)down.disabled=textScaleIndex===0;
+ if(up)up.disabled=textScaleIndex===TEXT_SCALES.length-1;
+ const status=document.getElementById('text-size-status');
+ if(status&&announce)status.textContent='Grandezza del testo: '+String(Math.round(scale*1000)/10).replace('.',',')+' su cento';
+}
+function changeTextSize(delta){textScaleIndex+=delta;applyTextScale(true);}
+applyTextScale(false);
+
+
 function escapeMagazineText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-function magazineExcerpt(html){const d=document.createElement('div');d.innerHTML=html;return (d.textContent||'').replace(/\s+/g,' ').trim().slice(0,150);}
+function magazinePlainText(html){const d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').replace(/\s+/g,' ').trim();}
+function magazineExcerpt(html){return magazinePlainText(html).slice(0,150);}
+function readingMinutes(body){const words=magazinePlainText(body).split(' ').filter(Boolean).length;return Math.max(1,Math.round(words/200));}
+function readingLabel(body){return '⏱ Lettura: circa '+readingMinutes(body)+' minuti';}
+function normalizeSearch(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it');}
 function renderMagazine(query=''){
  const all=window.ANIMA_ARTICLES||[];
- const q=query.trim().toLocaleLowerCase('it');
- const matched=all.map((a,index)=>({...a,index})).filter(a=>!q||[a.title,a.category,a.tag,magazineExcerpt(a.body)].join(' ').toLocaleLowerCase('it').includes(q));
+ const q=normalizeSearch(query.trim());
+ const matched=all.map((a,index)=>({...a,index})).filter(a=>!q||normalizeSearch([a.title,a.category,a.tag,magazinePlainText(a.body)].join(' ')).includes(q));
  const featured=document.getElementById('magazine-featured');
  const results=document.getElementById('magazine-results');
  const count=document.getElementById('magazine-count');
  if(!featured||!results||!count)return;
  if(!q){
   const picks=all.slice(-2).reverse().map((a,i)=>({...a,index:all.length-1-i}));
-  featured.innerHTML=picks.map((a,i)=>'<article class="mag-feature"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('');
+  featured.innerHTML=picks.map((a,i)=>'<article class="mag-feature"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time" style="color:#f1eee5">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('');
  }else featured.innerHTML='';
- count.textContent=q?matched.length+' articoli trovati · '+all.length+' nell’archivio':'Gli articoli più recenti · '+all.length+' nell’archivio';
+ count.textContent=q?matched.length+' articoli trovati, su '+all.length+' in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto';
  const visible=q?matched.slice(0,9):matched.slice(-9).reverse();
- results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Mostrati i primi 9 risultati. Affina la ricerca per trovare un articolo specifico.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato risultati. Prova con un’altra parola.</div>':'');
+ results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Qui vedi i primi 9 articoli. Scrivi una parola più precisa per trovare quello che cerchi.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato niente. Prova con un’altra parola.</div>':'');
 }
 
 renderMagazine();
 document.getElementById('magazine-search')?.addEventListener('input',e=>renderMagazine(e.target.value));
 document.getElementById('magazine-search-clear')?.addEventListener('click',()=>{const el=document.getElementById('magazine-search');el.value='';renderMagazine();el.focus();});
-function goToSection(id){document.title='Il Giardino di Animamente — Rivista culturale indipendente';document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('menu').classList.remove('open');const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})}
-function toggleMenu(){const n=document.getElementById('menu');n.classList.toggle('open');document.querySelector('.menu').setAttribute('aria-expanded',n.classList.contains('open'))}
-function showHome(){document.title='Il Giardino di Animamente — Rivista culturale indipendente';document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('menu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
-function showPanel(id){document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menu').classList.remove('open');window.scrollTo(0,0)}
+function goToSection(id){document.title='Il Giardino di Animamente — Idee e storie con parole semplici';document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('menu').classList.remove('open');history.replaceState(null,'','#'+id);const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})}
+function toggleMenu(){const n=document.getElementById('menu');n.classList.toggle('open');const open=n.classList.contains('open');const b=document.querySelector('.menu');b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Chiudi il menu':'Apri il menu')}
+function showHome(){document.title='Il Giardino di Animamente — Idee e storie con parole semplici';document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('menu').classList.remove('open');history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'smooth'})}
+function showPanel(id,updateHash=true){const panel=document.getElementById(id);if(!panel)return;document.getElementById('home').style.display='none';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));panel.classList.add('active');document.getElementById('menu').classList.remove('open');if(updateHash)history.replaceState(null,'','#'+id);window.scrollTo(0,0)}
 const categoryCopy={
-'Pedagogia ed educazione':'Uno spazio dedicato ai processi educativi, alla relazione tra adulti e bambini, all’autonomia, all’inclusione e alla dignità di chi apprende. La pedagogia ci invita a domandarci non soltanto che cosa insegnare, ma quale idea di persona e di comunità guida le nostre scelte.',
-'Gnoseologia e ricerca della verità':'Che cosa significa conoscere? Esploriamo verità, realtà, percezione, ragione, intuizione, esperienza e limiti della conoscenza. Distinguiamo ciò che è verificato da ciò che è ipotesi, convinzione, interpretazione o ricerca spirituale, coltivando il pensiero critico senza spegnere la meraviglia.',
-'Società e dignità':'Diritti, responsabilità collettiva, disuguaglianze, partecipazione e rispetto. Un percorso per osservare come le condizioni sociali incidono sulla vita delle persone e come una cultura della dignità possa tradursi in scelte concrete.',
-'Chakra':'I chakra appartengono a tradizioni filosofiche e spirituali dell’Asia meridionale, con significati e interpretazioni differenti a seconda delle scuole. Qui ne esploriamo storia, simboli e letture contemporanee, distinguendo il patrimonio tradizionale dalle affermazioni non dimostrate sul piano scientifico.',
-'Reiki':'Un percorso sulle origini giapponesi del Reiki, sul suo sviluppo storico, sulle pratiche e sulle testimonianze di chi lo utilizza. Le esperienze personali possono essere raccontate con rispetto, senza confonderle con prove di efficacia clinica o sostituire cure sanitarie.',
-'Spiritualità e fede':'Tradizioni religiose, ricerca interiore, testi, simboli e domande sul senso. Un luogo di confronto libero e rispettoso, nel quale la spiritualità non richiede di rinunciare alla conoscenza, alla responsabilità o al pensiero critico.',
-'Natura e alimentazione':'Il rapporto tra ambiente, biodiversità, cibo, cultura e benessere. Ci interessa una prospettiva consapevole e sostenibile, attenta alle fonti e lontana da diete miracolose o prescrizioni generalizzate.',
-'Cultura e conoscenza':'Libri, storia, arte, filosofia e idee che aiutano a leggere il presente. La cultura non è accumulo di nozioni: è uno strumento per ampliare lo sguardo e dialogare con prospettive diverse.',
-'Crescita personale':'Consapevolezza, abitudini, scelte e cambiamento. Un percorso che non promette trasformazioni istantanee: riconosce i tempi individuali, il peso del contesto e il valore di obiettivi realistici.',
-'Il linguaggio dell’invisibile':'Angeli, simboli, numeri ricorrenti, sogni, sincronicità e tradizioni spirituali, con uno spazio dedicato allo Spiritismo brasiliano, all’Umbanda e al Candomblé. Accogliamo le esperienze personali e studiamo le tradizioni nel loro contesto, distinguendo fede, interpretazione e conoscenza verificabile.',
-'Il pane e l’anima':'Un percorso sul nutrimento in tutte le sue forme: alimentazione, ingredienti, ricette e proprietà nutrizionali raccontate con attenzione alle fonti; cucina e memoria; fame, spreco e giustizia alimentare; etica, spiritualità e condivisione. Il pane diventa simbolo di una solidarietà che deve tradursi in gesti concreti.',
-'Musica, parole e significati':'Un percorso di ascolto e interpretazione: analizziamo temi, immagini, metafore e scelte linguistiche delle canzoni, ricostruendone quando possibile il contesto storico e culturale. Distinguiamo i dati documentabili dalle letture critiche e personali, rispettando il diritto d’autore.'
+'Pedagogia ed educazione':'La pedagogia è la scienza dell’educazione: come impariamo e come cresciamo. Qui parliamo del rapporto tra adulti e bambini, di diventare autonomi (fare da soli), di includere tutti e del rispetto per chi impara. Ci chiediamo: cosa insegnare? E che idea di persona guida le nostre scelte?',
+'Gnoseologia e ricerca della verità':'«Gnoseologia» è una parola difficile per una domanda semplice: come conosciamo le cose? Parliamo di verità, di quello che vediamo e sentiamo, della ragione e dell’intuito. Separiamo quello che è controllato e vero da quello che è solo un’idea, una convinzione o una ricerca spirituale. Pensare con la propria testa, senza perdere la meraviglia.',
+'Società e dignità':'Diritti di tutti, responsabilità verso gli altri, ingiustizie e rispetto. Guardiamo come la società in cui viviamo cambia la vita delle persone. E come il rispetto per ogni persona può diventare scelte vere, ogni giorno.',
+'Chakra':'I chakra sono «centri di energia» del corpo, secondo antiche tradizioni dell’Asia del Sud. Ogni tradizione li racconta in modo un po’ diverso. Qui trovi la loro storia, i simboli e le idee di oggi. Separiamo sempre la tradizione da quello che la scienza non ha dimostrato.',
+'Reiki':'Il Reiki è nato in Giappone. Qui trovi la sua storia, come si pratica e i racconti di chi lo prova. I racconti personali li ascoltiamo con rispetto. Ma un racconto non è una prova che guarisca, e il Reiki non sostituisce le cure del medico.',
+'Spiritualità e fede':'Religioni, ricerca interiore, libri sacri, simboli e domande sul senso della vita. Un posto per parlarne liberi e con rispetto. Avere fede non vuol dire smettere di conoscere e di pensare con la propria testa.',
+'Natura e alimentazione':'Natura, animali e piante (la biodiversità), cibo e stare bene. Vogliamo prenderci cura della Terra e di noi. Controlliamo le fonti e stiamo lontani da diete miracolose e consigli uguali per tutti.',
+'Cultura e conoscenza':'Libri, storia, arte, filosofia e idee che aiutano a capire il mondo di oggi. La cultura non è sapere tante cose a memoria: è allargare lo sguardo e parlare con chi la pensa in modo diverso.',
+'Crescita personale':'Capire se stessi, cambiare abitudini, fare scelte. Qui non promettiamo cambiamenti in un giorno: ognuno ha i suoi tempi, la vita intorno conta, e gli obiettivi devono essere possibili.',
+'Il linguaggio dell’invisibile':'Angeli, simboli, numeri che tornano, sogni e coincidenze che sembrano segni. Parliamo anche di tradizioni del Brasile: Spiritismo, Umbanda e Candomblé. Ascoltiamo le esperienze delle persone e studiamo le tradizioni nel loro tempo e luogo. Separiamo sempre fede, idee personali e cose che si possono controllare.',
+'Il pane e l’anima':'Il cibo in tutte le sue forme: ingredienti, ricette e cosa c’è dentro gli alimenti, con fonti controllate. Cucina e ricordi. Fame nel mondo, cibo sprecato e giustizia a tavola. Il pane è il simbolo di un aiuto agli altri che deve diventare gesti veri.',
+'Musica, parole e significati':'Ascoltiamo le canzoni e proviamo a capirle: i temi, le immagini, le parole scelte e il tempo in cui sono nate. Separiamo i fatti veri dalle nostre letture personali. E rispettiamo chi ha scritto le canzoni (il diritto d’autore).'
 };
 function showCategory(name){
  document.title=name+' — Il Giardino di Animamente';
  const items=(window.ANIMA_ARTICLES||[]).map((a,i)=>({...a,index:i})).filter(a=>a.category===name);
- showPanel('detail');
- const intro=categoryCopy[name]||'Un percorso di approfondimento culturale del Giardino di Animamente.';
- const cards=items.map(a=>'<article class="library-item"><span class="tag">'+escapeMagazineText(a.tag)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><button class="text-link" type="button" onclick="showLibraryArticle('+a.index+')">Apri l’approfondimento →</button></article>').join('');
+ showPanel('detail',false);
+ const intro=categoryCopy[name]||'Un percorso del Giardino di Animamente.';
+ const cards=items.map(a=>'<article class="library-item"><span class="tag">'+escapeMagazineText(a.tag)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button class="text-link" type="button" onclick="showLibraryArticle('+a.index+')">Apri l’articolo →</button></article>').join('');
  const plans={
-'Pedagogia ed educazione':['Storia delle idee educative e dei sistemi scolastici','Sviluppo, apprendimento, relazione e diritti dell’infanzia','Autori e correnti pedagogiche, dalla teoria alla pratica','Inclusione, disuguaglianze, famiglia, scuola e comunità educante'],
-'Gnoseologia e ricerca della verità':['Che cosa significa conoscere: verità, realtà e giustificazione','Percezione, memoria, ragione, intuizione ed esperienza','Tradizioni filosofiche e autori: dall’antichità al pensiero contemporaneo','Scetticismo, bias, disinformazione e limiti della conoscenza'],
-'Società e dignità':['Diritti umani, cittadinanza e storia delle conquiste sociali','Lavoro, disuguaglianze, povertà e distribuzione delle opportunità','Etica pubblica, giustizia, istituzioni e responsabilità collettiva','Esperienze concrete, dati sociali e possibili politiche di cambiamento'],
-'Chakra':['Origini e trasformazioni dei concetti di chakra nelle tradizioni indiane','Testi, scuole, simboli e differenze tra sistemi tradizionali','Interpretazioni contemporanee e pratiche di benessere','Distinzione tra significato spirituale, esperienza soggettiva e prova scientifica'],
-'Reiki':['Origini giapponesi, contesto storico e sviluppo del Reiki','Principi, pratiche, lignaggi e diffusione internazionale','Testimonianze, studi disponibili e qualità delle evidenze','Limiti, sicurezza e distinzione netta dalla cura medica'],
-'Spiritualità e fede':['Storia delle religioni, testi, riti e tradizioni','Esperienza spirituale, etica, preghiera e ricerca di senso','Figure, simboli e interpretazioni nelle diverse culture','Dialogo tra fede, filosofia, storia e conoscenze verificabili'],
-'Natura e alimentazione':['Ecologia, biodiversità, agricoltura e sistemi alimentari','Ingredienti, nutrienti e fisiologia spiegati con fonti affidabili','Tradizioni culinarie, stagionalità, sostenibilità e cultura','Sicurezza alimentare, limiti delle evidenze e giustizia ambientale'],
-'Cultura e conoscenza':['Libri, arte, storia e patrimonio culturale','Filosofie, idee e autori che hanno trasformato il pensiero','Alfabetizzazione mediatica e interpretazione delle fonti','Dialoghi tra culture, memoria e contemporaneità'],
-'Crescita personale':['Identità, motivazione, abitudini e cambiamento nel tempo','Consapevolezza, emozioni e relazioni nella vita quotidiana','Contributi della ricerca psicologica e delle scienze sociali','Limiti dei metodi, contesto personale e responsabilità'],
-'Il pane e l’anima':['Legumi, cereali, verdure, bevande e ingredienti: profili nutrizionali','Ricette, storia del cibo, memoria familiare e tradizioni','Fame, accesso al cibo, spreco, filiere e lavoro','Convivialità, etica, spiritualità e fonti scientifiche'],
-'Musica, parole e significati':['Linguaggio musicale, scrittura, metafore e forme narrative','Contesto storico, biografia pubblica e cultura popolare','Letture critiche di temi, simboli e messaggi sociali','Diritto d’autore, interpretazioni plurali e distinzione tra fatto e lettura'],
-'Il linguaggio dell’invisibile':['Storia e antropologia di simboli, angeli e numerologie','Sogni, coincidenze e sincronicità: prospettive culturali e psicologiche','Spiritismo brasiliano, Umbanda e Candomblé nei loro contesti storici','Esperienza personale, fede, interpretazione e verificabilità']
+'Pedagogia ed educazione':['La storia della scuola e delle idee su come educare','Come crescono e imparano i bambini, e i loro diritti','Grandi pensatori dell’educazione: dalle idee alla vita vera','Includere tutti: famiglia, scuola e persone intorno al bambino'],
+'Gnoseologia e ricerca della verità':['Cosa vuol dire conoscere: verità e realtà','Occhi e sensi, memoria, ragione, intuito ed esperienza','Filosofi e idee: dal mondo antico a oggi','Dubbi, errori della mente, notizie false e limiti del sapere'],
+'Società e dignità':['Diritti di tutti e storia delle lotte per averli','Lavoro, ingiustizie, povertà e possibilità per tutti','Giustizia, Stato e responsabilità verso gli altri','Storie vere, numeri sulla società e idee per cambiare'],
+'Chakra':['Da dove vengono i chakra, nelle tradizioni dell’India','Libri antichi, scuole e simboli: le differenze','Le idee di oggi e le pratiche per rilassarsi','Separare tradizione, esperienza personale e prove scientifiche'],
+'Reiki':['Le origini in Giappone e la sua storia','Regole, pratica e come si è diffuso nel mondo','Racconti di persone e studi: quanto sono solidi?','Limiti e sicurezza: perché non è una cura medica'],
+'Spiritualità e fede':['Storia delle religioni, libri sacri e riti','Preghiera, valori e ricerca di un senso','Personaggi e simboli nelle culture del mondo','Fede e conoscenza: parlarsi senza paura'],
+'Natura e alimentazione':['Natura, piante e animali, agricoltura e cibo','Ingredienti e corpo umano, spiegati con fonti serie','Cucina tradizionale, stagioni e cura della Terra','Cibo sicuro, limiti degli studi e giustizia per la Terra'],
+'Cultura e conoscenza':['Libri, arte, storia e tesori della cultura','Idee e autori che hanno cambiato il pensiero','Capire notizie e social: controllare le fonti','Culture che si parlano, memoria e mondo di oggi'],
+'Crescita personale':['Chi siamo, voglia di fare, abitudini e cambiamenti','Emozioni e relazioni nella vita di ogni giorno','Cosa dicono gli studi sulla mente e sulla società','Limiti dei metodi e responsabilità personale'],
+'Il pane e l’anima':['Legumi, cereali, verdure e bevande: cosa c’è dentro','Ricette, storia del cibo e ricordi di famiglia','Fame, cibo per tutti, sprechi e lavoro','Stare insieme a tavola, valori e fonti scientifiche'],
+'Musica, parole e significati':['Come è fatta una canzone: parole e immagini','Il tempo e la vita di chi canta','Temi, simboli e messaggi delle canzoni','Diritto d’autore e letture diverse: fatti o idee?'],
+'Il linguaggio dell’invisibile':['Storia di simboli, angeli e numeri speciali','Sogni e coincidenze: cosa ne pensano cultura e psicologia','Spiritismo, Umbanda e Candomblé in Brasile','Esperienza personale e fede: cosa si può controllare?']
 };
  const topics=plans[name]||[];
- const questions='<section class="pathway-method"><h3>Architettura di questo percorso</h3><p>Il percorso è organizzato in quattro nuclei di studio, sviluppati attraverso articoli introduttivi, approfondimenti, dossier e bibliografie ragionate.</p><ol>'+topics.map(x=>'<li>'+escapeMagazineText(x)+'</li>').join('')+'</ol><h3>Metodo di lettura</h3><p>Ogni contributo dovrà distinguere fonti primarie e secondarie, fatti documentati, ipotesi e interpretazioni. Quando il tema riguarda salute o scienza, le affermazioni saranno confrontate con fonti istituzionali e letteratura scientifica; per storia e spiritualità saranno esplicitati contesto, tradizione e limiti delle fonti.</p><h3>Domande guida</h3><ul><li>Che cosa sappiamo e da quali fonti?</li><li>Quali prospettive differenti meritano di essere confrontate?</li><li>Che cosa resta incerto, controverso o non dimostrato?</li></ul></section>';
- document.getElementById('detail-content').innerHTML='<div class="eyebrow">Percorso editoriale · Biblioteca</div><h2>'+escapeMagazineText(name)+'</h2><p>'+escapeMagazineText(intro)+'</p>'+questions+'<div class="library-heading"><div class="eyebrow">Archivio del percorso</div><h3>Articoli e approfondimenti</h3><p>'+items.length+' contributi presenti nell’archivio. I testi vengono ampliati e revisionati progressivamente.</p></div><div class="library-list">'+(cards||'<p>Gli articoli di questo percorso sono in preparazione.</p>')+'</div><p class="note-small">La presenza di un articolo nell’archivio non equivale a una revisione specialistica completata. Le fonti e lo stato editoriale sono indicati in ogni approfondimento.</p>';
+ const questions='<section class="pathway-method"><h3>Di cosa parliamo qui</h3><p>Quattro temi guidano gli articoli di questo percorso.</p><ol>'+topics.map(x=>'<li>'+escapeMagazineText(x)+'</li>').join('')+'</ol><h3>Come leggiamo</h3><p>Separiamo i fatti provati dalle idee e dalle ipotesi (cose da controllare). Per salute e scienza diciamo le fonti e cosa le prove non dicono ancora. Per storia e spiritualità diciamo il tempo, il luogo e i limiti delle fonti.</p><h3>Domande da tenere a mente</h3><ul><li>Cosa sappiamo? E da dove lo sappiamo?</li><li>Chi la pensa in modo diverso? Cosa dice?</li><li>Cosa non è ancora certo o provato?</li></ul></section>';
+ document.getElementById('detail-content').innerHTML='<div class="eyebrow">Un percorso del Giardino</div><h2>'+escapeMagazineText(name)+'</h2><p>'+escapeMagazineText(intro)+'</p>'+questions+'<div class="library-heading"><div class="eyebrow">Gli articoli di questo percorso</div><h3>Articoli da leggere</h3><p>Qui trovi '+items.length+' articoli.</p></div><div class="library-list">'+(cards||'<p>Gli articoli di questo percorso stanno arrivando.</p>')+'</div><p class="note-small">Un articolo qui non vuol dire che un esperto lo ha già controllato tutto. In ogni articolo trovi le fonti e a che punto è il controllo.</p>';
 }
 function magazineSlug(title){return String(title||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
 const articleCovers={
@@ -489,28 +745,56 @@ function showLibraryArticle(index){
  const all=window.ANIMA_ARTICLES||[];
  const a=all[index]; if(!a)return;
  document.title=a.title+' — Il Giardino di Animamente';
- history.replaceState(null,'','#lettura/'+magazineSlug(a.title));
+ const slugHash='#lettura/'+magazineSlug(a.title);if(location.hash!==slugHash)history.pushState(null,'',slugHash);
  const parsed=document.createElement('div');parsed.innerHTML=a.body;
  const headings=[...parsed.querySelectorAll('h3')];
  headings.forEach((h,i)=>h.id='lettura-sezione-'+i);
- const toc=headings.length?'<nav class="article-toc" aria-label="Indice dell’articolo"><strong>In questo articolo</strong><ol>'+headings.map((h,i)=>'<li><a href="#lettura-sezione-'+i+'">'+escapeMagazineText(h.textContent)+'</a></li>').join('')+'</ol></nav>':'';
+ const toc=headings.length?'<nav class="article-toc" aria-label="Le parti di questo articolo"><strong>In questo articolo</strong><ol>'+headings.map((h,i)=>'<li><a href="#" onclick="document.getElementById(\'lettura-sezione-'+i+'\').scrollIntoView({behavior:\'smooth\'});return false">'+escapeMagazineText(h.textContent)+'</a></li>').join('')+'</ol></nav>':'';
  const related=all.map((item,i)=>({...item,index:i})).filter(item=>item.category===a.category&&item.index!==index).slice(0,3);
- const author=escapeMagazineText(a.author||'Redazione del Giardino di Animamente');
- const dateLabel=a.reviewDate?'Ultima revisione: '+escapeMagazineText(a.reviewDate):'Data di pubblicazione non registrata · Revisione redazionale in corso';
- const sourceHTML=Array.isArray(a.sources)&&a.sources.length?'<section class="article-sources"><h3>Fonti e approfondimenti</h3><ul>'+a.sources.map(src=>'<li><a href="'+escapeMagazineText(src.url)+'" target="_blank" rel="noopener noreferrer">'+escapeMagazineText(src.label)+'</a></li>').join('')+'</ul></section>':'<p class="note-small">Fonti specifiche di questo articolo: verifica editoriale ancora da completare.</p>';
- const relatedHTML=related.length?'<section class="article-related"><div class="eyebrow">Continua a esplorare</div><h3>Altre letture da questo percorso</h3><div class="magazine-results">'+related.map(item=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(item.category)+'</span><h3>'+escapeMagazineText(item.title)+'</h3><button type="button" onclick="showLibraryArticle('+item.index+')">Leggi l’articolo →</button></article>').join('')+'</div></section>':'';
+ const author=escapeMagazineText(a.author||'Scritto dal Giardino di Animamente');
+ const dateLabel=a.reviewDate?'Controllato l’ultima volta il '+escapeMagazineText(a.reviewDate):'Non abbiamo ancora scritto la data · Stiamo ancora controllando l’articolo';
+ const sourceHTML=Array.isArray(a.sources)&&a.sources.length?'<section class="article-sources"><h3>Da dove vengono le informazioni</h3><ul>'+a.sources.map(src=>'<li><a href="'+escapeMagazineText(src.url)+'" target="_blank" rel="noopener noreferrer">'+escapeMagazineText(src.label)+'</a></li>').join('')+'</ul></section>':'<p class="note-small">Per questo articolo dobbiamo ancora finire di controllare le fonti.</p>';
+ const relatedHTML=related.length?'<section class="article-related"><div class="eyebrow">Continua a leggere</div><h3>Altri articoli di questo percorso</h3><div class="magazine-results">'+related.map(item=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(item.category)+'</span><h3>'+escapeMagazineText(item.title)+'</h3><button type="button" onclick="showLibraryArticle('+item.index+')">Leggi l’articolo →</button></article>').join('')+'</div></section>':'';
  const cover=articleCovers[a.category]||articleCovers['Cultura e conoscenza'];
- showPanel('detail');
- document.getElementById('detail-content').innerHTML='<div class="article-page"><a class="back" href="#" onclick="showCategory(\''+a.category.replace(/'/g,"\\'")+'\');return false">← Torna a '+escapeMagazineText(a.category)+'</a><div class="article-cover" style="background-image:linear-gradient(180deg,rgba(24,40,30,.05),rgba(24,40,30,.48)),url(\''+cover+'\')"></div><div class="article-heading"><span class="tag">'+escapeMagazineText(a.category)+' · '+escapeMagazineText(a.tag)+'</span><h2>'+escapeMagazineText(a.title)+'</h2><p class="article-deck">'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="article-byline">'+author+' · '+dateLabel+'</p></div>'+toc+'<div class="prose article-prose">'+parsed.innerHTML+'</div>'+sourceHTML+relatedHTML+'</div>';
+ showPanel('detail',false);
+ document.getElementById('detail-content').innerHTML='<div class="article-page"><a class="back" href="#" onclick="showCategory(\''+a.category.replace(/'/g,"\\'")+'\');return false">← Torna a '+escapeMagazineText(a.category)+'</a><div class="article-cover" role="img" aria-label="Foto di copertina dell’articolo" style="background-image:linear-gradient(180deg,rgba(24,40,30,.05),rgba(24,40,30,.48)),url(\''+cover+'\')"></div><div class="article-heading"><span class="tag">'+escapeMagazineText(a.category)+' · '+escapeMagazineText(a.tag)+'</span><h2>'+escapeMagazineText(a.title)+'</h2><p class="article-deck">'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="article-byline">'+author+' · '+dateLabel+' · '+readingLabel(a.body)+'</p></div>'+toc+'<div class="prose article-prose">'+parsed.innerHTML+'</div>'+sourceHTML+relatedHTML+'<div class="article-endnav"><button type="button" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">↑ Torna su</button><button type="button" onclick="goToSection(\'articoli\')">← Torna alla biblioteca</button></div></div>';
 }
-const articles={
-educare:{tag:'Pedagogia · Educazione',title:'Educare: accompagnare senza sostituirsi',body:`<p>Educare non significa modellare una persona secondo un progetto prestabilito. Significa creare condizioni perché possa sviluppare capacità, autonomia, responsabilità e fiducia nelle proprie possibilità.</p><h3>La relazione viene prima della prestazione</h3><p>Ogni percorso educativo nasce da una relazione. Ascoltare non vuol dire rinunciare a orientare: vuol dire riconoscere l’altro come persona, con tempi, bisogni e risorse propri. Un adulto autorevole offre confini comprensibili, presenza e coerenza, senza occupare tutto lo spazio dell’esperienza altrui.</p><h3>Accompagnare l’autonomia</h3><p>Aiutare non equivale a fare al posto dell’altro. Un sostegno educativo efficace prova a calibrare l’aiuto: abbastanza vicino da non lasciare soli, abbastanza discreto da permettere tentativi, errori e conquiste. L’errore può diventare occasione di comprensione quando non viene trasformato in umiliazione.</p><h3>La dignità di chi cresce</h3><p>Bambini e ragazzi non sono contenitori da riempire né progetti da esibire. Sono soggetti di diritti, portatori di voce e partecipanti alla propria crescita. Educare richiede quindi attenzione al contesto, alle differenze e alle opportunità reali.</p><blockquote>Accompagnare è offrire una presenza che sostiene, senza sottrarre all’altro la possibilità di camminare.</blockquote><p class="note-small">Spunto di approfondimento: Convenzione ONU sui diritti dell’infanzia e dell’adolescenza (1989), in particolare i principi di non discriminazione, superiore interesse, sviluppo e ascolto del minore. Questo testo è una riflessione introduttiva, non un trattato pedagogico.</p>`},
-dubbio:{tag:'Cultura · Pensiero critico',title:'Conoscere è anche imparare a dubitare',body:`<p>Il dubbio viene spesso vissuto come un ostacolo: qualcosa che rallenta la decisione o incrina una certezza. Ma dubitare in modo ragionato è una delle condizioni che rendono possibile una conoscenza più solida.</p><h3>Non tutte le affermazioni hanno lo stesso peso</h3><p>Un’opinione, una testimonianza, un’ipotesi e un risultato di ricerca non sono la stessa cosa. Possono avere valore in contesti diversi, ma richiedono criteri di valutazione differenti. Domandarsi chi parla, su quali basi, con quali interessi e con quali limiti è un esercizio di libertà.</p><h3>Il dubbio non è cinismo</h3><p>Pensiero critico non significa respingere tutto o credere che nulla sia conoscibile. Significa sospendere il giudizio quando le prove non bastano, cercare riscontri indipendenti, riconoscere l’incertezza e aggiornare le proprie idee quando emergono elementi migliori.</p><h3>La meraviglia resta</h3><p>Verificare non impoverisce il mondo. Può renderlo più interessante, perché permette di distinguere ciò che è documentato da ciò che è simbolico, ciò che sappiamo da ciò che immaginiamo e ciò che resta una domanda aperta.</p><blockquote>Una mente libera non è quella che non cambia mai idea, ma quella che sa perché la cambia.</blockquote><p class="note-small">Questo contributo è una riflessione divulgativa introduttiva. Nei futuri approfondimenti saranno indicati testi e fonti specifiche.</p>`},
-senso:{tag:'Spiritualità · Interiorità',title:'La ricerca di senso e il rispetto delle domande',body:`<p>Le domande sul senso della vita attraversano epoche, culture e storie personali. Possono nascere nei momenti di gioia, nelle crisi, davanti alla bellezza o nel confronto con la perdita. Non hanno sempre una risposta immediata, né devono necessariamente averne una uguale per tutti.</p><h3>Una ricerca personale, non una gara</h3><p>La spiritualità può essere vissuta attraverso una tradizione religiosa, una pratica contemplativa, il rapporto con la natura, la cura degli altri o una ricerca filosofica. Le esperienze sono diverse e meritano di essere ascoltate senza gerarchie imposte e senza trasformare una convinzione personale in una verità obbligatoria.</p><h3>Libertà e discernimento</h3><p>Rispettare una domanda spirituale non significa rinunciare a valutarne le affermazioni. Possiamo riconoscere il valore simbolico o esistenziale di una pratica e, allo stesso tempo, chiedere prove quando vengono avanzate affermazioni storiche, scientifiche o terapeutiche.</p><h3>Il dialogo come forma di cura civile</h3><p>Una comunità matura non teme le domande sincere. Offre spazio al confronto, protegge la libertà di coscienza e rifiuta la manipolazione della vulnerabilità. La ricerca interiore può diventare più feconda quando incontra umiltà, studio e responsabilità.</p><blockquote>Le domande possono essere un luogo di incontro, anche quando le risposte restano differenti.</blockquote><p class="note-small">Testo di riflessione culturale: non rappresenta una dottrina religiosa né pretende di definire l’esperienza spirituale di ogni persona.</p>`},
-emozioni:{tag:'Psicologia · Emozioni',title:'Ascoltare le emozioni senza esserne travolti',body:`<p>Le emozioni sono parte dell’esperienza umana: ci informano su ciò che per noi conta, su come interpretiamo una situazione e su ciò che accade nelle nostre relazioni. Non sono, da sole, ordini da eseguire né problemi da eliminare.</p><h3>Dare un nome a ciò che sentiamo</h3><p>Dire “sto male” può essere un primo passo, ma provare a distinguere tristezza, rabbia, paura, vergogna, sollievo o delusione aiuta a descrivere con maggiore precisione l’esperienza. La parola non risolve automaticamente il disagio, ma può renderlo più comprensibile.</p><h3>Sentire non significa agire subito</h3><p>Possiamo riconoscere un’emozione e prenderci un momento prima di rispondere. Una pausa, un respiro lento, una breve passeggiata o il confronto con una persona fidata possono offrire spazio tra impulso e scelta. Non esiste una tecnica valida per tutti e in ogni circostanza.</p><h3>Accogliere senza giudicare</h3><p>Non è necessario sentirsi in colpa per ciò che si prova. È però possibile assumersi la responsabilità di come si agisce: la rabbia può essere ascoltata senza diventare aggressione, la paura riconosciuta senza lasciare che decida ogni scelta.</p><blockquote>Un’emozione merita ascolto; il comportamento merita responsabilità.</blockquote><p class="note-small">Questo articolo ha finalità divulgative e non offre diagnosi o trattamento. Se il disagio è intenso, persistente o compromette la vita quotidiana, è opportuno rivolgersi a un professionista della salute mentale.</p>`},
-dignita:{tag:'Società · Dignità',title:'La dignità non dipende dalla produttività',body:`<p>In una cultura che misura spesso il valore attraverso risultati, velocità e prestazioni, è importante ricordare un principio semplice: una persona non vale di più quando produce di più, né vale di meno quando attraversa una fase di fragilità.</p><h3>La persona prima del rendimento</h3><p>Età, disabilità, malattia, disoccupazione, povertà o difficoltà temporanee possono cambiare le possibilità di una persona, ma non cancellano la sua dignità. Il rispetto non dovrebbe essere un premio riservato a chi riesce a tenere il passo.</p><h3>Le condizioni contano</h3><p>Le opportunità non sono distribuite in modo identico. Famiglia, salute, istruzione, territorio e risorse economiche influenzano le possibilità concrete. Parlare di responsabilità individuale senza osservare il contesto rischia di trasformare ogni difficoltà in una colpa personale.</p><h3>Una dignità che diventa pratica</h3><p>Riconoscere la dignità significa ascoltare senza umiliare, garantire accessibilità, contrastare discriminazioni e progettare servizi che non riducano le persone a numeri o pratiche amministrative. È un principio etico che si misura nelle scelte quotidiane e nelle istituzioni.</p><blockquote>Il valore umano non è una prestazione da dimostrare.</blockquote><p class="note-small">Spunto di approfondimento: Dichiarazione universale dei diritti umani (1948), articolo 1, e principi di uguaglianza e non discriminazione.</p>`},
-natura:{tag:'Natura · Alimentazione',title:'Abitare la natura: una relazione, non uno sfondo',body:`<p>La natura non è soltanto il paesaggio che osserviamo nel tempo libero. Aria, acqua, suolo, biodiversità e clima sostengono la vita quotidiana e influenzano la salute delle comunità. Prendersene cura è una responsabilità condivisa.</p><h3>Il benessere ha un contesto</h3><p>Le condizioni ambientali incidono in modo diverso sulle persone. Inquinamento, rumore, scarsità di spazi verdi e ondate di calore possono pesare soprattutto su chi dispone di meno risorse per proteggersi. Per questo la questione ecologica riguarda anche equità e giustizia sociale.</p><h3>Alimentazione oltre le mode</h3><p>Il cibo è nutrimento, cultura, relazione e accesso alle risorse. Parlare di alimentazione in modo responsabile significa evitare allarmismi, diete miracolose e consigli universali: i bisogni variano e le indicazioni individuali spettano a professionisti qualificati.</p><h3>Piccoli gesti, scelte collettive</h3><p>Ridurre gli sprechi, rispettare la stagionalità quando possibile, proteggere gli spazi verdi e sostenere politiche ambientali efficaci sono azioni diverse ma complementari. La responsabilità individuale è importante, ma non sostituisce le decisioni collettive e istituzionali.</p><blockquote>Prendersi cura dell’ambiente significa prendersi cura delle condizioni che rendono possibile la vita.</blockquote><p class="note-small">Approfondimenti futuri potranno fare riferimento a fonti istituzionali come OMS, FAO e Agenzia europea dell’ambiente, specificando sempre l’argomento e la data delle fonti.</p>`}
+
+const SIGNS={
+ariete:{sym:'♈',name:'Ariete',dates:'21 marzo – 19 aprile',carattere:'Ha tanta energia e coraggio. Ama iniziare cose nuove e va dritto al punto. A volte ha un po’ troppa fretta.',forza:'È deciso e sincero. Quando crede in qualcosa, parte subito e porta con sé anche gli altri.',domanda:'Dove sto correndo troppo? E dove potrei fare un primo passo coraggioso?'},
+toro:{sym:'♉',name:'Toro',dates:'20 aprile – 20 maggio',carattere:'È calmo e con i piedi per terra. Ama le cose belle e buone, come il cibo e la natura. Costruisce piano piano, con pazienza.',forza:'Non molla e resta vicino alle persone. Su di lui si può contare, nei giorni belli e in quelli difficili.',domanda:'Cosa mi fa sentire davvero al sicuro? E a cosa tengo stretto solo per abitudine?'},
+gemelli:{sym:'♊',name:'Gemelli',dates:'21 maggio – 20 giugno',carattere:'È curioso e ama parlare. Le idee gli si muovono veloci in testa. Ama imparare cose nuove e guardare le cose da punti di vista diversi.',forza:'Ha la mente viva. Sa collegare persone e idee diverse tra loro.',domanda:'Quale idea sto rimandando? Posso darle dieci minuti veri, oggi?'},
+cancro:{sym:'♋',name:'Cancro',dates:'21 giugno – 22 luglio',carattere:'È sensibile e ricorda tutto. Ama la casa e si prende cura delle persone care. Sente molto, anche le cose che non si dicono.',forza:'Capisce come si sentono gli altri. Sa ascoltare e far sentire tutti accolti.',domanda:'Di cosa ho bisogno per sentirmi al sicuro? L’ho detto a qualcuno, con calma?'},
+leone:{sym:'♌',name:'Leone',dates:'23 luglio – 22 agosto',carattere:'È caldo e creativo. Ama farsi vedere e dare gioia a chi gli sta intorno.',forza:'È generoso e coraggioso: si mette in gioco senza nascondersi.',domanda:'Dove posso portare un po’ di luce oggi, anche con un gesto piccolo?'},
+vergine:{sym:'♍',name:'Vergine',dates:'23 agosto – 22 settembre',carattere:'Ama l’ordine e guarda i piccoli dettagli. Osserva tutto e cerca di migliorare le cose.',forza:'È una persona di cui fidarsi. Vede i problemi e trova soluzioni pratiche.',domanda:'Sto cercando di fare tutto perfetto? Cosa posso lasciare «abbastanza buono», oggi?'},
+bilancia:{sym:'♎',name:'Bilancia',dates:'23 settembre – 22 ottobre',carattere:'Ama la bellezza e la pace. Cerca giustizia e equilibrio, nelle relazioni e nelle scelte.',forza:'Sa parlare con calma e fare pace tra le persone. Rende i posti più belli e accoglienti.',domanda:'Dove sto dicendo sì solo per non disturbare? Cosa desidero davvero io?'},
+scorpione:{sym:'♏',name:'Scorpione',dates:'23 ottobre – 21 novembre',carattere:'Sente tutto in modo forte e profondo. Va sotto la superficie: non gli basta come sembrano le cose.',forza:'È forte dentro. Attraversa i momenti difficili e ne esce cambiato, più forte.',domanda:'Cosa sto tenendo dentro? Con chi potrei parlarne, sentendomi al sicuro?'},
+sagittario:{sym:'♐',name:'Sagittario',dates:'22 novembre – 21 dicembre',carattere:'Ama la libertà ed è ottimista, cioè guarda il lato buono. Ama viaggiare, studiare e fare grandi domande sulla vita.',forza:'Porta entusiasmo e onestà. Dà coraggio di guardare lontano.',domanda:'Quale piccolo viaggio posso fare questa settimana, anche solo con un libro?'},
+capricorno:{sym:'♑',name:'Capricorno',dates:'22 dicembre – 19 gennaio',carattere:'È serio, paziente e si impegna tanto. Arriva a cose importanti un passo alla volta.',forza:'Mantiene le promesse e non si arrende facilmente.',domanda:'Sto lavorando anche per me, o solo per dovere? Dove posso riposare senza sentirmi in colpa?'},
+acquario:{sym:'♒',name:'Acquario',dates:'20 gennaio – 18 febbraio',carattere:'Ha idee nuove e diverse. Pensa agli altri e guarda al futuro. Non ama le etichette.',forza:'Pensa con la sua testa e immagina modi diversi di fare le cose.',domanda:'Quale idea «strana» sto tenendo per me? E se la provassi in piccolo?'},
+pesci:{sym:'♓',name:'Pesci',dates:'19 febbraio – 20 marzo',carattere:'Ha tanta fantasia ed è dolce e sensibile. Sogna, crea e sente le emozioni degli altri.',forza:'Capisce il dolore degli altri e vuole aiutare. Trasforma le emozioni in arte, cura e gentilezza.',domanda:'Cosa mi sta dicendo il cuore, sotto il rumore di tutti i giorni?'}
 };
-function showArticle(key){const a=articles[key];showPanel('detail');document.getElementById('detail-content').innerHTML='<div class="eyebrow">'+a.tag+'</div><h2>'+a.title+'</h2>'+a.body}
-</script>
-</body></html>
+const DAILY_SPUNTI=[
+'Oggi fai una cosa alla volta, con calma. Non tutto è urgente.',
+'Scrivi tre cose per cui sei grata o grato, anche piccole.',
+'Ascolta una persona fino in fondo, senza interrompere.',
+'Fai una passeggiata breve e guarda il cielo per un minuto.',
+'Metti in ordine un piccolo angolo. A volte l’ordine fuori aiuta anche dentro.',
+'Di’ una parola gentile a qualcuno, senza aspettarti nulla.',
+'Rileggi una frase che ti ha fatto bene e portala con te.',
+'Chiediti: di cosa ho bisogno davvero, oggi?',
+'Hai un pensiero che torna sempre? Scrivilo su un foglio e chiudi il quaderno.',
+'Impara una cosa nuova, anche piccolissima.',
+'Respira piano per un minuto prima di rispondere a un messaggio difficile.',
+'Fai qualcosa con le mani: cucinare, disegnare, curare una pianta.',
+'Perdona un piccolo errore, tuo o di un altro, e vai avanti più leggera o leggero.',
+'Guarda una foto bella e ricorda un momento in cui ti sei sentita o sentito viva o vivo.'
+];
+function dailySpunto(key){const d=new Date();const seed=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'-'+key;let h=0;for(let i=0;i<seed.length;i++){h=(h*31+seed.charCodeAt(i))>>>0;}return DAILY_SPUNTI[h%DAILY_SPUNTI.length];}
+function showSign(key){const s=SIGNS[key];if(!s)return;document.querySelectorAll('.sign-btn').forEach(b=>b.setAttribute('aria-pressed',b.id==='sign-btn-'+key?'true':'false'));const el=document.getElementById('sign-detail');el.innerHTML='<span class="tag">Il tuo segno</span><h3>'+s.sym+' '+s.name+'</h3><p><strong>Giorni del segno:</strong> '+s.dates+'</p><p><strong>Com’è di solito.</strong> '+s.carattere+'</p><p><strong>Le sue qualità.</strong> '+s.forza+'</p><p><strong>Una domanda per te.</strong> '+s.domanda+'</p><div class="sign-daily"><strong>✨ Spunto del giorno per '+s.name+':</strong><p style="margin:8px 0 0">'+dailySpunto(key)+'</p></div>';el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function signForDate(month,day){const md=month*100+day;if(md>=321&&md<=419)return'ariete';if(md>=420&&md<=520)return'toro';if(md>=521&&md<=620)return'gemelli';if(md>=621&&md<=722)return'cancro';if(md>=723&&md<=822)return'leone';if(md>=823&&md<=922)return'vergine';if(md>=923&&md<=1022)return'bilancia';if(md>=1023&&md<=1121)return'scorpione';if(md>=1122&&md<=1221)return'sagittario';if(md>=1222||md<=119)return'capricorno';if(md>=120&&md<=218)return'acquario';return'pesci';}
+function findSignByBirth(){const input=document.getElementById('birth-date');const out=document.getElementById('birth-result');if(!input.value){out.textContent='Scrivi prima la tua data di nascita, poi tocca il pulsante. 🌿';input.focus();return;}const parts=input.value.split('-');const key=signForDate(Number(parts[1]),Number(parts[2]));out.innerHTML='Il tuo segno è <strong>'+SIGNS[key].sym+' '+SIGNS[key].name+'</strong>. Ecco com’è descritto, qui sotto.';showSign(key);}
+function restoreRoute(){const hash=location.hash;const match=hash.match(/^#lettura\/(.+)$/);if(match){const slug=decodeURIComponent(match[1]);const list=window.ANIMA_ARTICLES||[];const index=list.findIndex(a=>magazineSlug(a.title)===slug);if(index>=0){showLibraryArticle(index);return;}}const id=hash.replace(/^#/,'');const el=id&&document.getElementById(id);if(el&&el.classList.contains('panel')){showPanel(id,false);return;}if(el){document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));el.scrollIntoView();return;}if(!hash){document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));}}
+window.addEventListener('hashchange',restoreRoute);
+restoreRoute();
+</script></body></html>
