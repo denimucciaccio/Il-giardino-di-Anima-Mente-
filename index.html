@@ -537,7 +537,13 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <p class="intro" style="margin-top:24px">Hai letto qualcosa che ti ha toccato? Scorri ancora un po': trovi tutti i dodici percorsi, la biblioteca, l'oroscopo e le immagini del Giardino. E se vuoi parlare con una persona vera, più sotto c'è l'incontro di ascolto. 💚</p>
 </div></section>
 <section class="categories" id="test"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Un piccolo test per te</div><h2>Quale articolo ti rappresenta di più?</h2></div><p class="intro">Rispondi a 5 domande facili. Alla fine ti diciamo l'articolo del Giardino che ti somiglia di più. È un gioco per riflettere, non un esame. 💚</p></div>
+<div class="section-head"><div><div class="eyebrow">Un piccolo test per te</div><h2>I test del Giardino</h2></div><p class="intro">Rispondi a 5 domande facili. Alla fine ti diciamo l'articolo del Giardino che ti somiglia di più. È un gioco per riflettere, non un esame. 💚</p></div>
+<div class="category-grid" style="margin-bottom:20px">
+<a class="category" href="#" onclick="startTest('articolo');return false"><h3>💚 Quale articolo ti rappresenta?</h3><p>5 domande dolci.</p></a>
+<a class="category" href="#" onclick="startTest('percorso');return false"><h3>🌿 Quale percorso è il tuo?</h3><p>Scopri il tuo sentiero nel Giardino.</p></a>
+<a class="category" href="#" onclick="startTest('anima');return false"><h3>✨ Che anima sei?</h3><p>Cuore, mente, radici o stelle?</p></a>
+<a class="category" href="#" onclick="startTest('giornata');return false"><h3>☀️ Di cosa hai bisogno oggi?</h3><p>Una lettura per la tua giornata.</p></a>
+</div>
 <div class="editorial-card"><div id="quiz-box"></div></div>
 </div></section>
 <section class="categories" id="percorsi"><div class="wrap">
@@ -919,14 +925,31 @@ const QUIZ=[
  {q:'Quale frase ti somiglia di più?',a:[['«Voglio la verità, anche se fa male»','Gnoseologia e ricerca della verità'],['«Ogni persona merita rispetto»','Società e dignità'],['«Il corpo e l\u2019anima si parlano»','Chakra'],['«C\u2019è qualcosa di più grande di noi»','Il linguaggio dell\u2019invisibile']]},
  {q:'Cosa vorresti ora?',a:[['Rilassarmi e respirare','Reiki'],['Un ricordo bello di casa','Il pane e l\u2019anima'],['Una storia che mi tocchi il cuore','Musica, parole e significati'],['Crescere, un passo alla volta','Crescita personale']]}
 ];
-let quizStep=0;const quizScores={};
+let quizStep=0;
+const TESTS={
+ percorso:{title:'Il tuo percorso nel Giardino è',q:[
+  {q:'Dove ti senti a casa?',a:[['Tra i libri e le idee','Cultura e conoscenza'],['In cucina, con chi amo','Il pane e l\u2019anima'],['In mezzo alla natura','Natura e alimentazione'],['Dove posso aiutare gli altri','Società e dignità']]},
+  {q:'Cosa ti incuriosisce di più?',a:[['Come crescono i bambini','Pedagogia ed educazione'],['Se una cosa è vera o no','Gnoseologia e ricerca della verità'],['I segni e i sogni','Il linguaggio dell\u2019invisibile'],['Le canzoni e le loro storie','Musica, parole e significati']]},
+  {q:'Come vuoi stare bene?',a:[['Capendomi meglio','Crescita personale'],['Pregando o meditando','Spiritualità e fede'],['Rilassando corpo e mente','Reiki'],['Conoscendo la mia energia','Chakra']]}]},
+ anima:{title:'La tua anima oggi è',q:[
+  {q:'Scegli un colore',a:[['Verde, come le foglie','Natura e alimentazione'],['Oro, come il sole','Spiritualità e fede'],['Blu, come il cielo','Gnoseologia e ricerca della verità'],['Rosa, come un abbraccio','Crescita personale']]},
+  {q:'Scegli un suono',a:[['Una canzone amata','Musica, parole e significati'],['Il silenzio della sera','Reiki'],['Le voci di casa','Il pane e l\u2019anima'],['Una campana lontana','Il linguaggio dell\u2019invisibile']]},
+  {q:'Scegli una parola',a:[['Crescere','Pedagogia ed educazione'],['Capire','Cultura e conoscenza'],['Donare','Società e dignità'],['Sentire','Chakra']]}]},
+ giornata:{title:'Oggi hai bisogno di leggere',q:[
+  {q:'Come è iniziata la tua giornata?',a:[['Di corsa, sono stanca','Crescita personale'],['Con un pensiero in testa','Gnoseologia e ricerca della verità'],['Con voglia di cose belle','Musica, parole e significati'],['Con fame di casa e calore','Il pane e l\u2019anima']]},
+  {q:'Cosa ti manca oggi?',a:[['Pace','Spiritualità e fede'],['Energia','Natura e alimentazione'],['Idee nuove','Cultura e conoscenza'],['Una mano amica','Società e dignità']]},
+  {q:'Stasera vorresti…',a:[['Rilassarmi','Reiki'],['Imparare qualcosa','Pedagogia ed educazione'],['Sognare un po\u2019','Il linguaggio dell\u2019invisibile'],['Sentirmi in equilibrio','Chakra']]}]}
+};
+let currentQuiz=QUIZ;let quizTitle='L\u2019articolo che ti rappresenta è:';
+function startTest(key){if(key==='articolo'){currentQuiz=QUIZ;quizTitle='L\u2019articolo che ti rappresenta è:';}else{currentQuiz=TESTS[key].q;quizTitle=TESTS[key].title+':';}restartQuiz();document.getElementById('quiz-box').scrollIntoView({behavior:'smooth',block:'center'});}
+const quizScores={};
 function renderQuiz(){const box=document.getElementById('quiz-box');if(!box)return;
- if(quizStep>=QUIZ.length){const list=window.ANIMA_ARTICLES||[];const cat=Object.keys(quizScores).sort((x,y)=>quizScores[y]-quizScores[x])[0];const pool=list.filter(a=>a.category===cat);const a=pool.length?pool[(quizScores[cat]*7+pool.length)%pool.length]:list[0];
-  box.innerHTML='<h3>✨ L\u2019articolo che ti rappresenta è:</h3><p style="font-size:1.3em"><strong>'+escapeMagazineText(a.title)+'</strong></p><p>Dal percorso <strong>'+escapeMagazineText(a.category)+'</strong>. Leggilo con calma: forse parla proprio di te.</p><p><a class="btn" href="#lettura/'+magazineSlug(a.title)+'">Leggi il tuo articolo</a></p>'+shareButtonsHTML('Il mio articolo del Giardino: '+a.title,siteBaseUrl()+'#lettura/'+magazineSlug(a.title))+'<p style="margin-top:16px"><button type="button" class="btn outline" onclick="restartQuiz()">Rifai il test</button></p>';return;}
- const item=QUIZ[quizStep];
- box.innerHTML='<p><strong>Domanda '+(quizStep+1)+' di '+QUIZ.length+'</strong></p><h3>'+item.q+'</h3>'+item.a.map((x,i)=>'<p><button type="button" class="btn outline" style="width:100%;text-align:left" onclick="answerQuiz('+i+')">'+x[0]+'</button></p>').join('');
+ if(quizStep>=currentQuiz.length){const list=window.ANIMA_ARTICLES||[];const cat=Object.keys(quizScores).sort((x,y)=>quizScores[y]-quizScores[x])[0];const pool=list.filter(a=>a.category===cat);const a=pool.length?pool[(quizScores[cat]*7+pool.length)%pool.length]:list[0];
+  box.innerHTML='<h3>✨ '+quizTitle+'</h3><p style="font-size:1.3em"><strong>'+escapeMagazineText(a.title)+'</strong></p><p>Dal percorso <strong>'+escapeMagazineText(a.category)+'</strong>. Leggilo con calma: forse parla proprio di te.</p><p><a class="btn" href="#lettura/'+magazineSlug(a.title)+'">Leggi il tuo articolo</a></p>'+shareButtonsHTML('Il mio articolo del Giardino: '+a.title,siteBaseUrl()+'#lettura/'+magazineSlug(a.title))+'<p style="margin-top:16px"><button type="button" class="btn outline" onclick="restartQuiz()">Rifai il test</button></p>';return;}
+ const item=currentQuiz[quizStep];
+ box.innerHTML='<p><strong>Domanda '+(quizStep+1)+' di '+currentQuiz.length+'</strong></p><h3>'+item.q+'</h3>'+item.a.map((x,i)=>'<p><button type="button" class="btn outline" style="width:100%;text-align:left" onclick="answerQuiz('+i+')">'+x[0]+'</button></p>').join('');
 }
-function answerQuiz(i){const cat=QUIZ[quizStep].a[i][1];quizScores[cat]=(quizScores[cat]||0)+1;quizStep++;renderQuiz();}
+function answerQuiz(i){const cat=currentQuiz[quizStep].a[i][1];quizScores[cat]=(quizScores[cat]||0)+1;quizStep++;renderQuiz();}
 function restartQuiz(){quizStep=0;for(const k in quizScores)delete quizScores[k];renderQuiz();}
 renderQuiz();
 
