@@ -530,6 +530,11 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <section class="categories" id="test"><div class="wrap">
 <div class="section-head"><div><div class="eyebrow">Un piccolo test per te</div><h2>I test del Giardino</h2></div></div>
 <div class="category-grid" style="margin-bottom:20px">
+<section class="wrap" id="unico"><h2>Solo nel Giardino 🌿</h2><div class="category-grid">
+<a class="category" href="#" onclick="parolaDelGiorno();return false"><h3>✨ La parola per te, oggi</h3></a>
+<a class="category" href="#" onclick="articoloSorpresa();return false"><h3>🚪 Apri una porta a sorpresa</h3></a>
+<a class="category" href="#" onclick="respiraConNoi();return false"><h3>🌬️ Respira con noi</h3></a>
+</div><div class="editorial-card"><div id="unico-box"><p>Tocca una delle tre porte. Ogni giorno è diverso.</p></div></div></section>
 <a class="category" href="#" onclick="startTest('articolo');return false"><h3>💚 Quale articolo ti rappresenta?</h3></a>
 <a class="category" href="#" onclick="startTest('percorso');return false"><h3>🌿 Quale percorso è il tuo?</h3></a>
 <a class="category" href="#" onclick="startTest('anima');return false"><h3>✨ Che anima sei?</h3></a>
@@ -539,6 +544,11 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a class="category" href="#" onclick="startTest('stagione');return false"><h3>🍂 Che stagione sei?</h3></a>
 <a class="category" href="#" onclick="startTest('cuore');return false"><h3>💚 Cosa dice il tuo cuore?</h3></a>
 <a class="category" href="#" onclick="startChakraTest();return false"><h3>🕉️ Quale chakra ti chiama?</h3></a>
+<a class="category" href="#" onclick="startTest('amore');return false"><h3>❤️ Come ami?</h3></a>
+<a class="category" href="#" onclick="startTest('sogno');return false"><h3>🌙 Che sogno sei?</h3></a>
+<a class="category" href="#" onclick="startTest('animale');return false"><h3>🦋 Che animale sei?</h3></a>
+<a class="category" href="#" onclick="startTest('elemento');return false"><h3>🔥 Che elemento sei?</h3></a>
+
 </div>
 <div class="editorial-card"><div id="quiz-box"><p style="text-align:center">Tocca un test qui sopra per iniziare. 💚</p></div></div>
 </div></section>
@@ -959,6 +969,29 @@ TESTS.cuore={title:'Il tuo cuore ti porta a leggere',q:[
  {q:'Cosa ti pesa sul cuore?',a:[['La stanchezza','Crescita personale'],['Un dubbio','Gnoseologia e ricerca della verità'],['La nostalgia di casa','Il pane e l\u2019anima'],['La voglia di pace','Spiritualità e fede']]},
  {q:'Cosa ti scalda il cuore?',a:[['Aiutare qualcuno','Società e dignità'],['Imparare qualcosa di nuovo','Pedagogia ed educazione'],['Una canzone amata','Musica, parole e significati'],['La natura','Natura e alimentazione']]},
  {q:'Cosa desidera il tuo cuore?',a:[['Equilibrio','Chakra'],['Riposo vero','Reiki'],['Bellezza e cultura','Cultura e conoscenza'],['Un segno dal cielo','Il linguaggio dell\u2019invisibile']]}]};
+
+TESTS.amore={title:'Il tuo modo di amare ti porta a leggere',q:[
+ {q:'Per te amare vuol dire…',a:[['Restare, anche nei giorni difficili','Società e dignità'],['Ascoltare senza giudicare','Pedagogia ed educazione'],['Condividere la tavola e la casa','Il pane e l’anima'],['Lasciare libero chi amo','Crescita personale']]},
+ {q:'Il regalo più bello è…',a:[['Una canzone dedicata','Musica, parole e significati'],['Un libro scelto per me','Cultura e conoscenza'],['Una passeggiata nella natura','Natura e alimentazione'],['Una preghiera detta insieme','Spiritualità e fede']]},
+ {q:'Quando ami, il tuo cuore…',a:[['Si calma','Reiki'],['Si accende','Chakra'],['Cerca la verità','Gnoseologia e ricerca della verità'],['Sente i segni','Il linguaggio dell’invisibile']]}]};
+TESTS.sogno={title:'Il sogno che sei ti porta a leggere',q:[
+ {q:'Nei tuoi sogni c’è…',a:[['Una casa piena di voci','Il pane e l’anima'],['Un mare infinito','Natura e alimentazione'],['Una strada nuova','Crescita personale'],['Una luce lontana','Spiritualità e fede']]},
+ {q:'Ti svegli con…',a:[['Una melodia in testa','Musica, parole e significati'],['Una domanda grande','Gnoseologia e ricerca della verità'],['Voglia di aiutare','Società e dignità'],['Un segno da capire','Il linguaggio dell’invisibile']]},
+ {q:'Il tuo sogno più vero è…',a:[['Insegnare e far crescere','Pedagogia ed educazione'],['Sapere e capire il mondo','Cultura e conoscenza'],['Stare in pace','Reiki'],['Sentire la mia energia','Chakra']]}]};
+TESTS.animale={title:'L’animale che sei ti porta a leggere',q:[
+ {q:'Come ti muovi nella vita?',a:[['Libera, come una farfalla','Crescita personale'],['Fedele, come un cane','Società e dignità'],['Silenziosa, come un gufo','Gnoseologia e ricerca della verità'],['Dolce, come una colomba','Spiritualità e fede']]},
+ {q:'Il tuo posto è…',a:[['Il bosco e i campi','Natura e alimentazione'],['La casa, vicino ai miei','Il pane e l’anima'],['Tra i libri','Cultura e conoscenza'],['Dove si canta','Musica, parole e significati']]},
+ {q:'La tua forza è…',a:[['La calma','Reiki'],['L’istinto','Chakra'],['La cura degli altri','Pedagogia ed educazione'],['Vedere oltre','Il linguaggio dell’invisibile']]}]};
+TESTS.elemento={title:'L’elemento che sei ti porta a leggere',q:[
+ {q:'Sei più…',a:[['Fuoco che scalda','Il pane e l’anima'],['Acqua che scorre','Natura e alimentazione'],['Terra che sostiene','Società e dignità'],['Aria che vola','Crescita personale']]},
+ {q:'Quando sei in pace…',a:[['Medito o prego','Spiritualità e fede'],['Respiro piano','Reiki'],['Leggo e penso','Cultura e conoscenza'],['Ascolto musica','Musica, parole e significati']]},
+ {q:'La tua energia va verso…',a:[['I bambini e chi cresce','Pedagogia ed educazione'],['La verità','Gnoseologia e ricerca della verità'],['L’equilibrio dentro','Chakra'],['I misteri della vita','Il linguaggio dell’invisibile']]}]};
+
+const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
+function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
+function articoloSorpresa(){const list=window.ANIMA_ARTICLES||[];if(!list.length)return;const a=list[Math.floor(Math.random()*list.length)];location.hash='#lettura/'+magazineSlug(a.title);}
+let respiroTimer=null;
+function respiraConNoi(){const box=document.getElementById('unico-box');let step=0;const fasi=['Inspira piano… 🌿','Trattieni dolcemente…','Espira piano… 💚','Resta in pace… ✨'];box.innerHTML='<h3 id="respiro-testo">'+fasi[0]+'</h3><p>Un minuto solo per te.</p>';box.scrollIntoView({behavior:'smooth',block:'center'});clearInterval(respiroTimer);respiroTimer=setInterval(()=>{step++;if(step>=12){clearInterval(respiroTimer);box.innerHTML='<h3>✨ Fatto. Sei tornata a te.</h3>';return;}const el=document.getElementById('respiro-testo');if(el)el.textContent=fasi[step%4];},4000);}
 
 const CHAKRAS={
  radice:{nome:'🔴 Chakra della radice',testo:'Cerchi sicurezza, radici e stabilità. La terra sotto i piedi ti fa sentire a casa.',cerca:'radice'},
