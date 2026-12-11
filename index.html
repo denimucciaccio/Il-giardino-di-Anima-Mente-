@@ -485,6 +485,7 @@ img{border-radius:18px}
 input,textarea,select{border-radius:14px!important}
 #unico{background:linear-gradient(160deg,#f8f5eb,#e9eadf);border-radius:28px;padding:28px 18px;margin-top:28px}
 @media(max-width:600px){.category{border-radius:18px!important}#unico{border-radius:22px;padding:22px 12px}}
+#domande details{padding:14px 0;border-bottom:1px solid rgba(138,155,126,.25)}#domande summary{cursor:pointer;font-size:1.1em;min-height:48px}
 </style>
 
 <meta name="author" content="Il Giardino di Animamente">
@@ -553,6 +554,17 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a class="category" href="#" onclick="articoloSorpresa();return false"><h3>🚪 Apri una porta a sorpresa</h3></a>
 <a class="category" href="#" onclick="respiraConNoi();return false"><h3>🌬️ Respira con noi</h3></a>
 </div><div class="editorial-card"><div id="unico-box"><p>Tocca una delle tre porte. Ogni giorno è diverso.</p></div></div></section>
+<section class="wrap" id="domande"><h2>Domande del cuore ❓</h2>
+<div class="editorial-card"><h3>🌅 La domanda di oggi</h3><p id="domanda-giorno" style="font-size:1.25em"></p><p><button type="button" class="btn" onclick="altraDomanda()">Un’altra domanda</button></p></div>
+<div class="editorial-card"><h3>💬 Chiedi al Giardino</h3>
+<details><summary><strong>Come scelgo l’articolo giusto per me?</strong></summary><p>Parti da “Come ti senti oggi?” oppure fai un test: alla fine trovi sempre un articolo da leggere.</p></details>
+<details><summary><strong>Gli articoli sono veri?</strong></summary><p>Sì: ogni articolo ha le fonti. Diciamo sempre cosa è scienza, cosa è tradizione e cosa è interpretazione.</p></details>
+<details><summary><strong>Posso condividere un articolo?</strong></summary><p>Sì, con i pulsanti WhatsApp e Copia link dentro ogni articolo.</p></details>
+<details><summary><strong>Come prenoto un incontro?</strong></summary><p>Con il modulo “Richiedi un incontro”: si apre una email già pronta. La conferma arriva solo dopo la risposta di Denise.</p></details>
+<details><summary><strong>Le scritte sono troppo piccole?</strong></summary><p>Tocca il pulsante A+ in alto: le ingrandisci subito.</p></details>
+</div>
+<div class="editorial-card"><h3>✉️ Fai la tua domanda</h3><p>Scrivi qui la tua domanda: si apre la tua email già pronta da inviare.</p><p><input id="domanda-testo" type="text" placeholder="La tua domanda…" style="width:100%;padding:14px;font-size:18px"></p><p><button type="button" class="btn" onclick="inviaDomanda()">Invia la domanda</button></p></div>
+</section>
 <a class="category" href="#" onclick="startTest('articolo');return false"><h3>💚 Quale articolo ti rappresenta?</h3></a>
 <a class="category" href="#" onclick="startTest('percorso');return false"><h3>🌿 Quale percorso è il tuo?</h3></a>
 <a class="category" href="#" onclick="startTest('anima');return false"><h3>✨ Che anima sei?</h3></a>
@@ -1010,6 +1022,13 @@ function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.get
 function articoloSorpresa(){const list=window.ANIMA_ARTICLES||[];if(!list.length)return;const a=list[Math.floor(Math.random()*list.length)];location.hash='#lettura/'+magazineSlug(a.title);}
 let respiroTimer=null;
 function respiraConNoi(){const box=document.getElementById('unico-box');let step=0;const fasi=['Inspira piano… 🌿','Trattieni dolcemente…','Espira piano… 💚','Resta in pace… ✨'];box.innerHTML='<h3 id="respiro-testo">'+fasi[0]+'</h3><p>Un minuto solo per te.</p>';box.scrollIntoView({behavior:'smooth',block:'center'});clearInterval(respiroTimer);respiroTimer=setInterval(()=>{step++;if(step>=12){clearInterval(respiroTimer);box.innerHTML='<h3>✨ Fatto. Sei tornata a te.</h3>';return;}const el=document.getElementById('respiro-testo');if(el)el.textContent=fasi[step%4];},4000);}
+
+const DOMANDE=['Cosa ti ha fatto sorridere oggi?','Di cosa hai bisogno davvero, ora?','Chi vorresti abbracciare?','Quale paura puoi lasciare andare?','Cosa ti rende fiera di te?','Quale piccolo passo puoi fare oggi?','Cosa dice il tuo cuore, in silenzio?','A chi puoi dire grazie?','Cosa vuoi perdonare?','Quale sogno ti chiama?','Dove ti senti a casa?','Cosa ti fa sentire viva?'];
+let domandaIdx=0;
+function mostraDomanda(){const d=new Date();domandaIdx=(d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate())%DOMANDE.length;const el=document.getElementById('domanda-giorno');if(el)el.textContent=DOMANDE[domandaIdx];}
+function altraDomanda(){domandaIdx=(domandaIdx+1)%DOMANDE.length;document.getElementById('domanda-giorno').textContent=DOMANDE[domandaIdx];}
+function inviaDomanda(){const q=document.getElementById('domanda-testo').value.trim();location.href='mailto:animamenteorg@gmail.com?subject='+encodeURIComponent('Domanda per il Giardino')+'&body='+encodeURIComponent(q||'Ciao Denise, vorrei chiederti…');}
+document.addEventListener('DOMContentLoaded',mostraDomanda);
 
 const CHAKRAS={
  radice:{nome:'🔴 Chakra della radice',testo:'Cerchi sicurezza, radici e stabilità. La terra sotto i piedi ti fa sentire a casa.',cerca:'radice'},
