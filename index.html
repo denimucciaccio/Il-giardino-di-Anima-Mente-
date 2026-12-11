@@ -509,63 +509,53 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </div></header>
 <main id="home">
 <section class="hero" id="inizio"><div class="wrap">
-<div class="eyebrow">Una rivista libera · Dall’Italia, per tutti</div>
 <h1>Il Giardino di <em>Animamente</em></h1>
-<p class="lead">Entra, siediti con noi. 🌿 Questo è un posto tranquillo, dove leggere con calma e sentirsi capiti. Non devi cercare niente: ti guidiamo noi, passo passo. Dimmi solo come ti senti oggi.</p>
-<div class="actions"><a class="btn" href="#percorsi" onclick="goToSection('percorsi');return false">Vedi i dodici percorsi</a><a class="btn outline" href="#articoli" onclick="goToSection('articoli');return false">Leggi gli articoli</a></div>
-<div class="hero-note">Dodici percorsi da scoprire, un articolo alla volta. 🌿</div>
+<p class="lead">Un posto tranquillo dove leggere con calma. 🌿</p>
+
 </div></section>
-<section class="memorial" aria-labelledby="memorial-title">
- <div class="wrap"><div class="memorial-inner">
-  <div class="memorial-mark">Una dedica per ricordare</div>
-  <h2 id="memorial-title">A Victor. E a tutte le giovani vite che non hanno avuto voce.</h2>
-  <p>In memoria di mio zio Victor e di tutte le giovani vite che non hanno avuto voce. Ogni storia merita di essere ascoltata. Ogni persona merita rispetto.</p>
-  <a class="text-link" href="#" onclick="showPanel('dedica');return false">Leggi la dedica</a>
- </div></div>
-</section>
+<section class="memorial"><div class="wrap"><p style="text-align:center">💚 A Victor, e a tutte le giovani vite che non hanno avuto voce. <a class="text-link" href="#" onclick="showPanel('dedica');return false">Leggi la dedica</a></p></div></section>
 <section class="categories" id="guida"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Inizia da qui</div><h2>Come ti senti oggi?</h2></div><p class="intro">Tocca la frase che ti somiglia di più. Ti portiamo noi agli articoli giusti per te.</p></div>
+<div class="section-head"><div><div class="eyebrow">Inizia da qui</div><h2>Come ti senti oggi?</h2></div></div>
 <div class="category-grid">
-<a class="category" href="#" onclick="showCategory('Crescita personale');return false"><h3>😔 Sono stanca, sono triste</h3><p>Parole dolci per riprendere fiato, un passo alla volta.</p></a>
-<a class="category" href="#" onclick="showCategory('Spiritualità e fede');return false"><h3>🕊️ Cerco pace</h3><p>Fede, preghiera e domande sul senso della vita.</p></a>
-<a class="category" href="#" onclick="showCategory('Pedagogia ed educazione');return false"><h3>🌱 Voglio imparare e crescere</h3><p>Come impariamo, a ogni età, e come aiutiamo chi amiamo.</p></a>
-<a class="category" href="#" onclick="showCategory('Gnoseologia e ricerca della verità');return false"><h3>🔍 Sono curiosa, voglio capire</h3><p>Come capiamo se una cosa è vera o è solo un'opinione?</p></a>
-<a class="category" href="#" onclick="showCategory('Il pane e l\'anima');return false"><h3>🍞 Voglio calore di casa</h3><p>Cibo, ricordi e stare insieme a tavola.</p></a>
-<a class="category" href="#" onclick="showCategory('Musica, parole e significati');return false"><h3>🎵 Voglio emozionarmi</h3><p>Canzoni che raccontano la nostra vita.</p></a>
+<a class="category" href="#" onclick="showCategory('Crescita personale');return false"><h3>😔 Sono stanca, sono triste</h3></a>
+<a class="category" href="#" onclick="showCategory('Spiritualità e fede');return false"><h3>🕊️ Cerco pace</h3></a>
+<a class="category" href="#" onclick="showCategory('Pedagogia ed educazione');return false"><h3>🌱 Voglio imparare e crescere</h3></a>
+<a class="category" href="#" onclick="showCategory('Gnoseologia e ricerca della verità');return false"><h3>🔍 Sono curiosa, voglio capire</h3></a>
+<a class="category" href="#" onclick="showCategory('Il pane e l\'anima');return false"><h3>🍞 Voglio calore di casa</h3></a>
+<a class="category" href="#" onclick="showCategory('Musica, parole e significati');return false"><h3>🎵 Voglio emozionarmi</h3></a>
 </div>
-<div class="editorial-card" style="margin-top:30px"><h3>✨ L'articolo per te, oggi</h3><p id="daily-article">Un momento… stiamo scegliendo l'articolo di oggi per te.</p></div>
-<p class="intro" style="margin-top:24px">Hai letto qualcosa che ti ha toccato? Scorri ancora un po': trovi tutti i dodici percorsi, la biblioteca, l'oroscopo e le immagini del Giardino. E se vuoi parlare con una persona vera, più sotto c'è l'incontro di ascolto. 💚</p>
+<p id="daily-article" style="text-align:center;margin-top:20px"></p>
 </div></section>
 <section class="categories" id="test"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Un piccolo test per te</div><h2>I test del Giardino</h2></div><p class="intro">Rispondi a 5 domande facili. Alla fine ti diciamo l'articolo del Giardino che ti somiglia di più. È un gioco per riflettere, non un esame. 💚</p></div>
+<div class="section-head"><div><div class="eyebrow">Un piccolo test per te</div><h2>I test del Giardino</h2></div></div>
 <div class="category-grid" style="margin-bottom:20px">
-<a class="category" href="#" onclick="startTest('articolo');return false"><h3>💚 Quale articolo ti rappresenta?</h3><p>5 domande dolci.</p></a>
-<a class="category" href="#" onclick="startTest('percorso');return false"><h3>🌿 Quale percorso è il tuo?</h3><p>Scopri il tuo sentiero nel Giardino.</p></a>
-<a class="category" href="#" onclick="startTest('anima');return false"><h3>✨ Che anima sei?</h3><p>Cuore, mente, radici o stelle?</p></a>
-<a class="category" href="#" onclick="startTest('giornata');return false"><h3>☀️ Di cosa hai bisogno oggi?</h3><p>Una lettura per la tua giornata.</p></a>
+<a class="category" href="#" onclick="startTest('articolo');return false"><h3>💚 Quale articolo ti rappresenta?</h3></a>
+<a class="category" href="#" onclick="startTest('percorso');return false"><h3>🌿 Quale percorso è il tuo?</h3></a>
+<a class="category" href="#" onclick="startTest('anima');return false"><h3>✨ Che anima sei?</h3></a>
+<a class="category" href="#" onclick="startTest('giornata');return false"><h3>☀️ Di cosa hai bisogno oggi?</h3></a>
 </div>
-<div class="editorial-card"><div id="quiz-box"></div></div>
+<div class="editorial-card"><div id="quiz-box"><p style="text-align:center">Tocca un test qui sopra per iniziare. 💚</p></div></div>
 </div></section>
 <section class="categories" id="percorsi"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Continua il tuo giro</div><h2>I dodici percorsi del Giardino</h2></div><p class="intro">Ogni percorso è un sentiero. Tocca una scheda ed entra: dentro trovi gli articoli, dal primo all'ultimo.</p></div>
+<div class="section-head"><div><div class="eyebrow">Continua il tuo giro</div><h2>I dodici percorsi del Giardino</h2></div></div>
 <div class="category-grid">
-<a class="category" href="#" onclick="showCategory('Pedagogia ed educazione');return false"><span class="num">01</span><h3>Pedagogia ed educazione</h3><p>Come impariamo e cresciamo. E come gli adulti possono aiutare bambini e ragazzi.</p></a>
-<a class="category" href="#" onclick="showCategory('Gnoseologia e ricerca della verità');return false"><span class="num">02</span><h3>Gnoseologia e ricerca della verità</h3><p>«Gnoseologia» vuol dire: come conosciamo le cose? Come capiamo se una cosa è vera o è solo un’opinione?</p></a>
-<a class="category" href="#" onclick="showCategory('Società e dignità');return false"><span class="num">03</span><h3>Società e dignità</h3><p>I diritti di tutti, il rispetto e l’aiuto per chi è in difficoltà.</p></a>
-<a class="category" href="#" onclick="showCategory('Chakra');return false"><span class="num">04</span><h3>Chakra</h3><p>I chakra sono «centri di energia» del corpo, secondo antiche tradizioni dell’Asia. Qui trovi la loro storia e i loro simboli, raccontati con onestà.</p></a>
-<a class="category" href="#" onclick="showCategory('Reiki');return false"><span class="num">05</span><h3>Reiki</h3><p>Il Reiki è una pratica nata in Giappone per rilassarsi. Qui trovi la sua storia e i racconti di chi lo prova.</p></a>
-<a class="category" href="#" onclick="showCategory('Spiritualità e fede');return false"><span class="num">06</span><h3>Spiritualità e fede</h3><p>Fede, preghiera e domande sul senso della vita.</p></a>
+<a class="category" href="#" onclick="showCategory('Pedagogia ed educazione');return false"><span class="num">01</span><h3>Pedagogia ed educazione</h3></a>
+<a class="category" href="#" onclick="showCategory('Gnoseologia e ricerca della verità');return false"><span class="num">02</span><h3>Gnoseologia e ricerca della verità</h3></a>
+<a class="category" href="#" onclick="showCategory('Società e dignità');return false"><span class="num">03</span><h3>Società e dignità</h3></a>
+<a class="category" href="#" onclick="showCategory('Chakra');return false"><span class="num">04</span><h3>Chakra</h3></a>
+<a class="category" href="#" onclick="showCategory('Reiki');return false"><span class="num">05</span><h3>Reiki</h3></a>
+<a class="category" href="#" onclick="showCategory('Spiritualità e fede');return false"><span class="num">06</span><h3>Spiritualità e fede</h3></a>
 
-<a class="category" href="#" onclick="showCategory('Natura e alimentazione');return false"><span class="num">07</span><h3>Natura e alimentazione</h3><p>Natura, cibo e stare bene ogni giorno.</p></a>
-<a class="category" href="#" onclick="showCategory('Cultura e conoscenza');return false"><span class="num">08</span><h3>Cultura e conoscenza</h3><p>Libri, storia, arte e idee importanti.</p></a>
-<a class="category" href="#" onclick="showCategory('Crescita personale');return false"><span class="num">09</span><h3>Crescita personale</h3><p>Capirsi meglio, cambiare abitudini e crescere un passo alla volta.</p></a>
-<a class="category" href="#" onclick="showCategory('Il pane e l\'anima');return false"><span class="num">10</span><h3>Il pane e l’anima</h3><p>Cibo, ricette, ricordi e stare insieme a tavola.</p></a>
-<a class="category" href="#" onclick="showCategory('Musica, parole e significati');return false"><span class="num">11</span><h3>Musica, parole e significati</h3><p>Le canzoni: le parole, le storie e cosa vogliono dirci.</p></a>
-<a class="category" href="#" onclick="showCategory('Il linguaggio dell’invisibile');return false"><span class="num">12</span><h3>Il linguaggio dell’invisibile</h3><p>Angeli, sogni, numeri che tornano e tradizioni spirituali.</p></a></div></div></section>
+<a class="category" href="#" onclick="showCategory('Natura e alimentazione');return false"><span class="num">07</span><h3>Natura e alimentazione</h3></a>
+<a class="category" href="#" onclick="showCategory('Cultura e conoscenza');return false"><span class="num">08</span><h3>Cultura e conoscenza</h3></a>
+<a class="category" href="#" onclick="showCategory('Crescita personale');return false"><span class="num">09</span><h3>Crescita personale</h3></a>
+<a class="category" href="#" onclick="showCategory('Il pane e l\'anima');return false"><span class="num">10</span><h3>Il pane e l’anima</h3></a>
+<a class="category" href="#" onclick="showCategory('Musica, parole e significati');return false"><span class="num">11</span><h3>Musica, parole e significati</h3></a>
+<a class="category" href="#" onclick="showCategory('Il linguaggio dell’invisibile');return false"><span class="num">12</span><h3>Il linguaggio dell’invisibile</h3></a></div></div></section>
 <section class="magazine" id="articoli" aria-labelledby="magazine-title">
  <div class="wrap">
   <div class="magazine-top">
-   <div><div class="eyebrow">La nostra biblioteca</div><h2 id="magazine-title">Articoli da leggere</h2><p class="intro">Scrivi una parola per cercare un articolo. Oppure parti da quelli più nuovi. Alla fine di ogni articolo trovi le fonti: da dove abbiamo preso le informazioni.</p></div>
+   <div><div class="eyebrow">La nostra biblioteca</div><h2 id="magazine-title">Articoli da leggere</h2></div>
    <div class="magazine-search" role="search"><input id="magazine-search" type="search" placeholder="Scrivi una parola da cercare…" aria-label="Cerca un articolo"><button type="button" id="magazine-search-clear">Cancella la ricerca</button></div>
   </div>
   <div id="magazine-featured" class="magazine-featured" aria-label="Articoli più nuovi"></div>
