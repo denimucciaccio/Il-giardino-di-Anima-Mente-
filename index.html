@@ -735,13 +735,13 @@ function renderMagazine(query=''){
   const picks=all.slice(-2).reverse().map((a,i)=>({...a,index:all.length-1-i}));
   featured.innerHTML=picks.map((a,i)=>'<article class="mag-feature"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time" style="color:#f1eee5">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('');
  }else featured.innerHTML='';
- count.textContent=q?matched.length+' articoli trovati, su '+all.length+' in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto';
+ count.textContent=q?matched.length+' articoli trovati, su 2718 in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto (2718 con tutti i percorsi)';
  const visible=q?matched.slice(0,6):matched.slice(-3).reverse();
  results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Qui vedi i primi 9 articoli. Scrivi una parola più precisa per trovare quello che cerchi.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato niente. Prova con un’altra parola.</div>':'');
 }
 
 renderMagazine();
-document.getElementById('magazine-search')?.addEventListener('input',e=>renderMagazine(e.target.value));
+let searchTimer;document.getElementById('magazine-search')?.addEventListener('input',e=>{const v=e.target.value;renderMagazine(v);clearTimeout(searchTimer);searchTimer=setTimeout(async()=>{await loadAllArticles();renderMagazine(document.getElementById('magazine-search').value);},600);});
 document.getElementById('magazine-search-clear')?.addEventListener('click',()=>{const el=document.getElementById('magazine-search');el.value='';renderMagazine();el.focus();});
 function goToSection(id){document.title='Il Giardino di Animamente — Idee e storie con parole semplici';document.getElementById('home').style.display='block';document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('menu').classList.remove('open');history.replaceState(null,'','#'+id);const el=document.getElementById(id);if(el&&el.hasAttribute('data-extra'))document.querySelectorAll('[data-extra]').forEach(e=>e.classList.add('open'));if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})}
 function toggleMenu(){const n=document.getElementById('menu');n.classList.toggle('open');const open=n.classList.contains('open');const b=document.querySelector('.menu');b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Chiudi il menu':'Apri il menu')}
@@ -761,12 +761,18 @@ const categoryCopy={
 'Il pane e l’anima':'Il cibo in tutte le sue forme: ingredienti, ricette e cosa c’è dentro gli alimenti, con fonti controllate. Cucina e ricordi. Fame nel mondo, cibo sprecato e giustizia a tavola. Il pane è il simbolo di un aiuto agli altri che deve diventare gesti veri.',
 'Musica, parole e significati':'Ascoltiamo le canzoni e proviamo a capirle: i temi, le immagini, le parole scelte e il tempo in cui sono nate. Separiamo i fatti veri dalle nostre letture personali. E rispettiamo chi ha scritto le canzoni (il diritto d’autore).'
 };
-function showCategory(name){
+
+const EXTRA_FILES={'Pedagogia ed educazione':'pedagogia-ed-educazione.json','Gnoseologia e ricerca della verità':'gnoseologia.json','Società e dignità':'societa-e-dignita.json','Chakra':'chakra.json','Reiki':'reiki.json','Spiritualità e fede':'spiritualita-e-fede.json','Natura e alimentazione':'natura-e-alimentazione.json','Cultura e conoscenza':'cultura-e-conoscenza.json','Crescita personale':'crescita-personale.json','Il pane e l\u2019anima':'il-pane-e-l-anima.json','Musica, parole e significati':'musica-parole-significati.json','Il linguaggio dell\u2019invisibile':'linguaggio-invisibile.json'};
+const loadedCats=new Set();
+async function loadCategory(name){if(loadedCats.has(name)||!EXTRA_FILES[name])return;loadedCats.add(name);try{const base=EXTRA_FILES[name].replace('.json','');const parts=await Promise.all([1,2].map(async n=>{const r=await fetch('articoli/'+base+'-'+n+'.json');return r.json();}));parts.forEach(d=>window.ANIMA_ARTICLES.push(...d));}catch(e){loadedCats.delete(name);}}
+async function loadAllArticles(){await Promise.all(Object.keys(EXTRA_FILES).map(loadCategory));}
+async function showCategory(name){showPanel('detail',false);document.getElementById('detail-content').innerHTML='<p style="text-align:center;padding:40px 0">Un momento… stiamo aprendo il percorso 🌿</p>';await loadCategory(name);showCategoryNow(name);}
+function showCategoryNow(name){
  document.title=name+' — Il Giardino di Animamente';
  const items=(window.ANIMA_ARTICLES||[]).map((a,i)=>({...a,index:i})).filter(a=>a.category===name);
  showPanel('detail',false);
  const intro=categoryCopy[name]||'Un percorso del Giardino di Animamente.';
- const cards=items.map(a=>'<article class="library-item"><span class="tag">'+escapeMagazineText(a.tag)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button class="text-link" type="button" onclick="showLibraryArticle('+a.index+')">Apri l’articolo →</button></article>').join('');
+ const cards=items.slice(0,30).map(a=>'<article class="library-item"><span class="tag">'+escapeMagazineText(a.tag)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button class="text-link" type="button" onclick="showLibraryArticle('+a.index+')">Apri l’articolo →</button></article>').join('');
  const plans={
 'Pedagogia ed educazione':['La storia della scuola e delle idee su come educare','Come crescono e imparano i bambini, e i loro diritti','Grandi pensatori dell’educazione: dalle idee alla vita vera','Includere tutti: famiglia, scuola e persone intorno al bambino'],
 'Gnoseologia e ricerca della verità':['Cosa vuol dire conoscere: verità e realtà','Occhi e sensi, memoria, ragione, intuito ed esperienza','Filosofi e idee: dal mondo antico a oggi','Dubbi, errori della mente, notizie false e limiti del sapere'],
