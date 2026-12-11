@@ -486,6 +486,7 @@ input,textarea,select{border-radius:14px!important}
 #unico{background:linear-gradient(160deg,#f8f5eb,#e9eadf);border-radius:28px;padding:28px 18px;margin-top:28px}
 @media(max-width:600px){.category{border-radius:18px!important}#unico{border-radius:22px;padding:22px 12px}}
 #domande details{padding:14px 0;border-bottom:1px solid rgba(138,155,126,.25)}#domande summary{cursor:pointer;font-size:1.1em;min-height:48px}
+body.notte{background:#17231c!important;color:#f2f0e9!important}body.notte .category,body.notte .editorial-card,body.notte .article-card,body.notte section{background:#223128!important;color:#f2f0e9!important}body.notte p,body.notte h2,body.notte h3{color:#f2f0e9!important}body.notte header{background:rgba(23,35,28,.94)!important}
 </style>
 
 <meta name="author" content="Il Giardino di Animamente">
@@ -522,7 +523,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a href="#inizio" onclick="goToSection('inizio');return false">Inizio</a><a href="#percorsi" onclick="goToSection('percorsi');return false">Percorsi</a><a href="#articoli" onclick="goToSection('articoli');return false">Biblioteca</a><a href="#incontri" onclick="goToSection('incontri');return false">Incontro</a><a href="#progetto" onclick="goToSection('progetto');return false">Il progetto</a><a href="#oroscopo" onclick="showPanel('oroscopo');return false">Oroscopo ✨</a><a href="#galleria" onclick="goToSection('galleria');return false">Immagini</a><a href="#newsletter" onclick="goToSection('newsletter');return false">Novità via email</a>
 </nav><div class="text-size-controls" role="group" aria-label="Grandezza del testo">
 <button type="button" id="text-size-down" onclick="changeTextSize(-1)" aria-label="Testo più piccolo" title="Testo più piccolo">A&minus;</button>
-<button type="button" id="text-size-up" onclick="changeTextSize(1)" aria-label="Testo più grande" title="Testo più grande">A+</button>
+<button type="button" id="text-size-up" onclick="changeTextSize(1)" aria-label="Testo più grande" title="Testo più grande">A+</button><button type="button" onclick="toggleNotte()" aria-label="Modo notte" title="Modo notte">🌙</button>
 <span class="sr-only" id="text-size-status" aria-live="polite"></span>
 </div>
 <button class="menu" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">☰</button>
@@ -553,6 +554,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a class="category" href="#" onclick="parolaDelGiorno();return false"><h3>✨ La parola per te, oggi</h3></a>
 <a class="category" href="#" onclick="articoloSorpresa();return false"><h3>🚪 Apri una porta a sorpresa</h3></a>
 <a class="category" href="#" onclick="respiraConNoi();return false"><h3>🌬️ Respira con noi</h3></a>
+<a class="category" href="#" onclick="mostraPreferiti();return false"><h3>❤️ I tuoi preferiti</h3></a>
 </div><div class="editorial-card"><div id="unico-box"><p>Tocca una delle tre porte. Ogni giorno è diverso.</p></div></div></section>
 <section class="wrap" id="domande"><h2>Domande del cuore ❓</h2>
 <div class="editorial-card"><h3>🌅 La domanda di oggi</h3><p id="domanda-giorno" style="font-size:1.25em"></p><p><button type="button" class="btn" onclick="altraDomanda()">Un’altra domanda</button></p></div>
@@ -868,7 +870,7 @@ function showLibraryArticle(index){
  const relatedHTML=related.length?'<section class="article-related"><div class="eyebrow">Continua a leggere</div><h3>Altri articoli di questo percorso</h3><div class="magazine-results">'+related.map(item=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(item.category)+'</span><h3>'+escapeMagazineText(item.title)+'</h3><button type="button" onclick="showLibraryArticle('+item.index+')">Leggi l’articolo →</button></article>').join('')+'</div></section>':'';
  const cover=articleCovers[a.category]||articleCovers['Cultura e conoscenza'];
  showPanel('detail',false);
- document.getElementById('detail-content').innerHTML='<div class="article-page"><a class="back" href="#" onclick="showCategory(\''+a.category.replace(/'/g,"\\'")+'\');return false">← Torna a '+escapeMagazineText(a.category)+'</a><div class="article-cover" role="img" aria-label="Foto di copertina dell’articolo" style="background-image:linear-gradient(180deg,rgba(24,40,30,.05),rgba(24,40,30,.48)),url(\''+cover+'\')"></div><div class="article-heading"><span class="tag">'+escapeMagazineText(a.category)+' · '+escapeMagazineText(a.tag)+'</span><h2>'+escapeMagazineText(a.title)+'</h2><p class="article-deck">'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="article-byline">'+author+' · '+dateLabel+' · '+readingLabel(a.body)+'</p></div>'+shareButtonsHTML(a.title,siteBaseUrl()+'#lettura/'+magazineSlug(a.title))+toc+'<div class="prose article-prose">'+parsed.innerHTML+'</div>'+sourceHTML+relatedHTML+'<div class="article-endnav"><button type="button" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">↑ Torna su</button><button type="button" onclick="goToSection(\'articoli\')">← Torna alla biblioteca</button></div></div>';
+ document.getElementById('detail-content').innerHTML='<div class="article-page"><a class="back" href="#" onclick="showCategory(\''+a.category.replace(/'/g,"\\'")+'\');return false">← Torna a '+escapeMagazineText(a.category)+'</a><div class="article-cover" role="img" aria-label="Foto di copertina dell’articolo" style="background-image:linear-gradient(180deg,rgba(24,40,30,.05),rgba(24,40,30,.48)),url(\''+cover+'\')"></div><div class="article-heading"><span class="tag">'+escapeMagazineText(a.category)+' · '+escapeMagazineText(a.tag)+'</span><h2>'+escapeMagazineText(a.title)+'</h2><p class="article-deck">'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="article-byline">'+author+' · '+dateLabel+' · '+readingLabel(a.body)+'</p></div>'+shareButtonsHTML(a.title,siteBaseUrl()+'#lettura/'+magazineSlug(a.title))+articleToolsHTML(index)+toc+'<div class="prose article-prose">'+parsed.innerHTML+'</div>'+sourceHTML+relatedHTML+'<div class="article-endnav"><button type="button" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">↑ Torna su</button><button type="button" onclick="goToSection(\'articoli\')">← Torna alla biblioteca</button></div></div>';
 }
 
 const SIGNS={
@@ -1029,6 +1031,15 @@ function mostraDomanda(){const d=new Date();domandaIdx=(d.getFullYear()*372+(d.g
 function altraDomanda(){domandaIdx=(domandaIdx+1)%DOMANDE.length;document.getElementById('domanda-giorno').textContent=DOMANDE[domandaIdx];}
 function inviaDomanda(){const q=document.getElementById('domanda-testo').value.trim();location.href='mailto:animamenteorg@gmail.com?subject='+encodeURIComponent('Domanda per il Giardino')+'&body='+encodeURIComponent(q||'Ciao Denise, vorrei chiederti…');}
 document.addEventListener('DOMContentLoaded',mostraDomanda);
+
+function articleToolsHTML(index){const fav=getPreferiti().includes(index);return '<p style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" onclick="ascoltaArticolo('+index+')">▶️ Ascolta</button><button type="button" class="btn outline" onclick="fermaVoce()">⏹️ Ferma</button><button type="button" class="btn outline" onclick="togglePreferito('+index+',this)">'+(fav?'❤️ Salvato':'🤍 Salva nei preferiti')+'</button></p>';}
+function ascoltaArticolo(index){const a=(window.ANIMA_ARTICLES||[])[index];if(!a||!window.speechSynthesis)return;speechSynthesis.cancel();const testo=a.title+'. '+a.body.replace(/<[^>]+>/g,' ');const u=new SpeechSynthesisUtterance(testo);u.lang='it-IT';u.rate=0.95;speechSynthesis.speak(u);}
+function fermaVoce(){if(window.speechSynthesis)speechSynthesis.cancel();}
+function getPreferiti(){try{return JSON.parse(localStorage.getItem('giardino-preferiti')||'[]')}catch(e){return[]}}
+function togglePreferito(index,btn){let f=getPreferiti();if(f.includes(index)){f=f.filter(x=>x!==index);btn.textContent='🤍 Salva nei preferiti';}else{f.push(index);btn.textContent='❤️ Salvato';}localStorage.setItem('giardino-preferiti',JSON.stringify(f));}
+function mostraPreferiti(){const box=document.getElementById('unico-box');const f=getPreferiti();const list=window.ANIMA_ARTICLES||[];if(!f.length){box.innerHTML='<h3>❤️ I tuoi preferiti</h3><p>Non hai ancora salvato niente. Apri un articolo e tocca “Salva nei preferiti”.</p>';}else{box.innerHTML='<h3>❤️ I tuoi preferiti</h3>'+f.filter(i=>list[i]).map(i=>'<p><a class="btn outline" href="#lettura/'+magazineSlug(list[i].title)+'">'+escapeMagazineText(list[i].title)+'</a></p>').join('');}box.scrollIntoView({behavior:'smooth',block:'center'});}
+function toggleNotte(){const on=document.body.classList.toggle('notte');localStorage.setItem('giardino-notte',on?'1':'0');}
+document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem('giardino-notte')==='1')document.body.classList.add('notte');});
 
 const CHAKRAS={
  radice:{nome:'🔴 Chakra della radice',testo:'Cerchi sicurezza, radici e stabilità. La terra sotto i piedi ti fa sentire a casa.',cerca:'radice'},
