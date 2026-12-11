@@ -537,6 +537,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a class="category" href="#" onclick="startTest('canzone');return false"><h3>🎵 Che canzone sei?</h3></a>
 <a class="category" href="#" onclick="startTest('stagione');return false"><h3>🍂 Che stagione sei?</h3></a>
 <a class="category" href="#" onclick="startTest('cuore');return false"><h3>💚 Cosa dice il tuo cuore?</h3></a>
+<a class="category" href="#" onclick="startChakraTest();return false"><h3>🕉️ Quale chakra ti chiama?</h3></a>
 </div>
 <div class="editorial-card"><div id="quiz-box"><p style="text-align:center">Tocca un test qui sopra per iniziare. 💚</p></div></div>
 </div></section>
@@ -957,6 +958,32 @@ TESTS.cuore={title:'Il tuo cuore ti porta a leggere',q:[
  {q:'Cosa ti pesa sul cuore?',a:[['La stanchezza','Crescita personale'],['Un dubbio','Gnoseologia e ricerca della verità'],['La nostalgia di casa','Il pane e l\u2019anima'],['La voglia di pace','Spiritualità e fede']]},
  {q:'Cosa ti scalda il cuore?',a:[['Aiutare qualcuno','Società e dignità'],['Imparare qualcosa di nuovo','Pedagogia ed educazione'],['Una canzone amata','Musica, parole e significati'],['La natura','Natura e alimentazione']]},
  {q:'Cosa desidera il tuo cuore?',a:[['Equilibrio','Chakra'],['Riposo vero','Reiki'],['Bellezza e cultura','Cultura e conoscenza'],['Un segno dal cielo','Il linguaggio dell\u2019invisibile']]}]};
+
+const CHAKRAS={
+ radice:{nome:'🔴 Chakra della radice',testo:'Cerchi sicurezza, radici e stabilità. La terra sotto i piedi ti fa sentire a casa.',cerca:'radice'},
+ sacrale:{nome:'🟠 Chakra sacrale',testo:'Creatività, emozioni e gioia di vivere ti chiamano forte.',cerca:'sacrale'},
+ plesso:{nome:'🟡 Chakra del plesso solare',testo:'Forza, volontà e fiducia in te: è il tuo fuoco interiore.',cerca:'plesso'},
+ cuore:{nome:'💚 Chakra del cuore',testo:'Amore, dolcezza e perdono sono la tua strada.',cerca:'cuore'},
+ gola:{nome:'🔵 Chakra della gola',testo:'La tua voce vuole uscire: verità, parole e ascolto.',cerca:'gola'},
+ terzo:{nome:'🟣 Chakra del terzo occhio',testo:'Intuito e visione profonda: vedi oltre le apparenze.',cerca:'terzo occhio'},
+ corona:{nome:'👑 Chakra della corona',testo:'Spiritualità e connessione con qualcosa di più grande.',cerca:'corona'}
+};
+const CHAKRA_Q=[
+ {q:'Di cosa hai più bisogno ora?',a:[['Sicurezza e stabilità','radice'],['Creatività e gioia','sacrale'],['Forza e fiducia','plesso'],['Amore e dolcezza','cuore']]},
+ {q:'Cosa fai fatica a fare?',a:[['Dire la verità ad alta voce','gola'],['Fidarmi del mio intuito','terzo'],['Sentirmi connessa','corona'],['Sentirmi al sicuro','radice']]},
+ {q:'Scegli un colore',a:[['Arancione','sacrale'],['Giallo sole','plesso'],['Verde','cuore'],['Azzurro cielo','gola']]},
+ {q:'La tua frase è…',a:[['«Vedo oltre»','terzo'],['«Sono parte del tutto»','corona'],['«Sono radicata»','radice'],['«Creo e sento»','sacrale']]},
+ {q:'Dove senti più energia?',a:[['Nella pancia, il fuoco','plesso'],['Nel petto, il cuore','cuore'],['Nella gola, la voce','gola'],['Nella testa, la luce','corona']]}
+];
+let chakraStep=0;const chakraScores={};
+function startChakraTest(){chakraStep=0;for(const k in chakraScores)delete chakraScores[k];renderChakra();document.getElementById('quiz-box').scrollIntoView({behavior:'smooth',block:'center'});}
+function renderChakra(){const box=document.getElementById('quiz-box');
+ if(chakraStep>=CHAKRA_Q.length){const key=Object.keys(chakraScores).sort((x,y)=>chakraScores[y]-chakraScores[x])[0];const c=CHAKRAS[key];const list=(window.ANIMA_ARTICLES||[]).filter(a=>a.category==='Chakra');const a=list.find(x=>normalizeSearch(x.title).includes(normalizeSearch(c.cerca)))||list[0];
+  box.innerHTML='<h3>✨ Il chakra che ti chiama è:</h3><p style="font-size:1.3em"><strong>'+c.nome+'</strong></p><p>'+c.testo+'</p><p><em>È un gioco di riflessione basato sulla tradizione, non una diagnosi.</em></p>'+(a?'<p><a class="btn" href="#lettura/'+magazineSlug(a.title)+'">Leggi: '+escapeMagazineText(a.title)+'</a></p>'+shareButtonsHTML('Il mio chakra: '+c.nome,siteBaseUrl()+'#test'):'')+'<p style="margin-top:16px"><button type="button" class="btn outline" onclick="startChakraTest()">Rifai il test</button></p>';return;}
+ const item=CHAKRA_Q[chakraStep];
+ box.innerHTML='<p><strong>Domanda '+(chakraStep+1)+' di '+CHAKRA_Q.length+'</strong></p><h3>'+item.q+'</h3>'+item.a.map((x,i)=>'<p><button type="button" class="btn outline" style="width:100%;text-align:left" onclick="answerChakra('+i+')">'+x[0]+'</button></p>').join('');
+}
+function answerChakra(i){const k=CHAKRA_Q[chakraStep].a[i][1];chakraScores[k]=(chakraScores[k]||0)+1;chakraStep++;renderChakra();}
 let currentQuiz=QUIZ;let quizTitle='L\u2019articolo che ti rappresenta è:';
 function startTest(key){if(key==='articolo'){currentQuiz=QUIZ;quizTitle='L\u2019articolo che ti rappresenta è:';}else{currentQuiz=TESTS[key].q;quizTitle=TESTS[key].title+':';}restartQuiz();document.getElementById('quiz-box').scrollIntoView({behavior:'smooth',block:'center'});}
 const quizScores={};
