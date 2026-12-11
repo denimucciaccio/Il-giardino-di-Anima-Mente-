@@ -699,7 +699,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a>
 </section>
 <footer><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">Il Giardino di Animamente</div><p class="footer-small">Dove le idee mettono radici e l’anima fiorisce.<br>Una rivista libera, con parole semplici: conoscenza, rispetto per ogni persona e domande del cuore.</p></div><div><div class="footer-links"><a href="#" onclick="showPanel('progetto-completo');return false">Il progetto</a><a href="#" onclick="showPanel('approccio');return false">Le nostre regole</a><a href="#" onclick="showPanel('fonti');return false">Da dove vengono le informazioni</a><a href="#" onclick="showPanel('contatti');return false">Contatti</a><a href="#" onclick="showPanel('manifesto');return false">Manifesto: quello in cui crediamo</a><a href="#oroscopo" onclick="showPanel('oroscopo');return false">Oroscopo</a><a href="#galleria" onclick="goToSection('galleria');return false">Immagini</a><a href="#newsletter" onclick="goToSection('newsletter');return false">Novità via email</a><a href="#" onclick="showPanel('privacy');return false">Privacy</a></div><p class="footer-small">Scrivici: <a href="mailto:animamenteorg@gmail.com" style="text-decoration:underline">animamenteorg@gmail.com</a></p><p class="footer-small">EDUCAZIONE · COME CONOSCIAMO LE COSE · CULTURA · SPIRITUALITÀ<br>MUSICA · NATURA · CIBO · BENE DI TUTTI</p></div></div><div class="copyright">© <span id="year"></span> IL GIARDINO DI ANIMAMENTE · UNA RIVISTA LIBERA, FATTA CON CURA</div></div></footer>
-<script src="articoli.js?v=318t"></script>
+<script src="articoli.js?v=328"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
@@ -741,7 +741,7 @@ function renderMagazine(query=''){
   const picks=all.slice(-2).reverse().map((a,i)=>({...a,index:all.length-1-i}));
   featured.innerHTML=picks.map((a,i)=>'<article class="mag-feature"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time" style="color:#f1eee5">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('');
  }else featured.innerHTML='';
- count.textContent=q?matched.length+' articoli trovati, su 2718 in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto (2718 con tutti i percorsi)';
+ count.textContent=q?matched.length+' articoli trovati, su 2728 in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto (2728 con tutti i percorsi)';
  const visible=q?matched.slice(0,6):matched.slice(-3).reverse();
  results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Qui vedi i primi 9 articoli. Scrivi una parola più precisa per trovare quello che cerchi.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato niente. Prova con un’altra parola.</div>':'');
 }
