@@ -937,12 +937,15 @@ const articleCovers={
 'Musica, parole e significati':'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1400&q=85',
 'Il linguaggio dell’invisibile':'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85'
 };
+function sbloccaPremium(){const v=(document.getElementById('codice-premium')||{}).value||'';if(v.trim().toUpperCase()==='GIARDINO2026'){localStorage.setItem('giardino-premium','1');alert('Benvenuta in Premium! 👑 Ricarica l\'articolo.');location.reload();}else{alert('Codice non giusto. Controlla l\'email di Denise.');}}
 function showLibraryArticle(index){
  const all=window.ANIMA_ARTICLES||[];
  const a=all[index]; if(!a)return;
  document.title=a.title+' — Il Giardino di Animamente';
  const slugHash='#lettura/'+magazineSlug(a.title);if(location.hash!==slugHash)history.pushState(null,'',slugHash);
  const parsed=document.createElement('div');parsed.innerHTML=a.body;
+ const premiumOk=localStorage.getItem('giardino-premium')==='1';
+ if(!premiumOk){const ps=[...parsed.children];ps.slice(2).forEach(el=>el.remove());const lock=document.createElement('div');lock.className='editorial-card';lock.style.textAlign='center';lock.innerHTML='<h3>👑 Continua con Premium</h3><p>Hai letto l\'inizio gratis. Per leggere tutto l\'articolo, abbonati a <strong>4,99 € al mese</strong>: tutti i 2.588 articoli, senza limiti.</p><p><a class="btn" href="mailto:animamenteorg@gmail.com?subject=Abbonamento%20Premium%204%2C99%20euro&body=Ciao%20Denise%2C%20voglio%20abbonarmi%20a%20Premium%20a%204%2C99%20euro%20al%20mese.">Abbonati a 4,99 € al mese</a></p><p>Hai già pagato? Inserisci il codice che ti ha mandato Denise:</p><p><input id="codice-premium" type="text" placeholder="Codice Premium" style="padding:12px;font-size:17px;max-width:260px"> <button type="button" class="btn outline" onclick="sbloccaPremium()">Sblocca</button></p>';parsed.appendChild(lock);}
  const headings=[...parsed.querySelectorAll('h3')];
  headings.forEach((h,i)=>h.id='lettura-sezione-'+i);
  const toc=headings.length?'<nav class="article-toc" aria-label="Le parti di questo articolo"><strong>In questo articolo</strong><ol>'+headings.map((h,i)=>'<li><a href="#" onclick="document.getElementById(\'lettura-sezione-'+i+'\').scrollIntoView({behavior:\'smooth\'});return false">'+escapeMagazineText(h.textContent)+'</a></li>').join('')+'</ol></nav>':'';
