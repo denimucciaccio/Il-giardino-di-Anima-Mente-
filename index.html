@@ -1255,6 +1255,13 @@ function abbraccio(){const b=document.getElementById('uniche-box');let n=10;b.in
 function costellazione(){const b=document.getElementById('uniche-box');b.innerHTML='<h3>✨ La tua costellazione</h3><p><input id="nome-stelle" type="text" placeholder="Il tuo nome" style="padding:12px;font-size:17px"> <button type="button" class="btn" onclick="mostraStelle()">Accendi le stelle</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 function mostraStelle(){const n=(document.getElementById('nome-stelle').value||'').trim();const b=document.getElementById('uniche-box');if(!n){b.innerHTML='<p>Scrivi il tuo nome. ✨</p>';return;}let stelle='';for(const c of n)stelle+='⭐ ';b.innerHTML='<h3>'+stelle+'</h3><p><strong>'+n+'</strong>, la tua costellazione brilla nel Giardino. Ogni lettera una stella, ogni stella un tuo dono. ✨</p>'+shareButtonsHTML('La mia costellazione brilla nel Giardino di Animamente ✨',siteBaseUrl());}
 
+
+document.addEventListener('DOMContentLoaded',function(){
+ var ordine=['inizio','guida','percorsi','articoli','gratis','uniche','test','sondaggi','storie','unico','domande','sezioni2','giochi2','giochi3','interattive','oroscopo-home','perche','come-funziona','per-chi','premium','incontri','faq','galleria','newsletter','taccuino','progetto'];
+ var primo=document.getElementById('inizio'); if(!primo)return; var genitore=primo.parentNode;
+ ordine.forEach(function(id){var el=document.getElementById(id); if(el&&el.parentNode!==genitore){genitore.appendChild(el);} else if(el){genitore.appendChild(el);}});
+});
+
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
 function articoloSorpresa(){const list=window.ANIMA_ARTICLES||[];if(!list.length)return;const a=list[Math.floor(Math.random()*list.length)];location.hash='#lettura/'+magazineSlug(a.title);}
