@@ -601,6 +601,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <div class="editorial-card"><p id="conto-natale" style="font-size:1.2em"></p></div>
 <div class="category-grid">
 <a class="category" href="#" onclick="avvento();return false"><h3>📅 Calendario dell'Avvento</h3><p>Una sorpresa per ogni giorno.</p></a>
+<a class="category" href="#" onclick="alberoAvvento();return false"><h3>🎄 Albero dell'Avvento</h3><p>24 palline, una sorpresa al giorno.</p></a>
 <a class="category" href="#" onclick="decoraAlbero();return false"><h3>🎄 Decora l'albero</h3><p>Tocca e accendi le luci.</p></a>
 <a class="category" href="#" onclick="bigliettoAuguri();return false"><h3>💌 Biglietto di auguri</h3><p>Crea e condividi i tuoi auguri.</p></a>
 <a class="category" href="#" onclick="vinciArticolo();return false"><h3>🎁 Vinci un articolo gratis</h3><p>Gioca: se vinci, leggi gratis.</p></a>
@@ -1300,6 +1301,10 @@ function bigliettoAuguri(){const b=document.getElementById('natale-box');b.inner
 function creaAuguri(){const n=(document.getElementById('auguri-nome').value||'Denise').trim();const testo='🎄 Buon Natale da '+n+'! Che il tuo cuore fiorisca come nel Giardino di Animamente. 🌿';document.getElementById('natale-box').innerHTML='<h3>'+testo+'</h3>'+shareButtonsHTML(testo,siteBaseUrl());}
 function vinciArticolo(){const b=document.getElementById('natale-box');b.innerHTML='<h3>🎁 Vinci un articolo gratis</h3><p>Scegli una scatola regalo. Una nasconde la chiave per leggere gratis.</p><p>'+[0,1,2].map(i=>'<button type="button" style="font-size:44px;background:none;border:0;padding:12px" onclick="apriRegalo('+i+')">🎁</button>').join('')+'</p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 function apriRegalo(i){const vincente=new Date().getDate()%3;const b=document.getElementById('natale-box');if(i===vincente){localStorage.setItem('giardino-premium','1');b.innerHTML='<h3>🎉 Hai vinto!</h3><p>Hai sbloccato la lettura gratuita degli articoli del Giardino. Buona lettura e buon Natale! 🎄💚</p>';}else{b.innerHTML='<h3>🎁 Scatola vuota…</h3><p>Riprova domani, o abbònati a Premium a 4,99 € al mese per leggere tutto subito. 👑</p>';}}
+
+
+function alberoAvvento(){const oggi=new Date();const giorno=oggi.getMonth()===11?oggi.getDate():0;const b=document.getElementById('natale-box');let h='<h3>🎄 Albero dell\'Avvento</h3><p>Tocca la pallina di oggi.</p><p style="font-size:2em;line-height:1.6">⭐<br>';for(let i=1;i<=24;i++){h+='<button type="button" style="font-size:22px;background:none;border:0;padding:4px" onclick="pallinaAvvento('+i+')">'+(i<=giorno?'🔴':'⚪')+'</button>';if(i%6===0)h+='<br>';}b.innerHTML=h+'</p><p id="avvento-msg"></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function pallinaAvvento(i){const oggi=new Date();const giorno=oggi.getMonth()===11?oggi.getDate():0;const el=document.getElementById('avvento-msg');if(i>giorno){el.textContent='Aspetta il '+i+' dicembre. 🎄';return;}el.innerHTML='🎁 <strong>'+i+' dicembre:</strong> '+AVVENTO[i%AVVENTO.length];}
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
