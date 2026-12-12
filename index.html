@@ -507,7 +507,7 @@ body.notte{background:#1b2620!important;color:#eef2ea!important}
 body.notte p,body.notte li{color:#dfe7dc!important}
 .numeri{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 8px}.numeri div{background:rgba(255,253,247,.94);border-radius:16px;padding:14px 20px;text-align:center;min-width:104px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.numeri strong{display:block;font-size:30px;color:#24352b;line-height:1}.numeri span{font-size:14px;color:#55645a}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 #unico,#domande,#faq,#interattive{grid-column:1/-1;width:100%;max-width:100%}.category-grid>section{grid-column:1/-1}
-@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#uniche,#sondaggi,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
+@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#interattive2,#uniche,#sondaggi,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
 .note h2,.note h3{color:#fff!important}.note p{color:#eef2ea!important}
 @media(max-width:900px){#menu{display:none!important}#menu.open{display:flex!important;position:absolute;top:100%;left:0;right:0;background:#fffdf7;flex-direction:column;align-items:stretch;padding:16px 22px;z-index:50;box-shadow:0 18px 40px rgba(0,0,0,.18)}#menu a{width:100%;padding:14px 4px;border-bottom:1px solid #e5ddc8;font-size:17px}.menu{padding:12px;min-width:52px;min-height:52px}}
 </style>
@@ -597,6 +597,13 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </div>
 <div class="editorial-card"><h3>✉️ Fai la tua domanda</h3><p>Scrivi qui la tua domanda: si apre la tua email già pronta da inviare.</p><p><input id="domanda-testo" type="text" placeholder="La tua domanda…" style="width:100%;padding:14px;font-size:18px"></p><p><button type="button" class="btn" onclick="inviaDomanda()">Invia la domanda</button></p></div>
 </section>
+<section class="wrap" id="interattive2"><h2>Nuove esperienze per te 🌈</h2>
+<div class="category-grid">
+<a class="category" href="#" onclick="alberoDesideri();return false"><h3>🌳 Albero dei desideri</h3><p>Appendi il tuo desiderio.</p></a>
+<a class="category" href="#" onclick="oracolo();return false"><h3>🔮 Oracolo del Giardino</h3><p>Fai una domanda, ricevi una risposta.</p></a>
+<a class="category" href="#" onclick="mappaEmozioni();return false"><h3>🗺️ Mappa delle emozioni</h3><p>Dove sei, dentro di te?</p></a>
+<a class="category" href="#" onclick="bussola();return false"><h3>🧭 Bussola del cuore</h3><p>Una direzione per oggi.</p></a>
+</div><div class="editorial-card"><div id="interattive2-box"><p>Scegli un'esperienza. 💚</p></div></div></section>
 <section class="wrap" id="uniche"><h2>Solo qui, solo per te 🌟</h2>
 <div class="category-grid">
 <a class="category" href="#" onclick="letteraBrucia();return false"><h3>🔥 Lascia andare</h3><p>Scrivi un peso e guardalo volare via.</p></a>
@@ -1263,6 +1270,17 @@ document.addEventListener('DOMContentLoaded',function(){
  var primo=document.getElementById('inizio'); if(!primo)return; var genitore=primo.parentNode;
  ordine.forEach(function(id){var el=document.getElementById(id); if(el){genitore.appendChild(el);}}); var nota=genitore.querySelector('.note'); if(nota)genitore.appendChild(nota);
 });
+
+
+function alberoDesideri(){const b=document.getElementById('interattive2-box');let d=[];try{d=JSON.parse(localStorage.getItem('giardino-desideri')||'[]');}catch(e){}
+b.innerHTML='<h3>🌳 Albero dei desideri</h3><p>'+(d.length?d.map(x=>'🎀 '+x).join('<br>'):'Ancora nessun desiderio appeso.')+'</p><p><input id="desiderio-input" type="text" placeholder="Il mio desiderio…" style="padding:12px;font-size:17px"> <button type="button" class="btn" onclick="appendiDesiderio()">Appendi 🎀</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function appendiDesiderio(){const v=(document.getElementById('desiderio-input').value||'').trim();if(!v)return;let d=[];try{d=JSON.parse(localStorage.getItem('giardino-desideri')||'[]');}catch(e){}d.push(v);localStorage.setItem('giardino-desideri',JSON.stringify(d));alberoDesideri();}
+const ORACOLO=['Sì, con tutto il cuore. 💚','Non ancora: aspetta il momento giusto. 🌙','Sì, ma a modo tuo. 🌿','La risposta è dentro di te, e la conosci già. ✨','Prova: chi non semina non raccoglie. 🌱'];
+function oracolo(){const b=document.getElementById('interattive2-box');b.innerHTML='<h3>🔮 Oracolo del Giardino</h3><p>Pensa a una domanda…</p><p><button type="button" class="btn" onclick="rispostaOracolo()">Rivela la risposta</button></p><p>È un gioco di riflessione, non una previsione.</p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function rispostaOracolo(){const r=ORACOLO[Math.floor(Math.random()*ORACOLO.length)];document.getElementById('interattive2-box').innerHTML='<h3>🔮 '+r+'</h3>';}
+function mappaEmozioni(){const b=document.getElementById('interattive2-box');b.innerHTML='<h3>🗺️ Mappa delle emozioni</h3><p>Dove ti senti adesso?</p><p>'+['🌊 In mezzo al mare','🏔️ In cima alla montagna','🌳 Nel bosco tranquillo','🏠 A casa, al sicuro','🌅 Davanti a un nuovo inizio'].map(e=>'<button type="button" class="btn" style="margin:4px" onclick="document.getElementById(\'mappa-msg\').textContent=\'Sei qui: '+e+'. E va bene così. 💚\'">'+e+'</button>').join('')+'</p><p id="mappa-msg"></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+const BUSSOLA=['Nord: segui la verità. 🧭','Sud: cerca il calore delle persone che ami. ☀️','Est: un nuovo inizio ti aspetta. 🌅','Ovest: lascia andare ciò che pesa. 🌇'];
+function bussola(){const r=BUSSOLA[Math.floor(Math.random()*BUSSOLA.length)];const b=document.getElementById('interattive2-box');b.innerHTML='<h3>🧭 '+r+'</h3>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
