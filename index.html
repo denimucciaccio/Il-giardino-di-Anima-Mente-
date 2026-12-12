@@ -507,7 +507,7 @@ body.notte{background:#1b2620!important;color:#eef2ea!important}
 body.notte p,body.notte li{color:#dfe7dc!important}
 .numeri{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 8px}.numeri div{background:rgba(255,253,247,.94);border-radius:16px;padding:14px 20px;text-align:center;min-width:104px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.numeri strong{display:block;font-size:30px;color:#24352b;line-height:1}.numeri span{font-size:14px;color:#55645a}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 #unico,#domande,#faq,#interattive{grid-column:1/-1;width:100%;max-width:100%}.category-grid>section{grid-column:1/-1}
-@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#sondaggi,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
+@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#uniche,#sondaggi,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
 .note h2,.note h3{color:#fff!important}.note p{color:#eef2ea!important}
 </style>
 
@@ -596,6 +596,13 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </div>
 <div class="editorial-card"><h3>✉️ Fai la tua domanda</h3><p>Scrivi qui la tua domanda: si apre la tua email già pronta da inviare.</p><p><input id="domanda-testo" type="text" placeholder="La tua domanda…" style="width:100%;padding:14px;font-size:18px"></p><p><button type="button" class="btn" onclick="inviaDomanda()">Invia la domanda</button></p></div>
 </section>
+<section class="wrap" id="uniche"><h2>Solo qui, solo per te 🌟</h2>
+<div class="category-grid">
+<a class="category" href="#" onclick="letteraBrucia();return false"><h3>🔥 Lascia andare</h3><p>Scrivi un peso e guardalo volare via.</p></a>
+<a class="category" href="#" onclick="specchio();return false"><h3>🪞 Specchio gentile</h3><p>Guardati con occhi buoni.</p></a>
+<a class="category" href="#" onclick="abbraccio();return false"><h3>🤗 Abbraccio virtuale</h3><p>Dieci secondi di calore.</p></a>
+<a class="category" href="#" onclick="costellazione();return false"><h3>✨ La tua costellazione</h3><p>Le stelle del tuo nome.</p></a>
+</div><div class="editorial-card"><div id="uniche-box"><p>Scegli un'esperienza. 💚</p></div></div></section>
 <section class="wrap" id="sondaggi"><h2>Sondaggi del Giardino 📊</h2>
 <p>La tua voce conta. Vota e dicci come la pensi. 💚</p>
 <div class="editorial-card"><div id="sondaggi-box"></div></div></section>
@@ -1238,6 +1245,15 @@ function renderSondaggi(){const box=document.getElementById('sondaggi-box');if(!
 box.innerHTML=SONDAGGI.map((s,si)=>'<h3>'+s.domanda+'</h3><p>'+s.opzioni.map((o,oi)=>'<button type="button" class="btn" style="margin:4px" '+(voti[si]!==undefined?'disabled':'')+' onclick="votaSondaggio('+si+','+oi+')">'+o+(voti[si]===oi?' ✅':'')+'</button>').join('')+'</p>'+(voti[si]!==undefined?'<p>Grazie per il tuo voto! 💚</p>':'')).join('');}
 function votaSondaggio(si,oi){let voti={};try{voti=JSON.parse(localStorage.getItem('giardino-sondaggi')||'{}');}catch(e){}voti[si]=oi;localStorage.setItem('giardino-sondaggi',JSON.stringify(voti));renderSondaggi();}
 document.addEventListener('DOMContentLoaded',renderSondaggi);
+
+
+function letteraBrucia(){const b=document.getElementById('uniche-box');b.innerHTML='<h3>🔥 Lascia andare</h3><p>Scrivi ciò che ti pesa. Nessuno lo leggerà: volerà via.</p><p><textarea id="peso-testo" rows="4" style="width:100%;padding:14px;font-size:17px" placeholder="Mi pesa…"></textarea></p><p><button type="button" class="btn" onclick="bruciaPeso()">🔥 Lascialo andare</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function bruciaPeso(){const b=document.getElementById('uniche-box');b.innerHTML='<h3 style="font-size:3em">🕊️</h3><p><strong>È volato via.</strong> Tu resti, più leggera. Respira: sei libera di ricominciare. 💚</p>';}
+const COMPLIMENTI=['Sei più forte di quanto credi. 💪','Il tuo sorriso cambia le stanze. ✨','Hai un cuore che vale oro. 💛','Stai facendo del tuo meglio, e si vede. 🌸','Sei importante, esattamente come sei. 💚'];
+function specchio(){const c=COMPLIMENTI[Math.floor(Math.random()*COMPLIMENTI.length)];const b=document.getElementById('uniche-box');b.innerHTML='<h3>🪞 '+c+'</h3><p><button type="button" class="btn" onclick="specchio()">Un altro</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function abbraccio(){const b=document.getElementById('uniche-box');let n=10;b.innerHTML='<h3 style="font-size:3em">🤗</h3><p id="abbraccio-n">Ti abbraccio… '+n+'</p>';b.scrollIntoView({behavior:'smooth',block:'center'});const iv=setInterval(()=>{n--;const el=document.getElementById('abbraccio-n');if(!el){clearInterval(iv);return;}if(n<=0){clearInterval(iv);el.innerHTML='<strong>Fatto. Sei amata. 💚</strong>';}else el.textContent='Ti abbraccio… '+n;},1000);}
+function costellazione(){const b=document.getElementById('uniche-box');b.innerHTML='<h3>✨ La tua costellazione</h3><p><input id="nome-stelle" type="text" placeholder="Il tuo nome" style="padding:12px;font-size:17px"> <button type="button" class="btn" onclick="mostraStelle()">Accendi le stelle</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function mostraStelle(){const n=(document.getElementById('nome-stelle').value||'').trim();const b=document.getElementById('uniche-box');if(!n){b.innerHTML='<p>Scrivi il tuo nome. ✨</p>';return;}let stelle='';for(const c of n)stelle+='⭐ ';b.innerHTML='<h3>'+stelle+'</h3><p><strong>'+n+'</strong>, la tua costellazione brilla nel Giardino. Ogni lettera una stella, ogni stella un tuo dono. ✨</p>'+shareButtonsHTML('La mia costellazione brilla nel Giardino di Animamente ✨',siteBaseUrl());}
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
