@@ -598,6 +598,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <a class="category" href="#" onclick="messaggioPerTe();return false"><h3>💌 Messaggio per te</h3><p>Una frase scelta per il tuo cuore, adesso.</p></a>
 <a class="category" href="#" onclick="coloreGiorno();return false"><h3>🎨 Colore del giorno</h3><p>Il colore che ti accompagna oggi.</p></a>
 <a class="category" href="#" onclick="gentilezza();return false"><h3>🤲 Piccola gentilezza</h3><p>Un gesto buono da fare oggi.</p></a>
+<a class="category" href="#" onclick="angeloNascita();return false"><h3>👼 Quale angelo sei? Data di nascita</h3><p>Scopri il tuo angelo custode.</p></a>
 <a class="category" href="#" onclick="respiraConNoi();return false"><h3>🌬️ Un minuto di pace</h3><p>Respira con noi, gratis sempre.</p></a>
 </div><div class="editorial-card"><div id="gratis-box"><p>Tocca una delle quattro cose gratuite. Ogni giorno è diverso. 💚</p></div></div></section>
 <section class="wrap" id="perche"><h2>Perché iniziare ora 🌿</h2>
@@ -1148,6 +1149,11 @@ TESTS.jung={title:'La tua personalità junghiana ti porta a leggere',q:[
  {q:'Il tuo dono più grande è…',a:[['Prendermi cura degli altri (il Custode)','Pedagogia ed educazione'],['Creare bellezza (il Creatore)','Cultura e conoscenza'],['Portare gioia (il Giullare)','Musica, parole e significati'],['Proteggere i deboli (il Sovrano giusto)','Società e dignità']]},
  {q:'Quando sei in pace, sei…',a:[['Innocente, come una bambina','Spiritualità e fede'],['Esploratrice, libera nel mondo','Natura e alimentazione'],['Ribelle, contro le ingiustizie','Società e dignità'],['In equilibrio con la mia energia','Chakra']]},
  {q:'La tua ombra, la parte nascosta, chiede…',a:[['Calma e respiro','Reiki'],['Verità, anche scomoda','Gnoseologia e ricerca della verità'],['Amore e casa','Il pane e l’anima'],['Coraggio di cambiare','Crescita personale']]}]};
+
+
+const ANGELI=[['Gabriele','messaggero di speranza e buone notizie'],['Michele','protettore coraggioso'],['Raffaele','guarigione e viaggio sicuro'],['Uriel','luce e saggezza'],['Camaele','amore e dolcezza'],['Jofiele','bellezza e pensieri luminosi'],['Zadkiele','perdono e misericordia'],['Anaele','gioia e armonia'],['Cassiele','pace e pazienza'],['Raguel','giustizia e amicizia'],['Sariel','guida nelle scelte'],['Remiele','speranza che ritorna']];
+function angeloNascita(){const b=document.getElementById('gratis-box');b.innerHTML='<h3>👼 Quale angelo sei?</h3><p>Scrivi la tua data di nascita:</p><p><input id="data-angelo" type="date" style="padding:12px;font-size:17px"> <button type="button" class="btn" onclick="mostraAngelo()">Scopri il mio angelo</button></p><p>È una tradizione simbolica, un gioco per riflettere: non una certezza.</p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function mostraAngelo(){const v=document.getElementById('data-angelo').value;const b=document.getElementById('gratis-box');if(!v){b.innerHTML='<p>Prima scegli la data di nascita. 👼</p>';return;}const d=new Date(v+'T12:00:00');const a=ANGELI[(d.getDate()+d.getMonth())%12];b.innerHTML='<h3>👼 Il tuo angelo è '+a[0]+'</h3><p>Angelo di '+a[1]+'. Portalo con te oggi, come una luce gentile.</p>'+shareButtonsHTML('Il mio angelo è '+a[0]+' 👼 Scopri il tuo nel Giardino di Animamente',siteBaseUrl());}
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
