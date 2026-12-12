@@ -507,7 +507,7 @@ body.notte{background:#1b2620!important;color:#eef2ea!important}
 body.notte p,body.notte li{color:#dfe7dc!important}
 .numeri{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 8px}.numeri div{background:rgba(255,253,247,.94);border-radius:16px;padding:14px 20px;text-align:center;min-width:104px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.numeri strong{display:block;font-size:30px;color:#24352b;line-height:1}.numeri span{font-size:14px;color:#55645a}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 #unico,#domande,#faq,#interattive{grid-column:1/-1;width:100%;max-width:100%}.category-grid>section{grid-column:1/-1}
-@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
+@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
 .note h2,.note h3{color:#fff!important}.note p{color:#eef2ea!important}
 </style>
 
@@ -594,6 +594,13 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </div>
 <div class="editorial-card"><h3>✉️ Fai la tua domanda</h3><p>Scrivi qui la tua domanda: si apre la tua email già pronta da inviare.</p><p><input id="domanda-testo" type="text" placeholder="La tua domanda…" style="width:100%;padding:14px;font-size:18px"></p><p><button type="button" class="btn" onclick="inviaDomanda()">Invia la domanda</button></p></div>
 </section>
+<section class="wrap" id="sezioni2"><h2>Ancora per te ✨</h2>
+<div class="category-grid">
+<a class="category" href="#" onclick="significatoNome();return false"><h3>🔤 Significato del tuo nome</h3><p>Scopri la luce del tuo nome.</p></a>
+<a class="category" href="#" onclick="numeroFortunato();return false"><h3>🍀 Numero fortunato</h3><p>Il tuo numero di oggi.</p></a>
+<a class="category" href="#" onclick="frasePotente();return false"><h3>🔥 Frase potente</h3><p>Carica per la giornata.</p></a>
+<a class="category" href="#" onclick="ricettaCuore();return false"><h3>🍞 Ricetta del cuore</h3><p>Un'idea dolce da fare in casa.</p></a>
+</div><div class="editorial-card"><div id="sezioni2-box"><p>Scegli una sezione. 💚</p></div></div></section>
 <section class="wrap" id="giochi2"><h2>Altri giochi del Giardino 🎮</h2>
 <div class="category-grid">
 <a class="category" href="#" onclick="piantaSeme();return false"><h3>🌱 Pianta il tuo seme</h3><p>Tocca e guarda crescere la tua pianta.</p></a>
@@ -1169,6 +1176,15 @@ let bolleScore=0;function bolle(){bolleScore=0;const b=document.getElementById('
 let stelleScore=0;function stelle(){stelleScore=0;const b=document.getElementById('giochi2-box');let h='<h3>⭐ Tocca le stelle</h3><p id="stelle-score">Stelle: 0</p><p>';for(let i=0;i<10;i++)h+='<button type="button" style="font-size:32px;background:none;border:0;padding:8px" onclick="this.textContent=\'✨\';this.disabled=true;stelleScore++;document.getElementById(\'stelle-score\').textContent=\'Stelle: \'+stelleScore+(stelleScore===10?\' — Cielo pieno! ⭐\':\'\')">⭐</button>';b.innerHTML=h+'</p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 function sassoCarta(){const b=document.getElementById('giochi2-box');b.innerHTML='<h3>✂️ Sasso, carta, forbici</h3><p><button type="button" class="btn" onclick="giocaSC(0)">🪨 Sasso</button> <button type="button" class="btn" onclick="giocaSC(1)">📄 Carta</button> <button type="button" class="btn" onclick="giocaSC(2)">✂️ Forbici</button></p><p id="sc-risultato"></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 function giocaSC(mia){const nomi=['🪨 Sasso','📄 Carta','✂️ Forbici'];const sua=Math.floor(Math.random()*3);let r='Pareggio! 🤝';if((mia===0&&sua===2)||(mia===1&&sua===0)||(mia===2&&sua===1))r='Hai vinto tu! 🎉';else if(mia!==sua)r='Ha vinto il Giardino. Riprova! 🌿';document.getElementById('sc-risultato').innerHTML='Tu: '+nomi[mia]+' · Giardino: '+nomi[sua]+'<br><strong>'+r+'</strong>';}
+
+
+function significatoNome(){const b=document.getElementById('sezioni2-box');b.innerHTML='<h3>🔤 Significato del tuo nome</h3><p><input id="nome-input" type="text" placeholder="Il tuo nome" style="padding:12px;font-size:17px"> <button type="button" class="btn" onclick="mostraNome()">Scopri</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function mostraNome(){const n=(document.getElementById('nome-input').value||'').trim();const b=document.getElementById('sezioni2-box');if(!n){b.innerHTML='<p>Scrivi prima il tuo nome. 🔤</p>';return;}const doni=['luce e coraggio','dolcezza e radici','verità e libertà','calma e saggezza','gioia e creatività','forza e cuore grande'];let somma=0;for(const c of n.toLowerCase())somma+=c.charCodeAt(0);const d=doni[somma%doni.length];b.innerHTML='<h3>✨ '+n+'</h3><p>Il tuo nome porta '+d+'. È un nome che fiorisce, come nel Giardino. 🌿</p>'+shareButtonsHTML('Il mio nome porta '+d+' ✨ Il Giardino di Animamente',siteBaseUrl());}
+function numeroFortunato(){const d=new Date();const n=((d.getDate()*7+d.getMonth()*13+d.getFullYear())%90)+1;const b=document.getElementById('sezioni2-box');b.innerHTML='<h3>🍀 Il tuo numero fortunato di oggi è '+n+'</h3><p>Portalo con te. La fortuna aiuta chi cammina. 💚</p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+const FRASI_POTENTI=['Non aspettare il momento perfetto. Inizia ora. 🔥','Sei l\'imprenditrice della tua vita.','Chi semina con amore, raccoglie fiori. 🌸','La paura è piccola davanti al tuo coraggio.','Oggi è il primo giorno del resto della tua storia.','Nessuno cresce da solo, ma il primo passo è tuo.'];
+function frasePotente(){const f=FRASI_POTENTI[Math.floor(Math.random()*FRASI_POTENTI.length)];const b=document.getElementById('sezioni2-box');b.innerHTML='<h3>🔥 '+f+'</h3>'+shareButtonsHTML(f+' — Il Giardino di Animamente',siteBaseUrl());b.scrollIntoView({behavior:'smooth',block:'center'});}
+const RICETTE=[['Pane caldo con olio e pomodoro','Pane tostato, olio buono, pomodoro schiacciato, sale e basilico. Il sapore di casa.'],['Torta di mele della nonna','Mele, farina, uova, zucchero e cannella. Profumo di domenica.'],['Minestra di legumi','Lenticchie, carote, sedano e olio. Calda, semplice, vera.'],['Frittata alle erbe','Uova, prezzemolo e formaggio. Pronta in dieci minuti.']];
+function ricettaCuore(){const r=RICETTE[Math.floor(Math.random()*RICETTE.length)];const b=document.getElementById('sezioni2-box');b.innerHTML='<h3>🍞 '+r[0]+'</h3><p>'+r[1]+'</p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
