@@ -507,7 +507,7 @@ body.notte{background:#1b2620!important;color:#eef2ea!important}
 body.notte p,body.notte li{color:#dfe7dc!important}
 .numeri{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 8px}.numeri div{background:rgba(255,253,247,.94);border-radius:16px;padding:14px 20px;text-align:center;min-width:104px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.numeri strong{display:block;font-size:30px;color:#24352b;line-height:1}.numeri span{font-size:14px;color:#55645a}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 #unico,#domande,#faq,#interattive{grid-column:1/-1;width:100%;max-width:100%}.category-grid>section{grid-column:1/-1}
-@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
+@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#sondaggi,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
 .note h2,.note h3{color:#fff!important}.note p{color:#eef2ea!important}
 </style>
 
@@ -596,6 +596,9 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </div>
 <div class="editorial-card"><h3>✉️ Fai la tua domanda</h3><p>Scrivi qui la tua domanda: si apre la tua email già pronta da inviare.</p><p><input id="domanda-testo" type="text" placeholder="La tua domanda…" style="width:100%;padding:14px;font-size:18px"></p><p><button type="button" class="btn" onclick="inviaDomanda()">Invia la domanda</button></p></div>
 </section>
+<section class="wrap" id="sondaggi"><h2>Sondaggi del Giardino 📊</h2>
+<p>La tua voce conta. Vota e dicci come la pensi. 💚</p>
+<div class="editorial-card"><div id="sondaggi-box"></div></div></section>
 <section class="wrap" id="giochi3"><h2>Ancora giochi 🎲</h2>
 <div class="category-grid">
 <a class="category" href="#" onclick="memoryEmoji();return false"><h3>🧩 Memory delle emoji</h3><p>Trova le coppie uguali.</p></a>
@@ -1224,6 +1227,17 @@ function mostraQuiz(){const b=document.getElementById('giochi3-box');if(quizIdx>
 function rispondiQuiz(i){if(i===QUIZ_IT[quizIdx][2])quizPunti++;quizIdx++;mostraQuiz();}
 function trovaDiverso(){const b=document.getElementById('giochi3-box');const pos=Math.floor(Math.random()*9);let h='<h3>👀 Trova il diverso</h3><p>';for(let i=0;i<9;i++)h+='<button type="button" style="font-size:34px;background:none;border:0;padding:10px" onclick="this.textContent=\''+(i===pos?'🎉\';document.getElementById(\'diverso-msg\').textContent=\'Trovato! Occhio da falco. 👀\'':'❌\'')+'">'+(i===pos?'🌻':'🌸')+'</button>';b.innerHTML=h+'</p><p id="diverso-msg"></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 function dado(){const b=document.getElementById('giochi3-box');const n=1+Math.floor(Math.random()*6);const facce=['⚀','⚁','⚂','⚃','⚄','⚅'];b.innerHTML='<h3 style="font-size:3em">'+facce[n-1]+'</h3><p>È uscito il <strong>'+n+'</strong>. '+(n===6?'Giornata fortunata! 🍀':'La sorte gira, riprova.')+'</p><p><button type="button" class="btn" onclick="dado()">🎲 Tira ancora</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+
+
+const SONDAGGI=[
+{domanda:'Di cosa hai più bisogno oggi?',opzioni:['Pace 🕊️','Coraggio 🔥','Amore ❤️','Soldi e libertà 💶']},
+{domanda:'Quale tema vuoi leggere di più?',opzioni:['Relazioni e narcisismo','Autostima','Soldi e lavoro','Anima e spiritualità']},
+{domanda:'Ti piacerebbe raccontare la tua storia?',opzioni:['Sì, con il mio nome','Sì, anonima','Non ancora','Preferisco leggere']}
+];
+function renderSondaggi(){const box=document.getElementById('sondaggi-box');if(!box)return;let voti={};try{voti=JSON.parse(localStorage.getItem('giardino-sondaggi')||'{}');}catch(e){}
+box.innerHTML=SONDAGGI.map((s,si)=>'<h3>'+s.domanda+'</h3><p>'+s.opzioni.map((o,oi)=>'<button type="button" class="btn" style="margin:4px" '+(voti[si]!==undefined?'disabled':'')+' onclick="votaSondaggio('+si+','+oi+')">'+o+(voti[si]===oi?' ✅':'')+'</button>').join('')+'</p>'+(voti[si]!==undefined?'<p>Grazie per il tuo voto! 💚</p>':'')).join('');}
+function votaSondaggio(si,oi){let voti={};try{voti=JSON.parse(localStorage.getItem('giardino-sondaggi')||'{}');}catch(e){}voti[si]=oi;localStorage.setItem('giardino-sondaggi',JSON.stringify(voti));renderSondaggi();}
+document.addEventListener('DOMContentLoaded',renderSondaggi);
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
