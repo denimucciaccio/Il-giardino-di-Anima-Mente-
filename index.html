@@ -507,7 +507,7 @@ body.notte{background:#1b2620!important;color:#eef2ea!important}
 body.notte p,body.notte li{color:#dfe7dc!important}
 .numeri{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 8px}.numeri div{background:rgba(255,253,247,.94);border-radius:16px;padding:14px 20px;text-align:center;min-width:104px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.numeri strong{display:block;font-size:30px;color:#24352b;line-height:1}.numeri span{font-size:14px;color:#55645a}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 #unico,#domande,#faq,#interattive{grid-column:1/-1;width:100%;max-width:100%}.category-grid>section{grid-column:1/-1}
-@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#natale,#interattive2,#uniche,#sondaggi,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
+@media(max-width:700px){.category-grid{grid-template-columns:1fr 1fr!important}.category{padding:16px!important;min-height:0!important}.category h3{font-size:19px!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}#unico,#domande,#faq,#interattive,#magia,#natale,#interattive2,#uniche,#sondaggi,#giochi3,#storie,#sezioni2,#giochi2,#gratis,#perche,#come-funziona,#per-chi,#premium{grid-column:1/-1!important;width:100%!important;padding-left:0!important;padding-right:0!important}}
 .note h2,.note h3{color:#fff!important}.note p{color:#eef2ea!important}
 @media(max-width:900px){#menu{display:none!important}#menu.open{display:flex!important;position:absolute;top:100%;left:0;right:0;background:#fffdf7;flex-direction:column;align-items:stretch;padding:16px 22px;z-index:50;box-shadow:0 18px 40px rgba(0,0,0,.18)}#menu a{width:100%;padding:14px 4px;border-bottom:1px solid #e5ddc8;font-size:17px}.menu{padding:12px;min-width:52px;min-height:52px}}
 </style>
@@ -597,6 +597,13 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </div>
 <div class="editorial-card"><h3>✉️ Fai la tua domanda</h3><p>Scrivi qui la tua domanda: si apre la tua email già pronta da inviare.</p><p><input id="domanda-testo" type="text" placeholder="La tua domanda…" style="width:100%;padding:14px;font-size:18px"></p><p><button type="button" class="btn" onclick="inviaDomanda()">Invia la domanda</button></p></div>
 </section>
+<section class="wrap" id="magia"><h2>Magia nel Giardino ✨</h2>
+<div class="category-grid">
+<a class="category" href="#" onclick="neve();return false"><h3>❄️ Fai nevicare</h3><p>Neve dolce su tutto il Giardino.</p></a>
+<a class="category" href="#" onclick="petali();return false"><h3>🌸 Pioggia di petali</h3><p>Fiori che cadono per te.</p></a>
+<a class="category" href="#" onclick="lucciole();return false"><h3>✨ Lucciole</h3><p>Piccole luci nella notte.</p></a>
+<a class="category" href="#" onclick="arcobaleno();return false"><h3>🌈 Arcobaleno</h3><p>Colori dopo la pioggia.</p></a>
+</div><div class="editorial-card"><div id="magia-box"><p>Scegli una magia. ✨</p></div></div></section>
 <section class="wrap" id="natale"><h2>Natale nel Giardino 🎄</h2>
 <div class="editorial-card"><p id="conto-natale" style="font-size:1.2em"></p></div>
 <div class="category-grid">
@@ -1305,6 +1312,13 @@ function apriRegalo(i){const vincente=new Date().getDate()%3;const b=document.ge
 
 function alberoAvvento(){const oggi=new Date();const giorno=oggi.getMonth()===11?oggi.getDate():0;const b=document.getElementById('natale-box');let h='<h3>🎄 Albero dell\'Avvento</h3><p>Tocca la pallina di oggi.</p><p style="font-size:2em;line-height:1.6">⭐<br>';for(let i=1;i<=24;i++){h+='<button type="button" style="font-size:22px;background:none;border:0;padding:4px" onclick="pallinaAvvento('+i+')">'+(i<=giorno?'🔴':'⚪')+'</button>';if(i%6===0)h+='<br>';}b.innerHTML=h+'</p><p id="avvento-msg"></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
 function pallinaAvvento(i){const oggi=new Date();const giorno=oggi.getMonth()===11?oggi.getDate():0;const el=document.getElementById('avvento-msg');if(i>giorno){el.textContent='Aspetta il '+i+' dicembre. 🎄';return;}el.innerHTML='🎁 <strong>'+i+' dicembre:</strong> '+AVVENTO[i%AVVENTO.length];}
+
+
+function pioggiaEmoji(emoji,testo){for(let i=0;i<40;i++){const el=document.createElement('div');el.textContent=emoji;el.style.cssText='position:fixed;top:-40px;left:'+(Math.random()*100)+'vw;font-size:'+(18+Math.random()*22)+'px;z-index:999;pointer-events:none;transition:transform '+(3+Math.random()*3)+'s linear,opacity 1s';document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform='translateY(110vh) rotate('+(Math.random()*360)+'deg)';});setTimeout(()=>el.remove(),6500);}document.getElementById('magia-box').innerHTML='<h3>'+testo+'</h3>';}
+function neve(){pioggiaEmoji('❄️','❄️ Nevica nel Giardino. Che pace.');}
+function petali(){pioggiaEmoji('🌸','🌸 Pioggia di petali per te.');}
+function lucciole(){pioggiaEmoji('✨','✨ Lucciole ovunque. La notte brilla.');}
+function arcobaleno(){pioggiaEmoji('🌈','🌈 Dopo la pioggia, i colori.');}
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
