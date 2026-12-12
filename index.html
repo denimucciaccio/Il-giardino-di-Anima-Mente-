@@ -1337,7 +1337,7 @@ function mostraStelle(){const n=(document.getElementById('nome-stelle').value||'
 
 
 document.addEventListener('DOMContentLoaded',function(){
- var ordine=['inizio','sezioni-menu','audio-home','nuclei','filo','guida','test','natale','magia','interattive','interattive2','come-funziona','perche','per-chi','incontri','giornale','percorsi','articoli','gratis','recensioni','shop','premium','uniche','unico','domande','sondaggi','storie','oroscopo-home','faq','galleria','newsletter','taccuino','progetto'];
+ var ordine=['inizio','sezioni-menu','audio-home','nuclei','filo','guida','test','natale','magia','interattive','interattive2','come-funziona','perche','per-chi','incontri','giornale','l19','percorsi','articoli','gratis','recensioni','shop','premium','uniche','unico','domande','sondaggi','storie','oroscopo-home','faq','galleria','newsletter','taccuino','progetto'];
  var primo=document.getElementById('inizio'); if(!primo)return; var genitore=primo.parentNode;
  ordine.forEach(function(id){var el=document.getElementById(id); if(el){genitore.appendChild(el);}}); var nota=genitore.querySelector('.note'); if(nota)genitore.appendChild(nota);
 });
