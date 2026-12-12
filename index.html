@@ -555,8 +555,10 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </div></header>
 <main id="home">
 <section class="hero" id="inizio"><div class="wrap">
-<h1>Il Giardino di <em>Animamente</em></h1>
-<p class="lead">Entra. Qui ogni storia ha una voce, e ogni cuore ha un posto. 🌿</p>
+<h1>Tu sei importante. <em>Entra nel Giardino.</em></h1>
+<p class="lead">Qui ogni storia ha una voce, e ogni cuore ha un posto. Anche il tuo. 🌿<br><strong>2.588 articoli, 18 test e giochi gratuiti</strong> ti aspettano: inizia da come ti senti, il resto lo facciamo insieme.</p>
+<p id="saluto-nome" style="font-size:1.15em"></p>
+<p><input id="nome-visitatore" type="text" placeholder="Come ti chiami?" style="padding:12px;font-size:17px;border-radius:12px;max-width:240px"> <button type="button" class="btn" onclick="salutaVisitatore()">Entra con il tuo nome 💚</button></p>
 <div class="numeri" aria-label="I numeri del Giardino"><div><strong>2.588</strong><span>articoli</span></div><div><strong>18</strong><span>test</span></div><div><strong>12</strong><span>giochi</span></div><div><strong>12</strong><span>percorsi</span></div></div>
 <p class="hero-cta"><a class="btn" href="#guida" onclick="goToSection('guida');return false">Inizia da come ti senti</a> <a class="btn outline" href="https://wa.me/?text=Ho%20scoperto%20Il%20Giardino%20di%20Animamente%3A%202.588%20articoli%2C%2013%20test%2C%2012%20giochi.%20Entra%20anche%20tu%20%F0%9F%8C%BF%20https%3A%2F%2Fdenimucciaccio.github.io%2FIl-giardino-di-Anima-Mente-%2F" target="_blank" rel="noopener">Condividi su WhatsApp</a></p>
 
@@ -1185,6 +1187,11 @@ const FRASI_POTENTI=['Non aspettare il momento perfetto. Inizia ora. 🔥','Sei 
 function frasePotente(){const f=FRASI_POTENTI[Math.floor(Math.random()*FRASI_POTENTI.length)];const b=document.getElementById('sezioni2-box');b.innerHTML='<h3>🔥 '+f+'</h3>'+shareButtonsHTML(f+' — Il Giardino di Animamente',siteBaseUrl());b.scrollIntoView({behavior:'smooth',block:'center'});}
 const RICETTE=[['Pane caldo con olio e pomodoro','Pane tostato, olio buono, pomodoro schiacciato, sale e basilico. Il sapore di casa.'],['Torta di mele della nonna','Mele, farina, uova, zucchero e cannella. Profumo di domenica.'],['Minestra di legumi','Lenticchie, carote, sedano e olio. Calda, semplice, vera.'],['Frittata alle erbe','Uova, prezzemolo e formaggio. Pronta in dieci minuti.']];
 function ricettaCuore(){const r=RICETTE[Math.floor(Math.random()*RICETTE.length)];const b=document.getElementById('sezioni2-box');b.innerHTML='<h3>🍞 '+r[0]+'</h3><p>'+r[1]+'</p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+
+
+function salutaVisitatore(){const n=(document.getElementById('nome-visitatore').value||'').trim();if(!n)return;localStorage.setItem('giardino-nome',n);mostraSaluto();}
+function mostraSaluto(){const n=localStorage.getItem('giardino-nome');const el=document.getElementById('saluto-nome');if(n&&el)el.innerHTML='💚 Bentornata, <strong>'+n+'</strong>. Il Giardino ti aspettava.';}
+document.addEventListener('DOMContentLoaded',mostraSaluto);
 
 const PAROLE=['Radici','Luce','Coraggio','Dolcezza','Verità','Casa','Respiro','Seme','Mare','Voce','Pace','Fioritura'];
 function parolaDelGiorno(){const d=new Date();const n=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();const w=PAROLE[n%PAROLE.length];const box=document.getElementById('unico-box');box.innerHTML='<h3>✨ La tua parola di oggi è: '+w+'</h3><p>Portala con te tutto il giorno. Stasera chiediti: dove l’ho incontrata?</p>'+shareButtonsHTML('La mia parola di oggi nel Giardino: '+w,siteBaseUrl());box.scrollIntoView({behavior:'smooth',block:'center'});}
