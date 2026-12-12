@@ -1320,7 +1320,7 @@ function mostraStelle(){const n=(document.getElementById('nome-stelle').value||'
 
 
 document.addEventListener('DOMContentLoaded',function(){
- var ordine=['inizio','sezioni-menu','guida','test','percorsi','articoli','gratis','uniche','sondaggi','storie','unico','domande','offerte','magia','natale','interattive2','sezioni2','giochi2','giochi3','interattive','oroscopo-home','perche','come-funziona','per-chi','premium','incontri','faq','galleria','newsletter','taccuino','progetto'];
+ var ordine=['inizio','sezioni-menu','guida','test','giornale','percorsi','articoli','gratis','recensioni','shop','offerte','premium','perche','come-funziona','per-chi','incontri','uniche','unico','domande','sondaggi','storie','magia','natale','interattive2','sezioni2','giochi2','giochi3','interattive','oroscopo-home','faq','galleria','newsletter','taccuino','progetto'];
  var primo=document.getElementById('inizio'); if(!primo)return; var genitore=primo.parentNode;
  ordine.forEach(function(id){var el=document.getElementById(id); if(el){genitore.appendChild(el);}}); var nota=genitore.querySelector('.note'); if(nota)genitore.appendChild(nota);
 });
