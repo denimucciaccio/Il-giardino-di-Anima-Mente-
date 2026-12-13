@@ -593,7 +593,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <p id="saluto-nome" style="font-size:1.15em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)"></p>
 <p><input id="nome-visitatore" type="text" placeholder="Come ti chiami?" style="padding:12px;font-size:17px;border-radius:12px;max-width:240px"> <button type="button" class="btn" onclick="salutaVisitatore()">Entra con il tuo nome 💚</button></p>
 <div class="numeri" aria-label="I numeri del Giardino"><div><strong>1.200</strong><span>articoli</span></div><div><strong>18</strong><span>test</span></div><div><strong>12</strong><span>giochi</span></div><div><strong>12</strong><span>percorsi</span></div></div>
-<p class="hero-cta"><a class="btn" href="#guida" onclick="goToSection('guida');return false">Inizia da come ti senti</a> <a class="btn outline" href="https://wa.me/?text=Ho%20scoperto%20Il%20Giardino%20di%20Animamente%3A%201.000%20articoli%2C%2018%20test%2C%2012%20giochi.%20Entra%20anche%20tu%20%F0%9F%8C%BF%20https%3A%2F%2Fdenimucciaccio.github.io%2FIl-giardino-di-Anima-Mente-%2F" target="_blank" rel="noopener">Condividi su WhatsApp</a></p>
+<p class="hero-cta"><a class="btn" href="#guida" onclick="goToSection('guida');return false">Inizia da come ti senti</a> <a class="btn outline" href="https://wa.me/?text=Ho%20scoperto%20Il%20Giardino%20di%20Animamente%3A%201.200%20articoli%2C%2018%20test%2C%2012%20giochi.%20Entra%20anche%20tu%20%F0%9F%8C%BF%20https%3A%2F%2Fdenimucciaccio.github.io%2FIl-giardino-di-Anima-Mente-%2F" target="_blank" rel="noopener">Condividi su WhatsApp</a></p>
 
 </div></section><section id="audio-home" class="editorial-card" style="text-align:center"><h2>🎧 Ascolta il Giardino</h2><p>Non vuoi leggere? Ascolta la homepage, con calma.</p><button class="btn" onclick="leggiHomepage()">▶️ Ascolta la homepage</button> <button class="btn outline" onclick="fermaVoce()">⏹️ Ferma</button></section>
 <script>function leggiHomepage(){var t='Benvenuta nel Giardino di Animamente. Entra, qui fiorisci anche tu. Qui ogni storia ha una voce, e ogni cuore ha un posto. Anche il tuo. Mille e duecento articoli, diciotto test e giochi gratuiti ti aspettano. Segui il filo: come ti senti, fai un test, leggi oggi, scegli un articolo, gioca gratis, scopri Premium, parla con Denise. Denise Mucciaccio, futura pedagogista, dal Molise per tutta Italia. Dove l anima fiorisce.';if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.95;speechSynthesis.speak(u);}else{alert('Apri il sito in Chrome per ascoltare 🎧');}}</script>
@@ -999,7 +999,7 @@ function renderMagazine(query=''){
   const copertine={'Società e dignità':'photo-1529156069898-49953e39b3ac','Crescita personale':'photo-1499209974431-9dddcece7f88','Pedagogia ed educazione':'photo-1503676260728-1c00da094a0b','Il pane e l’anima':'photo-1509440159596-0249088772ff',"Il pane e l'anima":'photo-1509440159596-0249088772ff','Natura e alimentazione':'photo-1441974231531-c6227db76b6e','Musica, parole e significati':'photo-1511379938547-c1f69419868d','Spiritualità e fede':'photo-1470252649378-9c29740c9fa8','Chakra':'photo-1500530855697-b586d89ba3ee','Reiki':'photo-1506126613408-eca07ce68773','Cultura e conoscenza':'photo-1481627834876-b7833e8f5570','Gnoseologia e ricerca della verità':'photo-1455390582262-044cdead277a','Il linguaggio dell’invisibile':'photo-1519681393784-d120267933ba'};
   featured.innerHTML=picks.map((a,i)=>'<article class="mag-feature" onclick="showLibraryArticle('+a.index+')" style="cursor:pointer;background-image:linear-gradient(180deg,rgba(20,35,27,.55),rgba(20,35,27,.82)),url(https://images.unsplash.com/'+(copertine[a.category]||'photo-1490750967868-88aa4486c946')+'?auto=format&fit=crop&w=1200&q=85);background-size:cover;background-position:center;color:#fff"><span class="tag" style="color:#ffe9a8">'+escapeMagazineText(a.category)+'</span><h3 style="color:#fff">'+escapeMagazineText(a.title)+'</h3><p style="color:#fff">'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time" style="color:#f1eee5">'+readingLabel(a.body)+'</p><button type="button" style="color:#fff" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('');
  }else featured.innerHTML='';
- count.textContent=q?matched.length+' articoli trovati, su 3000 in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto (3000 con tutti i percorsi)';
+ count.textContent=q?matched.length+' articoli trovati, su 1.200 in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto (1.200 con tutti i percorsi)';
  const visible=q?matched.slice(0,6):matched.slice(6,12);
  results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Qui vedi i primi 9 articoli. Scrivi una parola più precisa per trovare quello che cerchi.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato niente. Prova con un’altra parola.</div>':'');
 }
@@ -1493,7 +1493,7 @@ document.addEventListener('DOMContentLoaded',function(){
  b.onclick=function(){nascondi.forEach(function(id){var el=document.getElementById(id);if(el)el.style.display='';});b.remove();};
  var main=document.getElementById('home');if(main)main.appendChild(b);
 });
-</script></body></htmlfunction filtraGruppo(g){
+</script><script>function filtraGruppo(g){
  var gruppi={leggi:['articoli','percorsi','storie','domande','faq','galleria','newsletter'],gioca:['gratis','uniche','giochi2','giochi3','sezioni2','interattive','interattive2','sondaggi','unico'],test:['test','oroscopo-home'],speciali:['natale','magia','offerte'],premium:['premium','incontri','perche','come-funziona','per-chi']};
  var tutti=[].concat.apply([],Object.values(gruppi));
  var home=['guida','sezioni-menu'];
@@ -1504,4 +1504,69 @@ document.addEventListener('DOMContentLoaded',function(){
  var nota=document.getElementById('gruppo-nota');if(nota)nota.innerHTML='<button class="btn" onclick="filtraGruppo(\'home\')">← Torna alla homepage</button>';
  window.scrollTo(0,0);
 }
->
+</script>
+<!-- CHAT GINO -->
+<style>
+#gino-btn{position:fixed;left:14px;bottom:90px;z-index:9998;border:0;border-radius:999px;background:#2e7d32;color:#fff;font-weight:900;font-size:18px;padding:14px 18px;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+#gino-chat{display:none;position:fixed;left:12px;right:12px;bottom:154px;z-index:9999;max-width:430px;margin:auto;background:#fffdf7;border:3px solid #2e7d32;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4);overflow:hidden;font-family:inherit}
+#gino-chat.aperto{display:block}
+#gino-testa{background:linear-gradient(90deg,#2e7d32,#66bb6a);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+#gino-faccia{width:54px;height:54px;border-radius:50%;background:#c8e6c9;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none}
+#gino-testa strong{font-size:22px;display:block;line-height:1.1}
+#gino-testa span{font-size:15px}
+#gino-chiudi{margin-left:auto;background:#fff;color:#2e7d32;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;font-weight:900;cursor:pointer;flex:none}
+#gino-messaggi{max-height:46vh;overflow-y:auto;padding:14px;background:#f3f8ee}
+.gino-msg{max-width:88%;padding:12px 14px;border-radius:18px;margin:0 0 10px;font-size:18px;line-height:1.45;color:#21351f;white-space:pre-line}
+.gino-msg.gino{background:#fff;border:2px solid #c8e6c9;border-bottom-left-radius:4px}
+.gino-msg.utente{background:#2e7d32;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.gino-msg a{color:#1b5e20;font-weight:900}
+#gino-scelte{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;background:#f3f8ee}
+#gino-scelte button{border:2px solid #2e7d32;background:#fff;color:#1b5e20;border-radius:999px;padding:9px 13px;font-size:16px;font-weight:800;cursor:pointer}
+#gino-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:2px solid #e0e8d8}
+#gino-input{flex:1;min-width:0;font-size:18px;padding:13px;border:2px solid #a5c4a0;border-radius:16px}
+#gino-invia{background:#e91e63;color:#fff;border:0;border-radius:16px;padding:0 18px;font-size:18px;font-weight:900;cursor:pointer}
+</style>
+<button id="gino-btn" type="button" aria-label="Apri la chat con Gino">🌸 Chiedi a Gino</button>
+<section id="gino-chat" aria-label="Chat con Gino">
+<div id="gino-testa"><div id="gino-faccia" aria-hidden="true">🌿</div><div><strong>Gino del Giardino</strong><span>Scrivimi una domanda, ti rispondo subito</span></div><button id="gino-chiudi" type="button" aria-label="Chiudi la chat">×</button></div>
+<div id="gino-messaggi" aria-live="polite"></div>
+<div id="gino-scelte">
+<button type="button" data-q="Che test posso fare gratis?">🧠 Test gratis</button>
+<button type="button" data-q="Quanto costa Premium?">👑 Premium</button>
+<button type="button" data-q="Come funziona il primo incontro gratuito?">💬 Primo incontro</button>
+<button type="button" data-q="Dove trovo gli articoli?">📚 Articoli</button>
+<button type="button" data-q="Voglio parlare con Denise">❤️ Parla con Denise</button>
+</div>
+<form id="gino-form"><input id="gino-input" type="text" placeholder="Scrivi qui la tua domanda…" autocomplete="off" aria-label="La tua domanda per Gino"><button id="gino-invia" type="submit">Invia</button></form>
+</section>
+<script>
+(function(){
+var btn=document.getElementById('gino-btn'),chat=document.getElementById('gino-chat'),box=document.getElementById('gino-messaggi'),form=document.getElementById('gino-form'),input=document.getElementById('gino-input'),aperto=false,benvenuto=false;
+function aggiungi(testo,chi){var d=document.createElement('div');d.className='gino-msg '+chi;d.textContent=testo;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;}
+function linkDenise(domanda){var d=aggiungi('Per questa domanda è meglio parlare direttamente con Denise. ❤️','gino');var p=document.createElement('p');var a=document.createElement('a');a.href='https://wa.me/393388956818?text='+encodeURIComponent('Ciao Denise, vengo dal Giardino di Animamente. La mia domanda è: '+domanda);a.target='_blank';a.rel='noopener';a.textContent='Scrivile su WhatsApp →';p.appendChild(a);d.appendChild(p);box.scrollTop=box.scrollHeight;}
+function vai(id,testo){var d=aggiungi(testo,'gino');var p=document.createElement('p');var b=document.createElement('button');b.type='button';b.textContent='Portami lì →';b.style.cssText='border:0;border-radius:999px;background:#2e7d32;color:#fff;font-weight:900;font-size:17px;padding:11px 18px;cursor:pointer';b.onclick=function(){chat.classList.remove('aperto');aperto=false;if(window.goToSection)goToSection(id);};p.appendChild(b);d.appendChild(p);box.scrollTop=box.scrollHeight;}
+function rispondi(q){
+ var t=q.toLowerCase();
+ if(/suicid|uccidermi|farla finita|non voglio vivere/.test(t)){aggiungi('Mi dispiace tanto che tu stia così. Non restare da solo o da sola: chiama subito il 112. Se puoi, avvisa anche una persona di fiducia vicino a te. ❤️','gino');return;}
+ if(/violenza|picchia|maltratta|abuso/.test(t)){aggiungi('Se sei in pericolo, chiama il 112. Per aiuto contro la violenza puoi chiamare il 1522: è gratuito e attivo giorno e notte. ❤️','gino');return;}
+ if(/premium|abbon|costa|prezzo|pagare|codice/.test(t)){vai('premium','Premium costa 4,99 € al mese e sblocca tutti i 1.200 articoli interi. Test, giochi, oroscopo e inizio degli articoli restano gratis. Dopo il pagamento, Denise ti manda il codice per sbloccare tutto. 👑');return;}
+ if(/incontro|appuntamento|prenot|parlare con denise|consulenza/.test(t)){vai('incontri','Il primo incontro con Denise è gratuito. Puoi richiederlo dalla sezione Incontri: Denise ti risponde e fissate insieme il momento giusto. 💬');return;}
+ if(/test|quiz/.test(t)){vai('test','Ci sono 18 test gratuiti: scopri come stai, che fiore sei, quale chakra ti chiama e tanto altro. 🧠');return;}
+ if(/oroscopo|segno|stelle/.test(t)){vai('oroscopo-home','L’oroscopo del Giardino è onesto e gentile, per tutti i 12 segni. ✨');return;}
+ if(/articol|leggere|ascoltare|libro|storie/.test(t)){vai('articoli','Nel Giardino trovi 1.200 articoli in parole semplici, da leggere e anche da ascoltare con il pulsante Ascolta. 📚');return;}
+ if(/gioc|natale|avvento/.test(t)){vai('gratis','Ci sono 12 giochi gratuiti e le sezioni di Natale, con calendario dell’Avvento e albero da decorare. 🎄');return;}
+ if(/chi (è|e) denise|chi ha creato|pedagogista|laurea|universit/.test(t)){aggiungi('Denise Mucciaccio è una futura pedagogista del Molise: studia Scienze dell’Educazione e della Formazione e ha creato il Giardino per aiutare le persone a crescere, con parole semplici. 🌿','gino');return;}
+ if(/ansia|triste|male|piango|solo|sola|stanco|stanca|paura/.test(t)){aggiungi('Mi dispiace che tu stia così. Qui nel Giardino trovi articoli e test pensati per i momenti difficili, con parole semplici. E se vuoi, il primo incontro con Denise è gratuito: non devi farcela da solo o da sola. ❤️','gino');return;}
+ if(/ciao|buongiorno|buonasera|salve/.test(t)){aggiungi('Ciao! 🌸 Sono Gino, l’omino del Giardino. Chiedimi dei test, degli articoli, di Premium o del primo incontro gratuito.','gino');return;}
+ if(/grazie/.test(t)){aggiungi('Prego, con il cuore. 🌿 Qui ogni storia ha una voce, anche la tua.','gino');return;}
+ linkDenise(q);
+}
+function chiedi(q){q=(q||'').trim();if(!q)return;aggiungi(q,'utente');setTimeout(function(){rispondi(q);},350);}
+btn.onclick=function(){aperto=!aperto;chat.classList.toggle('aperto',aperto);if(aperto&&!benvenuto){benvenuto=true;aggiungi('Ciao! 🌸 Sono Gino, l’omino verde e fiorito del Giardino.\nScrivimi una domanda oppure tocca una scelta qui sotto.','gino');}if(aperto)setTimeout(function(){input.focus();},100);};
+document.getElementById('gino-chiudi').onclick=function(){aperto=false;chat.classList.remove('aperto');};
+form.onsubmit=function(e){e.preventDefault();var q=input.value;input.value='';chiedi(q);};
+document.querySelectorAll('#gino-scelte button').forEach(function(b){b.onclick=function(){chiedi(b.getAttribute('data-q'));};});
+})();
+</script>
+<!-- FINE CHAT GINO -->
+</body></html>
