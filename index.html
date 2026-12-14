@@ -952,7 +952,7 @@ function coloreRisposta(c){var m={giallo:'☀️ Giallo sole: oggi splendi. Cond
 <p style="font-size:1.2em">Nel Giardino una parte è gratuita per tutti, per sempre. Una parte è Premium, per chi vuole leggere tutto.</p>
 <div class="category-grid">
 <div class="editorial-card" style="text-align:left"><h3 style="font-size:1.6em">🎁 Gratis per tutti</h3>
-<p style="font-size:1.15em;line-height:1.9">✅ 18 test gratuiti<br>✅ Giochi e sezioni interattive<br>✅ Oroscopo, diario e sfide gentili<br>✅ I primi due articoli interi, gratis<br>✅ L'inizio di tutti gli altri articoli<br>✅ Il primo incontro con Denise</p>
+<p style="font-size:1.15em;line-height:1.9">✅ 18 test gratuiti<br>✅ Giochi e sezioni interattive<br>✅ Oroscopo, diario e sfide gentili<br>✅ I primi due articoli di ciascun tema, interi e gratis<br>✅ L'inizio di tutti gli altri articoli<br>✅ Il primo incontro con Denise</p>
 <p><button class="btn" onclick="goToSection('test')">Fai un test gratis 🧠</button></p></div>
 <div class="editorial-card" style="text-align:left;border:3px solid #e91e63"><h3 style="font-size:1.6em">👑 Premium 4,99 € al mese</h3>
 <p style="font-size:1.15em;line-height:1.9">✅ Tutti i 1.201 articoli interi<br>✅ Leggi e ascolta senza limiti<br>✅ Nuovi articoli ogni mese<br>✅ Sostieni il Giardino di Denise 💚</p>
@@ -1139,9 +1139,11 @@ function showLibraryArticle(index){
  document.title=a.title+' — Il Giardino di Animamente';
  const slugHash='#lettura/'+magazineSlug(a.title);if(location.hash!==slugHash)history.pushState(null,'',slugHash);
  const parsed=document.createElement('div');parsed.innerHTML=a.body;
- let letti=[];try{letti=JSON.parse(localStorage.getItem('giardino-letti-gratis')||'[]');}catch(e){}
- const slugArt=magazineSlug(a.title);const gratisOk=letti.indexOf(slugArt)>=0||letti.length<2;
- if(gratisOk&&letti.indexOf(slugArt)<0){letti.push(slugArt);try{localStorage.setItem('giardino-letti-gratis',JSON.stringify(letti));}catch(e){}}
+ let letti=[];try{letti=JSON.parse(localStorage.getItem('giardino-letti-gratis-tema')||'[]');}catch(e){}
+ const slugArt=magazineSlug(a.title);const chiaveArt=a.category+'|'+slugArt;
+ const lettiTema=letti.filter(function(x){return x.indexOf(a.category+'|')===0;}).length;
+ const gratisOk=letti.indexOf(chiaveArt)>=0||lettiTema<2;
+ if(gratisOk&&letti.indexOf(chiaveArt)<0){letti.push(chiaveArt);try{localStorage.setItem('giardino-letti-gratis-tema',JSON.stringify(letti));}catch(e){}}
  const premiumOk=localStorage.getItem('giardino-premium')==='1'||gratisOk;
  if(!premiumOk){const ps=[...parsed.children];ps.slice(2).forEach(el=>el.remove());const lock=document.createElement('div');lock.className='editorial-card';lock.style.textAlign='center';lock.innerHTML='<h3>👑 Continua con Premium</h3><p>Hai letto l\'inizio gratis. Per leggere tutto l\'articolo, abbonati a <strong>4,99 € al mese</strong>: tutti i 1.201 articoli, senza limiti.</p><p><a class="btn" href="mailto:animamenteorg@gmail.com?subject=Abbonamento%20Premium%204%2C99%20euro&body=Ciao%20Denise%2C%20voglio%20abbonarmi%20a%20Premium%20a%204%2C99%20euro%20al%20mese.">Abbonati a 4,99 € al mese</a></p><p>Hai già pagato? Inserisci il codice che ti ha mandato Denise:</p><p><input id="codice-premium" type="text" placeholder="Codice Premium" style="padding:12px;font-size:17px;max-width:260px"> <button type="button" class="btn outline" onclick="sbloccaPremium()">Sblocca</button></p>';parsed.appendChild(lock);}
  const headings=[...parsed.querySelectorAll('h3')];
