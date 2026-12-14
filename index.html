@@ -898,6 +898,36 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 </section>
 <section class="note"><div class="wrap"><div class="eyebrow">Il nostro impegno</div><h2>Curiosità, rispetto, verità</h2><p>Parliamo di scienza, cultura e spiritualità. E diciamo sempre da dove vengono le informazioni.</p></div></section>
 <section class="editorial"><div class="wrap editorial-grid"><div><div class="eyebrow">Come scriviamo</div><h2>1.201 articoli, curati con il cuore.</h2><p class="intro">Parole semplici. E fonti chiare: diciamo sempre da dove prendiamo le informazioni.</p></div><div class="editorial-card"><h3>Le nostre regole semplici</h3><ul><li>Separiamo la scienza dalle opinioni.</li><li>Raccontiamo le tradizioni spirituali, ma non le facciamo passare per medicina.</li><li>Nessuna persona è solo un’etichetta.</li><li>Le idee diverse sono benvenute, se c’è rispetto.</li></ul><a class="text-link" href="#" onclick="showPanel('approccio');return false">Leggi tutte le nostre regole</a></div></div></section>
+<section class="wrap" id="maestri-interattivi"><h2>🌱 Gioca con i grandi maestri</h2>
+<p style="font-size:1.2em">Pestalozzi, Fröbel, Montessori e Dewey ti accompagnano in quattro piccole esperienze. Tocca, scegli e scopri.</p>
+<div class="category-grid">
+<button class="category" onclick="maestroSei()"><h3>💚 Quale maestro ti somiglia?</h3><p>Quattro domande semplici, una risposta per te</p></button>
+<button class="category" onclick="testaCuoreMani()"><h3>🧠❤️👐 Testa, cuore e mani</h3><p>Oggi da dove vuoi partire?</p></button>
+<button class="category" onclick="indovinaMaestro()"><h3>🎯 Indovina chi l'ha detto</h3><p>Una frase famosa, tre nomi</p></button>
+<button class="category" onclick="fraseMaestro()"><h3>💌 La frase per te</h3><p>Un pensiero dei maestri per la tua giornata</p></button>
+</div>
+<div id="maestri-box" class="editorial-card" style="text-align:center;margin-top:18px"><p style="font-size:1.2em">Scegli una delle quattro esperienze qui sopra. 🌿</p></div>
+</section>
+<script>
+var MAESTRI_Q=[
+["Un bambino ti chiede aiuto. Tu cosa fai per prima cosa?",[["Lo abbraccio e lo ascolto","pestalozzi"],["Lo lascio giocare e osservo","frobel"],["Preparo le cose a sua misura","montessori"],["Proviamo insieme, facendo","dewey"]]],
+["Per te imparare vuol dire soprattutto…",[["Crescere con amore","pestalozzi"],["Giocare e fiorire","frobel"],["Fare da solo, con fiducia","montessori"],["Fare esperienza vera","dewey"]]],
+["La tua frase del cuore è…",[["Testa, cuore e mani insieme","pestalozzi"],["Ogni bambino è un fiore","frobel"],["Aiutami a fare da solo","montessori"],["Si impara facendo","dewey"]]],
+["Il tuo posto preferito per crescere è…",[["La casa, in famiglia","pestalozzi"],["Il giardino, all'aria aperta","frobel"],["Una stanza curata a misura di bambino","montessori"],["Un laboratorio dove provare","dewey"]]]];
+var MAESTRI_R={pestalozzi:["💚 Sei come Pestalozzi","Per te educare è amare: testa, cuore e mani insieme, nella fiducia della famiglia e delle relazioni vere."],frobel:["🌸 Sei come Fröbel","Per te ogni bambino è un fiore e il gioco è la strada più bella per crescere e fiorire."],montessori:["🌿 Sei come Montessori","Per te libertà e autonomia sono tutto: prepari l'ambiente e lasci che il bambino faccia da solo, con fiducia."],dewey:["👐 Sei come Dewey","Per te si impara facendo: esperienza vera, mani in pasta e testa che riflette su quello che ha fatto."]};
+var mqStep=0,mqPunti={};
+function maestroSei(){mqStep=0;mqPunti={pestalozzi:0,frobel:0,montessori:0,dewey:0};maestroDomanda();}
+function maestroDomanda(){var b=document.getElementById('maestri-box');if(mqStep>=MAESTRI_Q.length){var best=Object.keys(mqPunti).sort(function(a,c){return mqPunti[c]-mqPunti[a]})[0];var r=MAESTRI_R[best];b.innerHTML='<h3 style="font-size:1.8em">'+r[0]+'</h3><p style="font-size:1.2em">'+r[1]+'</p><p><button class="btn" onclick="maestroSei()">Rifai il gioco 🌿</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});return;}var q=MAESTRI_Q[mqStep];var h='<p>Domanda '+(mqStep+1)+' di 4</p><h3 style="font-size:1.5em">'+q[0]+'</h3>';q[1].forEach(function(o){h+='<p><button class="btn outline" style="font-size:1.05em" onclick="maestroRisposta(\''+o[1]+'\')">'+o[0]+'</button></p>';});b.innerHTML=h;b.scrollIntoView({behavior:'smooth',block:'center'});}
+function maestroRisposta(k){mqPunti[k]++;mqStep++;maestroDomanda();}
+function testaCuoreMani(){var b=document.getElementById('maestri-box');b.innerHTML='<h3 style="font-size:1.6em">Oggi da dove vuoi partire?</h3><p><button class="btn" onclick="tcm(\'testa\')">🧠 Testa</button> <button class="btn" onclick="tcm(\'cuore\')">❤️ Cuore</button> <button class="btn" onclick="tcm(\'mani\')">👐 Mani</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function tcm(x){var m={testa:"🧠 Oggi parti dalla testa: leggi un articolo del Giardino e fatti una domanda nuova. Pestalozzi sarebbe contento: pensare è già crescere.",cuore:"❤️ Oggi parti dal cuore: scrivi a una persona cara o fai il test Come ti senti. Il cuore che si ascolta fiorisce.",mani:"👐 Oggi parti dalle mani: impasta, pianta, disegna, costruisci qualcosa di vero. Dewey lo diceva: si impara facendo."};document.getElementById('maestri-box').innerHTML='<p style="font-size:1.3em">'+m[x]+'</p><p><button class="btn outline" onclick="testaCuoreMani()">Scegli ancora</button></p>';}
+var INDOVINA=[["«Aiutami a fare da solo»","montessori"],["«Il bambino è come una pianta, l'educatore come un giardiniere»","frobel"],["«Testa, cuore e mani devono crescere insieme»","pestalozzi"],["«Si impara dall'esperienza, facendo»","dewey"]];
+var indIdx=0;
+function indovinaMaestro(){indIdx=Math.floor(Math.random()*INDOVINA.length);var b=document.getElementById('maestri-box');b.innerHTML='<h3 style="font-size:1.5em">Chi l\'ha detto?</h3><p style="font-size:1.3em">'+INDOVINA[indIdx][0]+'</p><p><button class="btn outline" onclick="indovinaRisposta(\'pestalozzi\')">Pestalozzi</button> <button class="btn outline" onclick="indovinaRisposta(\'frobel\')">Fröbel</button> <button class="btn outline" onclick="indovinaRisposta(\'montessori\')">Montessori</button> <button class="btn outline" onclick="indovinaRisposta(\'dewey\')">Dewey</button></p>';b.scrollIntoView({behavior:'smooth',block:'center'});}
+function indovinaRisposta(k){var b=document.getElementById('maestri-box');var giusto=k===INDOVINA[indIdx][1];b.innerHTML='<p style="font-size:1.4em">'+(giusto?'🎉 Giusto, bravissima!':'🌿 Quasi! Era '+INDOVINA[indIdx][1].charAt(0).toUpperCase()+INDOVINA[indIdx][1].slice(1)+'.')+'</p><p><button class="btn" onclick="indovinaMaestro()">Un\'altra frase 🎯</button></p>';}
+var FRASI_MAESTRI=["💚 Pestalozzi: «L'amore è la base di ogni educazione vera.»","🌸 Fröbel: «Il gioco è il lavoro più serio del bambino.»","🌿 Montessori: «Aiutami a fare da solo.»","👐 Dewey: «Non impariamo dall'esperienza, ma riflettendo sull'esperienza.»","🌱 Fröbel: «Ogni bambino è un fiore: curalo e fiorirà.»","❤️ Pestalozzi: «Testa, cuore e mani, sempre insieme.»"];
+function fraseMaestro(){var f=FRASI_MAESTRI[Math.floor(Math.random()*FRASI_MAESTRI.length)];document.getElementById('maestri-box').innerHTML='<p style="font-size:1.5em">'+f+'</p><p><button class="btn" onclick="fraseMaestro()">Un\'altra frase 💌</button></p>';document.getElementById('maestri-box').scrollIntoView({behavior:'smooth',block:'center'});}
+</script>
 </main>
 <section class="panel wrap" id="dedica">
 <a class="back" href="#" onclick="showHome();return false">← Torna alla pagina iniziale</a>
@@ -1337,7 +1367,7 @@ function mostraStelle(){const n=(document.getElementById('nome-stelle').value||'
 
 
 document.addEventListener('DOMContentLoaded',function(){
- var ordine=['inizio','sezioni-menu','audio-home','nuclei','filo','articolo-oggi','guida','test','natale','magia','interattive','interattive2','come-funziona','perche','per-chi','incontri','giornale','l19','percorsi','articoli','gratis','recensioni','shop','premium','uniche','unico','domande','sondaggi','storie','oroscopo-home','faq','galleria','newsletter','taccuino','progetto'];
+ var ordine=['inizio','sezioni-menu','audio-home','nuclei','filo','articolo-oggi','guida','test','natale','magia','interattive','interattive2','maestri-interattivi','come-funziona','perche','per-chi','incontri','giornale','l19','percorsi','articoli','gratis','recensioni','shop','premium','uniche','unico','domande','sondaggi','storie','oroscopo-home','faq','galleria','newsletter','taccuino','progetto'];
  var primo=document.getElementById('inizio'); if(!primo)return; var genitore=primo.parentNode;
  var resto=Array.prototype.slice.call(genitore.children).filter(function(el){return ordine.indexOf(el.id)<0;}); ordine.forEach(function(id){var el=document.getElementById(id); if(el){genitore.appendChild(el);}}); resto.forEach(function(el){genitore.appendChild(el);}); var nota=genitore.querySelector('.note'); if(nota)genitore.appendChild(nota); if(!location.hash)window.scrollTo(0,0);
 });
@@ -1494,7 +1524,7 @@ document.addEventListener('DOMContentLoaded',function(){
  var main=document.getElementById('home');if(main)main.appendChild(b);
 });
 </script><script>function filtraGruppo(g){
- var gruppi={leggi:['articoli','percorsi','storie','domande','faq','galleria','newsletter'],gioca:['gratis','uniche','giochi2','giochi3','sezioni2','interattive','interattive2','sondaggi','unico'],test:['test','oroscopo-home'],speciali:['natale','magia','offerte'],premium:['premium','incontri','perche','come-funziona','per-chi']};
+ var gruppi={leggi:['articoli','percorsi','storie','domande','faq','galleria','newsletter'],gioca:['gratis','uniche','giochi2','giochi3','sezioni2','interattive','interattive2','maestri-interattivi','sondaggi','unico'],test:['test','oroscopo-home'],speciali:['natale','magia','offerte'],premium:['premium','incontri','perche','come-funziona','per-chi']};
  var tutti=[].concat.apply([],Object.values(gruppi));
  var home=['guida','sezioni-menu'];
  if(g==='home'||g==='tutto'){tutti.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=''});home.forEach(function(id){var e=document.getElementById(id);if(e)e.style.display=''});var a=document.getElementById('articoli');if(a)a.style.display='';window.scrollTo(0,0);return;}
