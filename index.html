@@ -1042,7 +1042,7 @@ function escapeMagazineText(value){return String(value??'').replace(/[&<>"']/g,c
 function magazinePlainText(html){const d=document.createElement('div');d.innerHTML=html||'';return (d.textContent||'').replace(/\s+/g,' ').trim();}
 function magazineExcerpt(html){return magazinePlainText(html).slice(0,150);}
 function readingMinutes(body){const words=magazinePlainText(body).split(' ').filter(Boolean).length;return Math.max(1,Math.round(words/200));}
-function readingLabel(body){return '⏱ Lettura: circa '+readingMinutes(body)+' minuti';}
+function readingLabel(body){var m=readingMinutes(body);return '⏱ Lettura: circa '+m+(m===1?' minuto':' minuti');}
 function normalizeSearch(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it');}
 function renderMagazine(query=''){
  const all=window.ANIMA_ARTICLES||[];
@@ -1059,7 +1059,7 @@ function renderMagazine(query=''){
  }else featured.innerHTML='';
  count.textContent=q?matched.length+' articoli trovati, su 174 in tutto':'Ecco gli articoli più nuovi · '+all.length+' articoli in tutto (174 con tutti i percorsi)';
  const visible=q?matched.slice(0,6):matched.slice(6,12);
- results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Qui vedi i primi 9 articoli. Scrivi una parola più precisa per trovare quello che cerchi.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato niente. Prova con un’altra parola.</div>':'');
+ results.innerHTML=visible.map(a=>'<article class="mag-result"><span class="tag">'+escapeMagazineText(a.category)+'</span><h3>'+escapeMagazineText(a.title)+'</h3><p>'+escapeMagazineText(magazineExcerpt(a.body))+'</p><p class="reading-time">'+readingLabel(a.body)+'</p><button type="button" onclick="showLibraryArticle('+a.index+')">Leggi l’articolo →</button></article>').join('')+(matched.length>9?'<div class="magazine-empty">Qui vedi gli articoli più nuovi. Scrivi una parola più precisa per trovare quello che cerchi.</div>':'')+(matched.length===0?'<div class="magazine-empty">Non abbiamo trovato niente. Prova con un’altra parola.</div>':'');
 }
 
 renderMagazine();
