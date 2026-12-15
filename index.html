@@ -1361,7 +1361,7 @@ function ricettaCuore(){const r=RICETTE[Math.floor(Math.random()*RICETTE.length)
 
 
 function salutaVisitatore(){const n=(document.getElementById('nome-visitatore').value||'').trim();if(!n)return;localStorage.setItem('giardino-nome',n);mostraSaluto();}
-function mostraSaluto(){const n=localStorage.getItem('giardino-nome');const el=document.getElementById('saluto-nome');if(n&&el)el.innerHTML='💚 Bentornata, <strong>'+n+'</strong>. Il Giardino ti aspettava.';}
+function mostraSaluto(){const n=localStorage.getItem('giardino-nome');const el=document.getElementById('saluto-nome');if(n&&el)el.innerHTML='💚 Che bello rivederti, <strong>'+n+'</strong>. Il Giardino ti aspettava.';}
 document.addEventListener('DOMContentLoaded',mostraSaluto);
 
 
