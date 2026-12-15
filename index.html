@@ -606,7 +606,7 @@ try{var giardinoScala=parseFloat(localStorage.getItem('giardino-text-scale'));if
 <button class="category" onclick="goToSection('articoli')"><h3>🎵 Emozioni</h3><p>Musica, parole, storie</p></button>
 <button class="category" onclick="goToSection('premium')"><h3>👑 Negozio</h3><p>Premium e offerte</p></button>
 </div></section>
-<section id="filo" class="editorial-card" style="text-align:center"><h2>🧵 Il tuo giro nel Giardino</h2><p style="font-size:1.2em">Segui il filo, un passo alla volta:</p><p style="font-size:1.25em;line-height:2">💚 <strong>Come ti senti</strong> → 🧠 <strong>Fai un test</strong> → 📰 <strong>Leggi oggi</strong> → 📚 <strong>Scegli un articolo</strong> → 🎮 <strong>Gioca gratis</strong> → 👑 <strong>Premium</strong> → 💬 <strong>Parla con Denise</strong></p><button class="btn" onclick="goToSection('guida')">Inizia il giro 🌿</button></section>
+
 
 <section class="memorial"><div class="wrap"><p style="text-align:center">💚 A Victor, e a tutte le giovani vite che non hanno avuto voce. <a class="text-link" href="#" onclick="showPanel('dedica');return false">Leggi la dedica</a></p></div></section>
 <section class="categories" id="guida"><div class="wrap">
@@ -1406,7 +1406,7 @@ function mostraStelle(){const n=(document.getElementById('nome-stelle').value||'
 
 
 document.addEventListener('DOMContentLoaded',function(){
- var ordine=['inizio','presentazione','sezioni-menu','audio-home','nuclei','filo','articolo-oggi','guida','test','natale','magia','interattive','interattive2','maestri-interattivi','esperienze-interattive','gratis-premium','come-funziona','perche','per-chi','incontri','giornale','l19','percorsi','articoli','gratis','recensioni','shop','premium','uniche','unico','domande','sondaggi','storie','oroscopo-home','faq','galleria','newsletter','taccuino','progetto'];
+ var ordine=['inizio','presentazione','sezioni-menu','audio-home','nuclei','articolo-oggi','guida','test','natale','magia','interattive','interattive2','maestri-interattivi','esperienze-interattive','gratis-premium','come-funziona','perche','per-chi','incontri','giornale','l19','percorsi','articoli','gratis','recensioni','shop','premium','uniche','unico','domande','sondaggi','storie','oroscopo-home','faq','galleria','newsletter','taccuino','progetto'];
  var primo=document.getElementById('inizio'); if(!primo)return; var genitore=primo.parentNode;
  var resto=Array.prototype.slice.call(genitore.children).filter(function(el){return ordine.indexOf(el.id)<0;}); ordine.forEach(function(id){var el=document.getElementById(id); if(el){genitore.appendChild(el);}}); resto.forEach(function(el){genitore.appendChild(el);}); var nota=genitore.querySelector('.note'); if(nota)genitore.appendChild(nota); if(!location.hash)window.scrollTo(0,0);
 });
